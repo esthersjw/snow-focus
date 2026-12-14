@@ -37,7 +37,7 @@ jobs:
   # 测试通过后，在云端 Mac 上编译、打包 DMG
   build:
     needs: test
-    runs-on: macos-14
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
