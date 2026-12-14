@@ -284,11 +284,11 @@
   </div>
   <div class="lbl">一键试玩（不计入番茄数）</div>
   <div class="row">
-    <button class="pill try" data-try="nearfull">快进到快积满</button><button class="pill try" data-try="snowman">堆雪人</button><button class="pill try" data-try="write">雪上写字</button><button class="pill try" data-try="melt">融雪</button><button class="pill try demo-only" data-try="gift">送我一个礼物</button><button class="pill" data-al="open">收藏册</button>
+    <button class="pill try" data-try="nearfull">快进到快积满</button><button class="pill try" data-try="snowman">堆雪人</button><button class="pill try" data-try="write">雪上写字</button><button class="pill try" data-try="melt">融雪</button><button class="pill try" data-cmd="welcome">第一次打开</button><button class="pill try demo-only" data-try="gift">送我一个礼物</button><button class="pill" data-al="open">收藏册</button>
   </div>
   <div class="lbl">雪的下法</div>
   <div class="row">
-    <button class="pill" data-set="snowType" data-val="flurry">细雪</button><button class="pill" data-set="snowType" data-val="powder">粉雪</button><button class="pill" data-set="snowType" data-val="graupel">霰</button><button class="pill" data-set="snowType" data-val="squall">风雪</button>
+    <button class="pill" data-set="snowType" data-val="flurry">细雪</button><button class="pill" data-set="snowType" data-val="powder">粉雪</button><button class="pill" data-set="snowType" data-val="graupel">霰</button><button class="pill" data-set="snowType" data-val="squall">风雪</button><button class="pill" data-set="snowType" data-val="starry">星星雪</button>
   </div>
   <div class="lbl">休息玩法</div>
   <div class="row">
@@ -406,8 +406,22 @@ function makeSprite(kind, seed) {
   g.globalCompositeOperation = 'source-atop'; g.fillStyle = g.createPattern(grainC, 'repeat'); g.fillRect(0, 0, 64, 64);
   return c;
 }
-const SPR = { dot: [], pellet: [] };
+const SPR = { dot: [], pellet: [], star: [] };
 for (let i = 0; i < 8; i++) { SPR.dot.push(makeSprite('dot', 11 + i)); SPR.pellet.push(makeSprite('pellet', 51 + i)); }
+// 小星星：暖黄色、五个角、角是圆润的，外面一圈很淡的光
+function makeStar(seed) {
+  const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = mulberry(seed);
+  const R = 15, ri = R * (.5 + r() * .06), rot = -Math.PI / 2 + (r() - .5) * .3;
+  const path = () => { g.beginPath(); for (let k = 0; k < 10; k++) { const a = rot + k * Math.PI / 5, rr = k % 2 ? ri : R; g[k ? 'lineTo' : 'moveTo'](32 + Math.cos(a) * rr, 32 + Math.sin(a) * rr); } g.closePath(); };
+  const halo = g.createRadialGradient(32, 32, 2, 32, 32, 30); halo.addColorStop(0, 'rgba(255,226,140,.45)'); halo.addColorStop(1, 'rgba(255,226,140,0)');
+  g.fillStyle = halo; g.fillRect(0, 0, 64, 64);
+  const hues = [['#FFE58A', '#F4BF45'], ['#FFF0A8', '#F7CB5A'], ['#FFE07A', '#EEB43C']][seed % 3];
+  const gr = g.createRadialGradient(29, 28, 1, 32, 32, R); gr.addColorStop(0, hues[0]); gr.addColorStop(1, hues[1]);
+  g.lineJoin = 'round'; g.lineWidth = 4.2; g.strokeStyle = hues[1]; path(); g.stroke(); g.fillStyle = gr; g.fill();
+  g.fillStyle = 'rgba(255,255,255,.75)'; g.beginPath(); g.ellipse(29, 27, 3.2, 2, -.5, 0, 7); g.fill();
+  return c;
+}
+for (let i = 0; i < 6; i++) SPR.star.push(makeStar(101 + i));
 
 // ---------- 4 种雪 ----------
 const TYPES = {
@@ -415,6 +429,8 @@ const TYPES = {
   powder:  { name: '粉雪', rate: 48, size: [2.2, 4.6], vy: [45, 85],   sway: [4, 12], wind: 8,   sprite: 'dot' },
   graupel: { name: '霰',   rate: 40, size: [2.4, 4.2], vy: [170, 250], sway: [0, 3],  wind: 0,   sprite: 'pellet', bounce: true },
   squall:  { name: '风雪', rate: 72, size: [1.8, 4.4], vy: [90, 150],  sway: [2, 8],  wind: 115, sprite: 'dot', gust: true, streak: true },
+  starry:  { name: '星星雪', rate: 36, size: [2, 4.2], vy: [36, 70],  sway: [6, 16], wind: 6,   sprite: 'dot', stars: .22 },
+  star:    { name: '星星', rate: 0, size: [2.2, 3.4], vy: [30, 55], sway: [10, 24], wind: 4, sprite: 'star' },
 };
 const TREES = { fir: '绘本冷杉', brush: '蝴蝶结树', scallop: '花边小树' };
 const RESTS = { snowman: '堆雪人', write: '雪上写字', melt: '融雪' };
@@ -773,13 +789,15 @@ function tryMode(kind) {
 }
 
 // ---------- 雪花 ----------
-function spawn(dt, typeKey) {
-  const tk = typeKey || G.set.snowType, ty = TYPES[tk]; spawnAcc += ty.rate * (W / 1000) * dt;
+function spawn(dt, typeKey, starP) {
+  const tk0 = typeKey || G.set.snowType, ty0 = TYPES[tk0]; spawnAcc += ty0.rate * (W / 1000) * dt;
+  const sp = starP != null ? starP : (ty0.stars || 0);
   while (spawnAcc >= 1 && flakes.length < 900) {
     spawnAcc--;
+    const tk = sp && Math.random() < sp ? 'star' : tk0, ty = TYPES[tk];
     const sz = rand(ty.size[0], ty.size[1]);
     flakes.push({ x: ty.wind > 50 ? rand(-W * .45, W) : rand(-20, W + 20), y: rand(-30, -6), vx: rand(-6, 6), vy: rand(ty.vy[0], ty.vy[1]) * (.7 + sz / ty.size[1] * .4),
-      size: sz, sw: rand(ty.sway[0], ty.sway[1]), ss: rand(.6, 1.6), ph: rand(0, 6.28), t: 0, type: tk, spr: SPR[ty.sprite][(Math.random() * 8) | 0], bounced: false, a: rand(.8, 1) });
+      size: sz, sw: rand(ty.sway[0], ty.sway[1]), ss: rand(.6, 1.6), ph: rand(0, 6.28), t: 0, type: tk, spr: SPR[ty.sprite][(Math.random() * SPR[ty.sprite].length) | 0], bounced: false, a: rand(.8, 1), rot: rand(0, 6.28), vr: rand(-1.2, 1.2) });
   }
 }
 function landTest(x, y0, y1) {
@@ -802,6 +820,7 @@ function updateFlakes(dt) {
       if (hit) {
         const [t, s] = hit;
         if (ty.bounce && !f.bounced) { f.bounced = true; f.y = t - 1; f.vy = -f.vy * .25; f.vx = rand(-30, 30); continue; }
+        if (f.type === 'star') { if (bits.length < 650) bits.push({ k: 'starland', x: f.x, y: t - 1, r: f.size, rot: f.rot, spr: f.spr, life: 1, dur: rand(3, 6), ph: rand(0, 6.28) }); flakes.splice(i, 1); continue; }
         if (G.phase === 'focus' || G.phase === 'full') {   // 落下来的雪花只补到当前该有的厚度，不会一开始就积很多
           let a = Math.min(f.size * f.size * .22, 6);
           if (s.k.max && s._t != null) { const room = s._t - s._v; a = room > 0 ? Math.min(a, room * .25 + .02) : .02; s._v += a; }
@@ -817,6 +836,7 @@ function updateBits(dt) {
   for (let i = bits.length - 1; i >= 0; i--) {
     const b = bits[i];
     if (b.k === 'settle') b.life -= dt * 2.4;
+    else if (b.k === 'starland') b.life -= dt / b.dur;
     else if (b.k === 'chunk') {
       const py = b.y;
       b.vy = Math.min(b.vy + 980 * dt, 650); b.vx *= 1 - dt * .6; b.x += b.vx * dt; b.y += b.vy * dt; b.rot += b.vr * dt;
@@ -1858,6 +1878,7 @@ function drawRest() {
   drawField(ctx);
   for (const b of bits) {
     if (b.k === 'drip') { ctx.fillStyle = 'rgba(150,185,230,.85)'; const r = 2.2 * b.len + .6; ctx.beginPath(); ctx.moveTo(b.x, b.y - r * 2.2); ctx.quadraticCurveTo(b.x + r * 1.1, b.y - r * .2, b.x, b.y + r); ctx.quadraticCurveTo(b.x - r * 1.1, b.y - r * .2, b.x, b.y - r * 2.2); ctx.fill(); continue; }
+    if (b.k === 'starland') { const tw = .7 + .3 * Math.sin(T * 3.2 + b.ph); ctx.globalAlpha = clamp(b.life * 2.2, 0, 1) * tw; const s = b.r; ctx.save(); ctx.translate(b.x, b.y - s * .6); ctx.rotate(b.rot); ctx.drawImage(b.spr, -s * 3, -s * 3, s * 6, s * 6); ctx.restore(); continue; }
     const spr = SPR.dot[b.spr % 8]; ctx.globalAlpha = clamp(b.life * 1.5, 0, 1);
     if (b.k === 'chunk') { ctx.save(); ctx.translate(b.x, b.y); ctx.rotate(b.rot); ctx.drawImage(spr, -b.w * 1.15, -b.h * 1.15, b.w * 2.3, b.h * 2.3); ctx.restore(); continue; }
     const d = b.r * 4.6; ctx.drawImage(spr, b.x - d / 2, b.y - d / 2, d, d);
@@ -1865,6 +1886,7 @@ function drawRest() {
   ctx.globalAlpha = 1;
   for (const f of flakes) {
     const ty = TYPES[f.type], s = f.size; ctx.globalAlpha = f.a;
+    if (f.type === 'star') { f.rot += f.vr * .016; ctx.globalAlpha = f.a * (.78 + .22 * Math.sin(f.t * 4 + f.ph)); ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(f.spr, -s * 3, -s * 3, s * 6, s * 6); ctx.restore(); continue; }
     if (ty.streak) { ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(Math.atan2(f.vy, f.vxNow || 0) - Math.PI / 2); ctx.drawImage(f.spr, -s * 1.6, -s * 4.5, s * 3.2, s * 9); ctx.restore(); }
     else ctx.drawImage(f.spr, f.x - s * 2, f.y - s * 2, s * 4, s * 4);
   }
@@ -1909,6 +1931,7 @@ function loop(now) {
   if (tagBox && mouse.on && G.set.mouse !== undefined && inBox(tagBox, mouse.x, mouse.y)) swayTag();   // 鼠标碰到吊牌，它就晃一晃
   // 窗口突然停下：雪还想往前冲，会从前沿滑掉一些
   for (const e of winOrder) { const s = e.s; if ((s.pdx || s.pdy) && T - s.lastMove > .07) { crumble(s, 0, 0, true); } }
+  if (G.welcomeT > 0) { G.welcomeT -= dt; spawn(dt * (G.welcomeT > 1.5 ? 1.25 : .4), 'flurry', .28); }
   if (G.phase === 'focus') spawn(dt);
   else if (G.phase === 'rest' && G.restKind === 'write') spawn(dt * .35, 'flurry');   // 写字时飘一点小雪
   updateFlakes(dt); updateBits(dt);
@@ -2043,6 +2066,14 @@ function quickTick() {   // 鼠标离开 8 秒后自己收起来
   else if (T - quickT > 8) toggleQuick(false);
 }
 
+// ---------- 第一次打开：桌面上下一场小雪，再告诉人点树就能开始 ----------
+function welcome() {
+  G.welcomeT = 7; togglePanel(false);
+  setTimeout(() => toast('❄︎ 下雪啦，欢迎来到 Snow Focus'), 600);
+  setTimeout(() => { if (G.phase === 'idle') { toggleQuick(true); toast('点圣诞树，就能开始一场专注'); } }, 5200);
+}
+G.welcomeT = 0;
+
 window.SnowApp = {
   setWindows, setDock,
   command(name, arg) {
@@ -2053,6 +2084,7 @@ window.SnowApp = {
     else if (name === 'panel') togglePanel(arg === 'open' ? true : arg === 'close' ? false : null);
     else if (name === 'gallery') toggleGallery();
     else if (name === 'album') toggleAlbum(true);
+    else if (name === 'welcome') welcome();
     else if (name === 'treeHome') { Object.assign(G.set, { treeX: .9, treeY: null, treeS: 1 }); saveSettings(); dirty = true; }
     else if (name === 'resetSnowman') { snowmen.length = 0; saveSnowman(); dirty = true; }
     else if (name === 'dockAX') post({ type: 'dockAX' });
@@ -2332,6 +2364,7 @@ if (!NATIVE) {
 
 resize();
 if (!NATIVE) { pushDemo(); togglePanel(true); }
+if (!store.get('welcomed', false)) { store.set('welcomed', true); setTimeout(welcome, NATIVE ? 1200 : 900); }
 emit();
 post({ type: 'ready' });
 requestAnimationFrame(t => { last = t; loop(t); });

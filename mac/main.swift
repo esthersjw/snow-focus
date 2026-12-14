@@ -439,7 +439,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         }
         menu.addItem(NSMenuItem.separator())
         menu.addItem(submenu("一键试玩", key: "", options: [("nearfull", "快进到快积满"), ("snowman", "堆雪人"), ("write", "雪上写字"), ("melt", "融雪")], cmd: "try"))
-        menu.addItem(submenu("雪的下法", key: "snowType", options: [("flurry", "细雪"), ("powder", "粉雪"), ("graupel", "霰（小雪粒）"), ("squall", "风雪")], cmd: "set"))
+        menu.addItem(submenu("雪的下法", key: "snowType", options: [("flurry", "细雪"), ("powder", "粉雪"), ("graupel", "霰（小雪粒）"), ("squall", "风雪"), ("starry", "星星雪")], cmd: "set"))
         menu.addItem(submenu("休息玩法", key: "rest", options: [("random", "随机"), ("snowman", "堆雪人"), ("write", "雪上写字"), ("melt", "融雪")], cmd: "set"))
         menu.addItem(submenu("圣诞树", key: "tree", options: [("fir", "绘本冷杉"), ("brush", "蝴蝶结树"), ("scallop", "花边小树"), ("none", "不要树")], cmd: "set"))
         menu.addItem(submenu("时长", key: "preset", options: [("std", "25 / 5 分钟"), ("long", "50 / 10 分钟"), ("fast", "演示（1 分钟 / 30 秒）"), ("custom", "自定义（在控制面板里设置）")], cmd: "set"))
