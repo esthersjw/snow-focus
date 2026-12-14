@@ -63,8 +63,17 @@ export function tickSound(dt) {
 }
 
 export function renderSnd() {
-  for (const el of document.querySelectorAll('[data-snd]')) { if (document.activeElement !== el) el.value = G.set.snd[el.dataset.snd] || 0; el.closest('.mx').classList.toggle('on', (G.set.snd[el.dataset.snd] || 0) > 0); }
+  for (const k of document.querySelectorAll('[data-knob]')) {
+    const v = G.set.snd[k.dataset.knob] || 0;
+    k.classList.toggle('on', v > 0); k.querySelector('.ring').style.setProperty('--v', v); k.querySelector('em').textContent = v ? v + '%' : '关';
+  }
   for (const b of document.querySelectorAll('[data-track]')) b.classList.toggle('on', b.dataset.track === G.set.track);
+  $('trackSeg').classList.toggle('off', !(G.set.snd.music > 0));
+}
+
+function setVol(key, v) {
+  G.set.snd = Object.assign({}, G.set.snd, { [key]: clamp(Math.round(v), 0, 100) }); renderSnd();
+  if (G.phase !== 'focus') sndPreview = RT.T + 4;   // 没在专注时调声音：先试听几秒
 }
 
 export function toggleCredits(on) {
@@ -77,11 +86,17 @@ export function toggleCredits(on) {
 export function init() {
   chans = ['snow', 'fire', 'wind', 'music'].map(k => new Chan(k));
 
-  for (const el of document.querySelectorAll('[data-snd]')) el.addEventListener('input', () => {
-    G.set.snd = Object.assign({}, G.set.snd, { [el.dataset.snd]: +el.value }); saveSettings(); renderSnd();
-    if (G.phase !== 'focus') sndPreview = RT.T + 4;   // 没在专注时拖滑块：先试听几秒
-  });
-
+  // 旋钮：点一下开 / 关，按住上下拖调大小
+  let kd = null;
+  document.addEventListener('pointerdown', e => { const k = e.target.closest('[data-knob]'); if (!k) return; e.preventDefault(); kd = { k: k.dataset.knob, y: e.clientY, v: G.set.snd[k.dataset.knob] || 0, moved: false, el: k }; k.setPointerCapture(e.pointerId); });
+  document.addEventListener('pointermove', e => { if (!kd) return; const dy = kd.y - e.clientY; if (Math.abs(dy) > 3) kd.moved = true; if (kd.moved) setVol(kd.k, kd.v + dy * .8); });
+  const up = () => {
+    if (!kd) return; const k = kd.k;
+    if (!kd.moved) { const v = G.set.snd[k] || 0; if (v) { G.set['sndLast_' + k] = v; setVol(k, 0); } else setVol(k, G.set['sndLast_' + k] || (k === 'snow' ? 35 : 45)); }
+    if (k === 'music') chans[3].restart();
+    saveSettings(); kd = null;
+  };
+  document.addEventListener('pointerup', up); document.addEventListener('pointercancel', up);
   document.addEventListener('click', e => { const b = e.target.closest('[data-track]'); if (!b) return; G.set.track = b.dataset.track; saveSettings(); chans[3].restart(); renderSnd(); if (G.phase !== 'focus') { sndPreview = RT.T + 5; if (!G.set.snd.music) { G.set.snd = Object.assign({}, G.set.snd, { music: 40 }); renderSnd(); } } });
 
   renderSnd();

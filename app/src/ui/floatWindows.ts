@@ -77,6 +77,8 @@ export function init() {  RT.safeFromApp = false;
 
   fwSetup('album', { min: { w: 380, h: 260 }, anchor: 'center', def: S => ({ w: Math.min(820, S.w), h: null }) });
 
+  fwSetup('wishWin', { min: { w: 340, h: 260 }, anchor: 'center', def: S => ({ w: Math.min(640, S.w), h: null }) });
+
   fwSetup('credits', { min: { w: 320, h: 260 }, anchor: 'center', def: S => ({ w: 400, h: Math.min(520, S.h) }) });
 
   fwSetup('gallery', { min: { w: 420, h: 280 }, anchor: 'center', def: S => ({ w: Math.min(1000, S.w), h: null }) });

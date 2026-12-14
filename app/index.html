@@ -100,81 +100,109 @@
 <!-- ============ 控制面板（浏览器和 Mac 应用共用） ============ -->
 <div id="panel" class="card hidden">
   <button class="x" data-cmd="panel" title="收起">×</button>
-  <div class="whead pHero">
-    <div class="pTop"><span id="pPhase" class="hand">准备好了吗</span><span id="pRound"></span></div>
-    <div class="big" id="pTime">25:00</div>
-    <div class="bar2"><i id="pBar"></i></div>
-  </div>
-  <div class="fwBody">
-  <div class="ctl">
-    <button class="btn primary" id="pMain" data-cmd="toggle">开始下雪</button>
-    <button class="btn ghost" data-cmd="skip" id="pSkip">跳过</button>
-    <button class="btn ghost" data-cmd="stop" id="pStop">结束</button>
-  </div>
-
-  <section class="pSec">
-    <h4 class="hand">雪的下法</h4>
-    <div class="seg"><button data-set="snowType" data-val="flurry">细雪</button><button data-set="snowType" data-val="powder">粉雪</button><button data-set="snowType" data-val="graupel">霰</button><button data-set="snowType" data-val="squall">风雪</button></div>
-  </section>
-
-  <section class="pSec">
-    <h4 class="hand">声音<button class="hLink" data-cmd="credits">声音来源 ›</button></h4>
-    <div class="mix">
-      <label class="mx"><span>下雪</span><input type="range" data-snd="snow" min="0" max="100" step="1"></label>
-      <label class="mx"><span>壁炉</span><input type="range" data-snd="fire" min="0" max="100" step="1"></label>
-      <label class="mx"><span>窗外的风</span><input type="range" data-snd="wind" min="0" max="100" step="1"></label>
-      <label class="mx"><span>音乐</span><input type="range" data-snd="music" min="0" max="100" step="1"></label>
+  <div class="pInner" id="pInner">
+  <!-- 正面：此刻 -->
+  <section class="pFace pFront" id="pFront">
+    <div class="whead pHead">
+      <span id="pPhase" class="pPhase">准备好了吗</span><span id="pRound"></span>
+      <button class="gear" data-pflip title="设置"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
     </div>
-    <div class="seg mini" id="trackSeg"><button data-track="wintery">钢琴和雪橇铃</button><button data-track="winterwind">风和铃铛</button></div>
-    <button class="sw" data-toggle="sndRest"><span>休息的时候也放</span><i></i></button>
+    <div class="fwBody"><div class="pCont">
+      <div class="big" id="pTime">25:00</div>
+      <div class="pMeta"><div class="dots" id="pDots"></div><span id="pLong"></span></div>
+      <div class="ctl" id="pCtl">
+        <button class="btn primary" id="pMain" data-cmd="toggle">开始下雪</button>
+        <button class="btn ghost" data-cmd="skip" id="pSkip">跳过</button>
+        <button class="btn ghost" data-cmd="stop" id="pStop">结束</button>
+      </div>
+      <div class="chips">
+        <button class="chip" data-chip="snow"><svg viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M20.7 7L3.3 17M9 4l3 2 3-2M9 20l3-2 3 2"/></svg>雪</button>
+        <button class="chip" data-chip="sound"><svg viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>声音</button>
+        <button class="chip" data-chip="tree"><svg viewBox="0 0 24 24"><path d="M12 3l-5 7h3l-4 6h12l-4-6h3z"/><path d="M12 16v5"/></svg>圣诞树</button>
+        <button class="chip" data-chip="col"><svg viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5"/><path d="M2.5 9h19M12 9v11.5M12 9c-2-4-6-5-6-2s4 2 6 2zm0 0c2-4 6-5 6-2s-4 2-6 2z"/></svg>收藏<span class="badge hidden" id="colBadge"></span></button>
+      </div>
+      <div class="drawer" id="pDrawer"><div>
+        <div class="dPane" data-pane="snow">
+          <div class="snows">
+            <button class="snow" data-set="snowType" data-val="flurry"><canvas width="140" height="112" data-anim="flurry"></canvas><span>细雪</span></button>
+            <button class="snow" data-set="snowType" data-val="powder"><canvas width="140" height="112" data-anim="powder"></canvas><span>粉雪</span></button>
+            <button class="snow" data-set="snowType" data-val="graupel"><canvas width="140" height="112" data-anim="graupel"></canvas><span>霰</span></button>
+            <button class="snow" data-set="snowType" data-val="squall"><canvas width="140" height="112" data-anim="squall"></canvas><span>风雪</span></button>
+          </div>
+        </div>
+        <div class="dPane" data-pane="sound">
+          <div class="knobs">
+            <div class="knob" data-knob="snow"><div class="ring"><i><svg viewBox="0 0 24 24"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg></i></div><span>下雪</span><em></em></div>
+            <div class="knob" data-knob="fire"><div class="ring"><i><svg viewBox="0 0 24 24"><path d="M12 21c-4 0-6.5-2.6-6.5-6 0-3.6 3-5.4 4-9 2.2 1.6 3 3.6 2.8 5.6 1-.7 1.6-1.8 1.8-3 1.9 1.7 3.4 4 3.4 6.4 0 3.4-2.5 6-5.5 6z"/></svg></i></div><span>壁炉</span><em></em></div>
+            <div class="knob" data-knob="wind"><div class="ring"><i><svg viewBox="0 0 24 24"><path d="M3 9h11a3 3 0 1 0-3-3M3 14h15a3 3 0 1 1-3 3M3 19h6"/></svg></i></div><span>风</span><em></em></div>
+            <div class="knob" data-knob="music"><div class="ring"><i><svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg></i></div><span>音乐</span><em></em></div>
+          </div>
+          <div class="seg mini" id="trackSeg"><button data-track="wintery">钢琴和雪橇铃</button><button data-track="winterwind">风和铃铛</button></div>
+          <button class="sw" data-toggle="sndRest"><span>休息的时候也放</span><i></i></button>
+          <div class="dLinks"><button class="hLink" data-cmd="credits">声音来源 ›</button></div>
+        </div>
+        <div class="dPane" data-pane="tree">
+          <div class="treePick">
+            <button data-set="tree" data-val="brush"><img alt=""><span>蝴蝶结树</span></button>
+            <button data-set="tree" data-val="fir"><img alt=""><span>绘本冷杉</span></button>
+            <button data-set="tree" data-val="scallop"><img alt=""><span>花边小树</span></button>
+            <button data-set="tree" data-val="none" class="none"><i></i><span>不要树</span></button>
+          </div>
+          <div class="sizeRow"><span>大小</span><input type="range" id="treeSize" min="50" max="220" step="1"><button class="hLink" data-cmd="treeHome">放回原处</button></div>
+          <div class="dLinks"><button class="hLink" data-cmd="gallery">看看积雪的样子 ›</button></div>
+        </div>
+        <div class="dPane" data-pane="col">
+          <button class="mini" data-wish="open"><div class="stack" id="wishStack"></div><div class="mt"><b>冬日清单</b><small id="wishCount"></small><div class="prog"><i id="wishProg"></i></div></div></button>
+          <button class="mini" data-al="open"><div class="stack" id="alStack"></div><div class="mt"><b>收藏册</b><small id="alCount"></small></div></button>
+          <div class="today" id="pToday"></div>
+        </div>
+      </div></div>
+    </div></div>
   </section>
-
-  <section class="pSec">
-    <h4 class="hand">休息的时候</h4>
-    <div class="seg"><button data-set="rest" data-val="random">随机</button><button data-set="rest" data-val="snowman">堆雪人</button><button data-set="rest" data-val="write">雪上写字</button><button data-set="rest" data-val="melt">看雪融化</button></div>
-  </section>
-
-  <section class="pSec">
-    <h4 class="hand">圣诞树<button class="hLink" data-cmd="gallery">看看积雪的样子 ›</button></h4>
-    <div class="treePick">
-      <button data-set="tree" data-val="brush"><img alt=""><span>蝴蝶结树</span></button>
-      <button data-set="tree" data-val="fir"><img alt=""><span>绘本冷杉</span></button>
-      <button data-set="tree" data-val="scallop"><img alt=""><span>花边小树</span></button>
-      <button data-set="tree" data-val="none" class="none"><i></i><span>不要树</span></button>
+  <!-- 背面：设置 -->
+  <section class="pFace pBack" id="pBack">
+    <div class="whead bHead">
+      <div class="t">设置<small>SNOW FOCUS · POSTCARD</small></div>
+      <img class="stamp" id="pStamp" alt=""><div class="postmark" id="pPostmark"></div>
     </div>
-    <div class="sizeRow"><span>大小</span><input type="range" id="treeSize" min="50" max="220" step="1"><button class="hLink" data-cmd="treeHome">放回原处</button></div>
+    <div class="fwBody"><div class="pCont">
+      <div class="bSec"><h4>时长</h4>
+        <div class="rhy">
+          <button class="rc" data-set="preset" data-val="std"><div class="bar"><i style="flex:25"></i><i style="flex:5"></i></div><b>25<small>分专注</small></b><div class="r">休息 5 分</div></button>
+          <button class="rc" data-set="preset" data-val="long"><div class="bar"><i style="flex:50"></i><i style="flex:10"></i></div><b>50<small>分专注</small></b><div class="r">休息 10 分</div></button>
+          <button class="rc" data-set="preset" data-val="custom"><div class="bar" id="cBar"><i></i><i></i></div><b>自己定</b><div class="r" id="cSum"></div></button>
+        </div>
+        <div class="custom" id="pCustom"><div>
+          <div class="step"><i class="dot" style="background:#7C9DDC"></i><span class="nm">专注</span><button data-step="0:-1">−</button><output data-out="0"></output><button data-step="0:1">+</button></div>
+          <div class="step"><i class="dot" style="background:#BFDCC4"></i><span class="nm">休息</span><button data-step="1:-1">−</button><output data-out="1"></output><button data-step="1:1">+</button></div>
+          <div class="step"><i class="dot" style="background:#E8D7A8"></i><span class="nm">长休息<small>每 4 轮一次</small></span><button data-step="2:-1">−</button><output data-out="2"></output><button data-step="2:1">+</button></div>
+        </div></div>
+      </div>
+      <div class="bSec"><h4>休息玩什么</h4>
+        <div class="rests">
+          <button class="rest" data-set="rest" data-val="snowman"><svg viewBox="0 0 90 62"><rect width="90" height="62" fill="#DCE6F7"/><ellipse cx="45" cy="58" rx="44" ry="10" fill="#fff"/><circle cx="45" cy="44" r="13" fill="#fff" stroke="#C5D3EA"/><circle cx="45" cy="25" r="9.5" fill="#fff" stroke="#C5D3EA"/><rect x="38" y="11" width="14" height="5" rx="1.5" fill="#C8463B"/><rect x="40.5" y="4" width="9" height="8" rx="1.5" fill="#C8463B"/><path d="M36 33h18" stroke="#C8463B" stroke-width="3.5" stroke-linecap="round"/><circle cx="42" cy="24" r="1.2" fill="#33405E"/><circle cx="48" cy="24" r="1.2" fill="#33405E"/><path d="M45 26.5l6 1.5-6 1" fill="#E99A4B"/><path d="M33 42l-9-6M57 42l9-6" stroke="#8B6B4E" stroke-width="1.6" stroke-linecap="round"/></svg>堆雪人</button>
+          <button class="rest" data-set="rest" data-val="write"><svg viewBox="0 0 90 62"><rect width="90" height="62" fill="#EEF3FB"/><path d="M14 40c4-14 9-16 11-6s-6 14-2 4M30 30c0 10 2 10 6 0M40 22c-2 18 0 18 4 8 4-10 6-6 4 6M54 26c6-6 10 0 4 6s-6 10 4 4M68 28v2M68 34c0 6 2 6 4 2" fill="none" stroke="#9FB4D8" stroke-width="3.5" stroke-linecap="round"/><path d="M14 40c4-14 9-16 11-6s-6 14-2 4M30 30c0 10 2 10 6 0M40 22c-2 18 0 18 4 8 4-10 6-6 4 6M54 26c6-6 10 0 4 6s-6 10 4 4M68 28v2M68 34c0 6 2 6 4 2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" transform="translate(-.6,-.8)"/></svg>雪上写字</button>
+          <button class="rest" data-set="rest" data-val="melt"><svg viewBox="0 0 90 62"><rect width="90" height="62" fill="#E6EEFA"/><rect x="12" y="22" width="66" height="30" rx="5" fill="#fff" stroke="#D3DDEE"/><path d="M12 24c6-8 14-6 20-8s16-6 24-2 18 4 22 8v4H12z" fill="#fff" stroke="#D3DDEE"/><path d="M24 52v5M42 52v8M60 52v4" stroke="#9DBBE6" stroke-width="2.2" stroke-linecap="round"/><circle cx="42" cy="60.5" r="1.6" fill="#9DBBE6"/></svg>看雪融化</button>
+          <button class="rest" data-set="rest" data-val="random"><svg viewBox="0 0 90 62"><rect width="90" height="62" fill="#F2F4F9"/><rect x="22" y="14" width="30" height="36" rx="5" fill="#fff" stroke="#D3DDEE" transform="rotate(-10 37 32)"/><rect x="38" y="12" width="30" height="36" rx="5" fill="#fff" stroke="#C5D3EA" transform="rotate(8 53 30)"/><text x="53" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#8EA9DD" transform="rotate(8 53 30)">?</text></svg>每次随机</button>
+        </div>
+      </div>
+      <div class="bSec"><h4>小开关</h4>
+        <button class="sw" data-toggle="autoNext"><span>休息完自动开始下一个</span><i></i></button>
+        <button class="sw" data-toggle="onTop"><span>树和雪人放在最前面</span><i></i></button>
+        <button class="sw" data-toggle="mouse"><span>鼠标可以拨弄窗口上的雪</span><i></i></button>
+        <button class="hLink native-only" data-cmd="dockAX" style="margin-top:4px">让 Dock 上的雪贴得更准 ›</button>
+        <div class="note native-only" id="dockNote"></div>
+      </div>
+      <div class="bSec"><h4>试一试<small>不算进番茄数</small></h4>
+        <div class="tryRow"><button data-try="nearfull">快积满</button><button data-try="snowman">堆雪人</button><button data-try="write">雪上写字</button><button data-try="melt">融雪</button><button data-cmd="welcome">第一次打开</button><button data-set="preset" data-val="fast">1 分钟番茄</button><button class="demo-only" data-try="gift">送我一个礼物</button></div>
+      </div>
+      <button class="done" data-pflip>完成</button>
+      <div class="bFoot">
+        <div class="maker">by Esther不二<span class="dot">·</span><a data-link="https://www.xiaohongshu.com/user/profile/55c6c7695894460904f87b47">RED</a><span class="dot">·</span><a data-link="https://x.com/SjwEsther">X</a><span class="dot">·</span><a data-link="https://github.com/esthersjw/snow-focus">GitHub</a></div>
+        <button class="quit native-only" data-cmd="quit">退出</button>
+      </div>
+    </div></div>
   </section>
-
-  <section class="pSec">
-    <h4 class="hand">时长</h4>
-    <div class="seg"><button data-set="preset" data-val="std">25 / 5 分钟</button><button data-set="preset" data-val="long">50 / 10 分钟</button><button data-set="preset" data-val="custom">自己定</button></div>
-    <div class="durRow" id="durRow">
-      <label>专注<input type="number" data-dur="0" min="1" max="180" step="1">分</label>
-      <label>休息<input type="number" data-dur="1" min="1" max="60" step="1">分</label>
-      <label>长休息<input type="number" data-dur="2" min="1" max="90" step="1">分</label>
-    </div>
-  </section>
-
-  <section class="pSec">
-    <h4 class="hand">小开关</h4>
-    <button class="sw" data-toggle="autoNext"><span>休息完自动开始下一个</span><i></i></button>
-    <button class="sw" data-toggle="onTop"><span>树和雪人放在最前面</span><i></i></button>
-    <button class="sw" data-toggle="mouse"><span>鼠标可以拨弄窗口上的雪</span><i></i></button>
-    <button class="hLink native-only" data-cmd="dockAX" style="margin-top:4px">让 Dock 上的雪贴得更准 ›</button>
-    <div class="note native-only" id="dockNote"></div>
-  </section>
-
-  <section class="pSec">
-    <h4 class="hand">试一试<small>不算进番茄数</small></h4>
-    <div class="tryRow"><button data-try="nearfull">快积满</button><button data-try="snowman">堆雪人</button><button data-try="write">雪上写字</button><button data-try="melt">融雪</button><button data-cmd="welcome">第一次打开</button><button data-set="preset" data-val="fast">1 分钟番茄</button><button class="demo-only" data-try="gift">送我一个礼物</button></div>
-  </section>
-
-  <div class="pFoot">
-    <button class="btn ghost" data-al="open">🎁 收藏册</button>
-    <span class="today" id="pToday"></span>
-    <button class="btn quit native-only" data-cmd="quit">退出</button>
-  </div>
-  <div class="maker">by Esther不二<span class="dot">·</span><a data-link="https://www.xiaohongshu.com/user/profile/55c6c7695894460904f87b47">RED</a><span class="dot">·</span><a data-link="https://x.com/SjwEsther">X</a><span class="dot">·</span><a data-link="https://github.com/esthersjw/snow-focus">GitHub</a></div>
   </div>
 </div>
 
@@ -190,6 +218,11 @@
   <div class="sub" id="alSub"></div></div>
   <div class="row"><button class="pill" data-alk="stamp">邮票</button><button class="pill" data-alk="sticker">贴纸</button></div>
   <div id="alGrid" class="fwBody"></div>
+</div>
+<div id="wishWin" class="card hidden">
+  <button class="x" data-wish="close" title="关上">×</button>
+  <div class="whead"><div class="t">冬日清单</div><div class="sub" id="wishSub"></div></div>
+  <div class="fwBody"><div class="wList" id="wishList"></div></div>
 </div>
 <div id="credits" class="card hidden">
   <button class="x" data-cmd="credits" title="关上">×</button>
@@ -208,7 +241,7 @@
 </div>
 
 <div id="demoHint" class="card demo-only">
-  <b>这是浏览器里的演示桌面。</b>右上角面板里点「一键试玩」能直接看每种休息玩法。窗口可以拖、可以点红点关掉，关掉后点 Dock 里对应的图标再打开。点圣诞树也能打开面板。
+  <b>这是浏览器里的演示桌面。</b>右上角面板点齿轮翻到背面，「试一试」能直接看每种休息玩法。窗口可以拖、可以点红点关掉，关掉后点 Dock 里对应的图标再打开。点圣诞树也能打开面板。
 </div>
 <script type="module" src="/src/main.ts"></script>
 </body>

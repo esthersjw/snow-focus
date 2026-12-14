@@ -69,6 +69,17 @@ async def main():
         quiet = await pg.evaluate("SnowApp.debug.chans.every(c=>c.lv===0)")
         check(quiet, '暂停后声音慢慢停下')
 
+        print('控制面板')
+        await pg.evaluate("SnowApp.command('panel','open')"); await pg.wait_for_timeout(300)
+        await pg.click('#panel .gear'); await pg.wait_for_timeout(1000)
+        check(await pg.evaluate("document.getElementById('panel').classList.contains('flipped')") and await pg.is_visible('.rc[data-val="custom"]'), '点齿轮翻到背面，能看到时长设置')
+        await pg.click('.rc[data-val="custom"]'); await pg.click('[data-step="0:1"]'); await pg.wait_for_timeout(200)
+        cu = await pg.evaluate("JSON.parse(localStorage.getItem('sf_settings2'))")
+        check(cu['preset'] == 'custom' and cu['custom'][0] == 30, f"自己定：专注 + 一下变成 {cu['custom'][0]} 分钟")
+        await pg.click('#panel .done'); await pg.wait_for_timeout(1000)
+        await pg.click('[data-chip="col"]'); await pg.wait_for_timeout(400); await pg.click('[data-wish="open"]'); await pg.wait_for_timeout(300)
+        check(await pg.evaluate("document.querySelectorAll('#wishList .wi').length") == 10, '冬日清单打开，有 10 项')
+
         print('其他')
         check(len(errs) == 0, '整个过程没有脚本报错' + (f'：{errs[:2]}' if errs else ''))
         await b.close()

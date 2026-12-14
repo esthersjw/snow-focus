@@ -8,7 +8,7 @@ import { G, mins, saveSettings } from '../core/state';
 import { treeCache } from '../gifts/gifts';
 import { fwOpen } from './floatWindows';
 import { toggleQuick } from './quickMenu';
-import { renderGallery, updatePanel } from './panel';
+import { panelOpened, renderGallery, snowTiles, updatePanel } from './panel';
 import { sendHits } from '../input/pointer';
 
 // ---------- 状态输出 ----------
@@ -36,7 +36,7 @@ export function togglePanel(force) {
   G.panel = force == null ? !G.panel : !!force;
   $('panel').classList.toggle('hidden', !G.panel);
   if (!NATIVE) $('sfItem').classList.toggle('on', G.panel);
-  if (G.panel) { fwOpen('panel'); toggleQuick(false); }
+  if (G.panel) { fwOpen('panel'); toggleQuick(false); panelOpened(); } else { snowTiles(); $('panel').classList.remove('flipped'); }
   emit(); sendHits(true);
 }
 

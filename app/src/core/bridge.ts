@@ -1,6 +1,7 @@
 // @ts-nocheck
 // TODO 待补类型：照 core/util.ts 的样子给这个模块补上类型后，删掉上面那行
 // core/bridge.ts —— 由旧版单文件脚本拆出来的模块
+import { flipPanel } from '../ui/panel';
 import { RT } from './runtime';
 import { $, post } from './util';
 import { SAFE } from './canvas';
@@ -27,7 +28,7 @@ export function init() {
     command(name, arg) {
       if (name === 'start') start(); else if (name === 'pause') pause(); else if (name === 'toggle') { G.phase === 'focus' ? pause() : start(); }
       else if (name === 'stop') stop(); else if (name === 'skip') skip();
-      else if (name === 'set') { const [k, v] = String(arg).split(':'); if (k === 'autoNext' || k === 'mouse' || k === 'onTop' || k === 'sndRest') setSetting(k, v === 'toggle' ? !G.set[k] : v === 'true'); else { setSetting(k, v); if (k === 'preset' && v === 'custom') togglePanel(true); } }
+      else if (name === 'set') { const [k, v] = String(arg).split(':'); if (k === 'autoNext' || k === 'mouse' || k === 'onTop' || k === 'sndRest') setSetting(k, v === 'toggle' ? !G.set[k] : v === 'true'); else { setSetting(k, v); if (k === 'preset' && v === 'custom') { togglePanel(true); flipPanel(true); } } }
       else if (name === 'try') tryMode(arg);
       else if (name === 'panel') togglePanel(arg === 'open' ? true : arg === 'close' ? false : null);
       else if (name === 'gallery') toggleGallery();

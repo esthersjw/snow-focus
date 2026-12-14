@@ -1,6 +1,7 @@
 // @ts-nocheck
 // TODO 待补类型：照 core/util.ts 的样子给这个模块补上类型后，删掉上面那行
 // input/scale.ts —— 由旧版单文件脚本拆出来的模块
+import { wish } from '../ui/wish';
 import { RT } from '../core/runtime';
 import { $, clamp } from '../core/util';
 import { cv, floorY, mapX, mapY } from '../core/canvas';
@@ -43,7 +44,7 @@ export function anchorOf(h) { return h.k === 'tree' ? { x: treeX(), y: treeBase(
 export const getScale = h => h.k === 'tree' ? (G.set.treeS || 1) : (h.o.s || 1);
 
 export function setScale(h, v) {
-  if (h.k === 'tree') { G.set.treeS = clamp(v, TREE_S[0], TREE_S[1]); const el = $('treeSize'); if (el) el.value = Math.round(G.set.treeS * 100); }
+  if (h.k === 'tree') { G.set.treeS = clamp(v, TREE_S[0], TREE_S[1]); if (G.set.treeS >= TREE_S[1] - .02) wish('bigtree'); const el = $('treeSize'); if (el) el.value = Math.round(G.set.treeS * 100); }
   else { h.o.s = clamp(v, SM_S[0], SM_S[1]); if (h.o === RT.sm) { const el = $('smSize'); if (el) el.value = Math.round(h.o.s * 100); } }
   RT.dirty = true;
 }

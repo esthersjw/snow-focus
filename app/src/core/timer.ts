@@ -1,6 +1,7 @@
 // @ts-nocheck
 // TODO 待补类型：照 core/util.ts 的样子给这个模块补上类型后，删掉上面那行
 // core/timer.ts —— 由旧版单文件脚本拆出来的模块
+import { wishOnRound } from '../ui/wish';
 import { RT } from './runtime';
 import { $ } from './util';
 import { RESTS, TYPES } from '../snow/types';
@@ -33,7 +34,7 @@ export function skip() { if (G.phase === 'focus' || G.phase === 'paused') finish
 
 export function finishFocus() {
   G.lastFocus = G.trying ? mins0() : Math.max(1, Math.round(G.dur / 60));
-  if (!G.trying) { G.rounds++; saveDay(); treeCache.key = ''; awardGift(); }
+  if (!G.trying) { G.rounds++; saveDay(); treeCache.key = ''; awardGift(); wishOnRound(G.rounds, (G.set.snd || {}).fire || 0); }
   for (const s of allSurfaces()) s.prog = 1; tree.fill = 1; eachSm(o => o.fill = 1);
   G.phase = 'full'; G.fullT = 0;
   chime(); toast(G.trying ? '雪积满啦（试玩）' : G.rounds % 4 === 0 ? '雪积满啦！第 ' + G.rounds + ' 轮完成，长休息一下' : '雪积满啦，休息一下');

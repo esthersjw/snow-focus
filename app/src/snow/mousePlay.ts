@@ -1,6 +1,7 @@
 // @ts-nocheck
 // TODO 待补类型：照 core/util.ts 的样子给这个模块补上类型后，删掉上面那行
 // snow/mousePlay.ts —— 由旧版单文件脚本拆出来的模块
+import { wish } from '../ui/wish';
 import { RT } from '../core/runtime';
 import { clamp, rand } from '../core/util';
 import { G } from '../core/state';
@@ -49,6 +50,7 @@ export function plow(s, x, mx, my, spd, pen) {
   for (let i = c - jr; i <= c + jr; i++) { if (i < 0 || i >= n) continue; const d = Math.abs(i - c) * step, f = 1 - d / 36; if (f > 0) s.jv[i] += (d < R ? -imp : imp * .4) * f; }
   s.jact = true;
   if (area < .05) return;
+  if (area > 3) wish('poke');
   // 大约一半顺着鼠标方向推成一小堆（推出窗口边就掉下去），另一半被拨飞成雪粉
   const dir = Math.abs(mx) > Math.abs(my) * .6 ? Math.sign(mx) : 0, push = area * .45, fly = area - push;
   const pile = (px, a) => {

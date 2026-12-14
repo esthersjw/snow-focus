@@ -1,6 +1,7 @@
 // @ts-nocheck
 // TODO 待补类型：照 core/util.ts 的样子给这个模块补上类型后，删掉上面那行
 // gifts/gifts.ts —— 由旧版单文件脚本拆出来的模块
+import { wish } from '../ui/wish';
 import { RT } from '../core/runtime';
 import { $, mulberry, store } from '../core/util';
 import { TREES } from '../snow/types';
@@ -59,7 +60,7 @@ export function openFrontGift() { for (const i of [4, 2, 3, 0, 1]) if (col.slots
 export function openGift(i) {
   const gf = col.slots[i]; if (!gf) return;
   const it = ITEM[gf.item]; if (!it) { toast('礼物还没准备好'); return; }
-  col.slots[i] = null; const isNew = !col.owned[it.id]; col.owned[it.id] = (col.owned[it.id] || 0) + 1; saveCol(); treeCache.key = ''; RT.dirty = true;
+  wish('gift'); col.slots[i] = null; const isNew = !col.owned[it.id]; col.owned[it.id] = (col.owned[it.id] || 0) + 1; saveCol(); treeCache.key = ''; RT.dirty = true;
   const lay = giftLayout(treeStyle()), go = $('giftOpen'), gimg = $('goGift'), iimg = $('goItem'), txt = $('goText');
   gimg.src = lay[i] ? lay[i].o.src : ''; iimg.src = it.src;
   gimg.className = ''; iimg.className = ''; txt.className = ''; for (const p of go.querySelectorAll('.puff')) p.remove();

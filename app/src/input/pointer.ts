@@ -1,6 +1,7 @@
 // @ts-nocheck
 // TODO 待补类型：照 core/util.ts 的样子给这个模块补上类型后，删掉上面那行
 // input/pointer.ts —— 由旧版单文件脚本拆出来的模块
+import { wish } from '../ui/wish';
 import { RT } from '../core/runtime';
 import { $, NATIVE, clamp, post } from '../core/util';
 import { SAFE, cv, mapRect, mapX, mapY } from '../core/canvas';
@@ -37,7 +38,7 @@ export function sendHits(force) {
   if (RT.dragging || RT.drawing || fwDrag) rects.push({ x: 0, y: 0, w: RT.W, h: RT.H });
   const objs = zones();
   if (G.set.onTop || (G.phase === 'rest' && G.restKind === 'write')) for (const r of objs) rects.push(r);
-  for (const id of ['credits', 'quick', 'smCard', 'wrCard', 'restPill', 'panel', 'gallery', 'postcard', 'album', 'giftOpen']) { const el = $(id); if (!el.classList.contains('hidden')) rects.push(mapRect(el.getBoundingClientRect())); }
+  for (const id of ['credits', 'wishWin', 'quick', 'smCard', 'wrCard', 'restPill', 'panel', 'gallery', 'postcard', 'album', 'giftOpen']) { const el = $(id); if (!el.classList.contains('hidden')) rects.push(mapRect(el.getBoundingClientRect())); }
   // 不置顶时：树、雪人这些只在没被窗口挡住的地方能点
   const holes = G.set.onTop ? [] : RT.winOrder.map(e => e.r).concat(RT.dockR ? [RT.dockR] : []);
   const objR = G.set.onTop ? [] : objs, key = JSON.stringify([rects, objR, holes].map(a => a.map(r => [Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)])));
@@ -92,7 +93,7 @@ export function init() {
     for (let i = smBoxes.length - 1; i >= 0; i--) { const [o, b] = smBoxes[i]; if (inBox(b, x, y)) {
       const gy = Math.min(RT.H - 10, groundTop(o.x) + 6);
       RT.dragging = { k: 'sm', o, x0: x, y0: y, dy: (o.y == null ? gy : clamp(o.y, 120, RT.H - 10)) - y, moved: false }; RT.dragOff = x - o.x; cv.setPointerCapture(e.pointerId); return; } }
-    if (G.phase === 'rest' && G.restKind === 'write' && !G.card) { RT.drawing = { w: G.brush, pts: [{ x, y }] }; strokes.push(RT.drawing); cv.setPointerCapture(e.pointerId); RT.dirty = true; return; }
+    if (G.phase === 'rest' && G.restKind === 'write' && !G.card) { RT.drawing = { w: G.brush, pts: [{ x, y }] }; strokes.push(RT.drawing); if (strokes.length >= 4) wish('write'); cv.setPointerCapture(e.pointerId); RT.dirty = true; return; }
     if (tagBox && inBox(tagBox, x, y) && !(G.phase === 'rest' && G.restKind === 'write')) { openFrontGift(); return; }
     if (!(G.phase === 'rest' && G.restKind === 'write')) { const gb = giftBoxes.slice().reverse().find(b => inBox(b.box, x, y)); if (gb) { openGift(gb.i); return; } }
     if (inBox(tree.box, x, y)) { RT.dragging = { k: 'tree', x0: x, y0: y, ox: x - treeX(), oy: y - treeBase(), moved: false }; cv.setPointerCapture(e.pointerId); }
