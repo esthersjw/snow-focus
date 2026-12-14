@@ -143,6 +143,17 @@
   .acc canvas { width: 44px; height: 46px; }
   .acc.on { background: #E3ECFA; border-color: #8FA8DA; color: #2D4A86; }
 
+  /* ---------- 快捷菜单 ---------- */
+  #quick { width: 236px; padding: 12px 12px 8px; z-index: 88; box-sizing: border-box; }
+  #quick .qHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--ink2); font-size: 12.5px; }
+  #quick .qHead b { font-size: 24px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  #quick .qBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; }
+  #quick .qBtns .btn { padding: 9px 8px; } #quick .qBtns .wide { grid-column: span 2; }
+  #quick .pill { width: 100%; }
+  #quick .qFoot { display: flex; justify-content: space-between; margin-top: 4px; }
+  .qLink { border: 0; background: transparent; font: inherit; font-size: 12.5px; color: #557BBE; cursor: pointer; padding: 6px 2px; }
+  .qLink:hover { text-decoration: underline; }
+
   /* ---------- 控制面板 ---------- */
   #panel { z-index: 80; padding: 16px; }
   .sizeRow { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink2); }
@@ -252,6 +263,14 @@
   </div>
 </div>
 
+<!-- ============ 点圣诞树弹出的快捷菜单 ============ -->
+<div id="quick" class="card hidden">
+  <div class="qHead"><span id="qPhase"></span><b id="qTime"></b></div>
+  <div class="qBtns" id="qBtns"></div>
+  <button class="pill" data-toggle="autoNext">休息完自动开始下一个</button>
+  <div class="qFoot"><button class="qLink" data-q="album">收藏册</button><button class="qLink" data-q="more">更多设置…</button></div>
+</div>
+
 <!-- ============ 控制面板（浏览器和 Mac 应用共用） ============ -->
 <div id="panel" class="card hidden">
   <button class="x" data-cmd="panel" title="收起">×</button>
@@ -275,11 +294,12 @@
   <div class="row">
     <button class="pill" data-set="rest" data-val="random">随机</button><button class="pill" data-set="rest" data-val="snowman">堆雪人</button><button class="pill" data-set="rest" data-val="write">雪上写字</button><button class="pill" data-set="rest" data-val="melt">融雪</button>
   </div>
-  <div class="lbl">圣诞树（树和雪人都能拖到桌面任何地方）</div>
+  <div class="lbl">圣诞树（点树会弹出快捷菜单；树和雪人都能拖到桌面任何地方）</div>
   <div class="row">
     <button class="pill" data-set="tree" data-val="fir">绘本冷杉</button><button class="pill" data-set="tree" data-val="brush">蝴蝶结树</button><button class="pill" data-set="tree" data-val="scallop">花边小树</button><button class="pill" data-set="tree" data-val="none">不要树</button><button class="pill try" data-cmd="gallery">看看所有树</button>
   </div>
   <div class="sizeRow" style="margin-top:8px">树的大小 <input type="range" id="treeSize" min="50" max="220" step="1"> <button class="pill" data-cmd="treeHome">放回右下角</button></div>
+  <div class="row" style="margin-top:8px"><button class="pill" data-toggle="onTop">树和雪人总在最前面</button><span class="durHint">关掉后，它们待在桌面上，会被窗口挡住</span></div>
   <div class="note">鼠标放在树或雪人上，会出现一个小圆点，拖它就能放大缩小；触控板双指捏合也可以。</div>
   <div class="lbl">时长</div>
   <div class="row">
@@ -293,7 +313,7 @@
   </div>
   <div class="lbl">其他</div>
   <div class="row">
-    <button class="pill" data-toggle="autoNext">休息完自动开始</button><button class="pill" data-toggle="mouse">鼠标可以玩雪</button><button class="pill native-only" data-cmd="dockAX">让 Dock 上的雪更贴合</button>
+    <button class="pill" data-toggle="autoNext">休息完自动开始下一个</button><button class="pill" data-toggle="mouse">鼠标可以玩雪</button><button class="pill native-only" data-cmd="dockAX">让 Dock 上的雪更贴合</button>
   </div>
   <div class="note native-only" id="dockNote"></div>
   <div class="today" id="pToday"></div>
@@ -403,9 +423,10 @@ const RESTS = { snowman: '堆雪人', write: '雪上写字', melt: '融雪' };
 const PRESETS = { std: [25, 5, 15], long: [50, 10, 20], fast: [1, .5, .75], custom: null };   // custom 用 G.set.custom
 const G = {
   phase: 'idle', elapsed: 0, dur: 0, fullT: 0, restKind: null, fieldA: 0, fieldTarget: 0, brush: 16, cardMsg: '', card: false, cardStyle: 0, timeUpShown: false, isLong: false, trying: null, rounds: 0, panel: false, gallery: false, dockNote: '',
-  set: Object.assign({ author: '', snowType: 'powder', rest: 'random', tree: 'fir', preset: NATIVE ? 'std' : 'fast', autoNext: false, mouse: true, treeX: .9, treeY: null, treeS: 1, custom: [25, 5, 15] }, store.get('settings2', {})),
+  set: Object.assign({ author: '', snowType: 'powder', rest: 'random', tree: 'brush', preset: NATIVE ? 'std' : 'fast', autoNext: true, mouse: true, onTop: true, treeX: .9, treeY: null, treeS: 1, custom: [25, 5, 15] }, store.get('settings2', {})),
 };
-if (!TREES[G.set.tree] && G.set.tree !== 'none') G.set.tree = 'fir';
+if (!G.set.v3) { if (G.set.tree === 'fir') G.set.tree = 'brush'; G.set.autoNext = true; G.set.v3 = 1; store.set('settings2', G.set); }   // 默认：蝴蝶结树、休息完自动开始下一个
+if (!TREES[G.set.tree] && G.set.tree !== 'none') G.set.tree = 'brush';
 if (!TYPES[G.set.snowType]) G.set.snowType = 'powder';
 if (!RESTS[G.set.rest] && G.set.rest !== 'random') G.set.rest = 'random';
 (() => { const d = store.get('day', null), today = new Date().toDateString(); G.rounds = d && d.date === today ? d.rounds : 0; })();
@@ -418,7 +439,9 @@ const mins = () => (G.set.preset === 'custom' ? G.set.custom : PRESETS[G.set.pre
 //  雪按休止角往低处滑，挂不住就受重力掉下去。窗口移动时雪跟着窗口一起走。
 // =====================================================================
 const COL = 2;
-const WIN_R = 14, DOCK_R = 22;
+let WIN_R = 14; const DOCK_R = 22;   // 窗口圆角：macOS 26 起窗口圆角变大，由 Mac 外壳告诉我们系统版本
+// 专注进度 → 积雪厚度：开头一两分钟只铺薄薄一层，越往后越厚，看得出「慢慢堆起来」
+const snowCurve = p => { p = clamp(p, 0, 1); return .75 * Math.pow(p, 1.4) + .25 * Math.pow(Math.min(1, p / .25), .6); };
 const KIND = {
   win:    { max: 22, cap: 32, repose: 1.6, sig: [8, 26] },
   dock:   { max: 16, cap: 24, repose: 1.4, sig: [8, 24] },
@@ -502,7 +525,7 @@ class Surface {
   }
   grow(dt) {
     const [v, c] = this.volume(); if (!c || !this.k.max) return;
-    const target = clamp(this.prog, 0, 1) * this.k.max * c, deficit = target - v;
+    const target = snowCurve(this.prog) * this.k.max * c, deficit = target - v; this._v = v; this._t = target;
     if (deficit > .2) {
       const budget = deficit * Math.min(1, dt * 1.6) + .05;
       for (let k = 0; k < 5; k++) {
@@ -779,7 +802,11 @@ function updateFlakes(dt) {
       if (hit) {
         const [t, s] = hit;
         if (ty.bounce && !f.bounced) { f.bounced = true; f.y = t - 1; f.vy = -f.vy * .25; f.vx = rand(-30, 30); continue; }
-        if (G.phase === 'focus' || G.phase === 'full') s.deposit(f.x, Math.min(f.size * f.size * .22, 6), Math.max(2, f.size * .8));
+        if (G.phase === 'focus' || G.phase === 'full') {   // 落下来的雪花只补到当前该有的厚度，不会一开始就积很多
+          let a = Math.min(f.size * f.size * .22, 6);
+          if (s.k.max && s._t != null) { const room = s._t - s._v; a = room > 0 ? Math.min(a, room * .25 + .02) : .02; s._v += a; }
+          s.deposit(f.x, a, Math.max(2, f.size * .8));
+        }
         if (bits.length < 600) bits.push({ k: 'settle', x: f.x, y: t + 1, r: Math.min(f.size * .7, 4), life: 1, spr: (Math.random() * 8) | 0 });
         flakes.splice(i, 1);
       }
@@ -1336,17 +1363,22 @@ const treeCache = { key: '', c: document.createElement('canvas') };
 const TW = 340, TH = 374;
 function drawTree(g) {
   const style = G.set.tree; if (style === 'none') { tree.box = null; return; }
-  const sc = treeSc(), F = tree.fill * tree.mul;
+  const sc = treeSc(), F = snowCurve(tree.fill) * tree.mul;
   const key = [style, Math.round(F * 60), G.rounds, sc.toFixed(2), PXS.toFixed(2), (TREE_IMGS[style] || []).filter(imgReady).length, (GIFT_IMGS[style] || []).filter(o => imgReady(o.im)).length, col.slots.map(o => (o ? 1 : 0)).join('')].join('|');
   const c = treeCache.c;
   if (key !== treeCache.key) {
     treeCache.key = key; c.width = Math.ceil(TW * sc * PXS); c.height = Math.ceil(TH * sc * PXS);
     const tg = c.getContext('2d'); tg.setTransform(PXS * sc, 0, 0, PXS * sc, TW / 2 * sc * PXS, (TH - 8) * sc * PXS); drawTreeTo(tg, style, F, 0, col.slots);
+    try {   // 找到树真正的最高点（每棵树高矮不一样），点击范围和缩放圆点跟着它
+      const cw = c.width, ch = c.height, x0 = Math.floor(cw * .3), d = tg.getImageData(x0, 0, Math.ceil(cw * .4), ch).data, rw = Math.ceil(cw * .4);
+      let top = 0; outer: for (let yy = 0; yy < ch; yy += 2) for (let xx = 0; xx < rw; xx += 2) if (d[(yy * rw + xx) * 4 + 3] > 40) { top = yy; break outer; }
+      treeCache.top = top / (PXS * sc);
+    } catch (e) { treeCache.top = 20; }
   }
   const x = treeX(), base = treeBase();   // 放在地上时：正前方有礼物就抬一点，别被屏幕底边挡住；也可以拖到桌面任何地方
   const bx = x - TW / 2 * sc, by = base - (TH - 8) * sc;
   g.drawImage(c, bx, by, TW * sc, TH * sc);
-  tree.box = { x: x - 100 * sc, y: by + 20 * sc, w: 200 * sc, h: (TH - 28) * sc };
+  const vt = by + Math.max(0, (treeCache.top || 20) - 6) * sc; tree.box = { x: x - 100 * sc, y: vt, w: 200 * sc, h: base - vt };
   giftBoxes.length = 0;
   if (IMG_TREES && IMG_TREES.gifts && IMG_TREES.gifts[style]) {
     const lay = giftLayout(style);
@@ -1789,11 +1821,29 @@ async function cardAction(kind) {
 
 function render() {
   const g = lctx; g.clearRect(0, 0, W, H);
+  smBoxes.length = 0;
+  const top = G.set.onTop, held = o => !!dragging && ((dragging.k === 'tree' && o === tree) || (dragging.k === 'sm' && dragging.o === o));
+  if (!top) {   // 不置顶：树和雪人待在桌面上，被窗口和 Dock 挡住（正在拖的那个除外）
+    drawObjs(g, o => !held(o));
+    g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';
+    for (const e of winOrder) { const r = e.r; g.beginPath(); if (g.roundRect) g.roundRect(r.x, r.y, r.w, r.h, WIN_R); else g.rect(r.x, r.y, r.w, r.h); g.fill(); }
+    if (dockR) { g.beginPath(); if (g.roundRect) g.roundRect(dockR.x, dockR.y, dockR.w, dockR.h, DOCK_R); else g.rect(dockR.x, dockR.y, dockR.w, dockR.h); g.fill(); }
+    g.restore();
+  }
   for (let i = winOrder.length - 1; i >= 0; i--) drawBank(g, winOrder[i].s);
   if (dockS) drawBank(g, dockS);
-  drawTree(g);
-  smBoxes.length = 0;
+  drawObjs(g, top ? () => true : held);
+  smBox = (smBoxes.find(b => b[0] === sm) || [])[1] || null;
+  g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = grainPat; g.fillRect(0, 0, W, H); g.restore();
+  ctx.clearRect(0, 0, W, H); ctx.drawImage(layer, 0, 0, W, H);
+  drawRest();
+}
+// 被窗口挡住的地方（只在「不置顶」时有用）
+const covered = (x, y) => !G.set.onTop && (winOrder.some(e => inBox(e.r, x, y)) || (!!dockR && inBox(dockR, x, y)));
+function drawObjs(g, pick) {
+  if (pick(tree)) drawTree(g);
   for (const o of snowmen) {
+    if (!pick(o)) continue;
     const gy = o.y == null ? Math.min(H - 10, groundTop(o.x) + 6) : clamp(o.y, 120, H - 10); let by = gy, tilt = 0;
     if (o.lift) { by = clamp(o.lift.y, 120, H - 10); tilt = clamp(o.lift.vx * .004, -.25, .25); }
     else if (o.fall) { const p = clamp((T - o.fall.t) / .35, 0, 1); by = gy - (1 - bounce(p)) * 10; if (p >= 1) o.fall = null; }   // 放下时轻轻落一下
@@ -1803,9 +1853,8 @@ function render() {
     o._by = by; const box = drawSnowman(g, o, o.x, by, smSc(o), o.fill, o.anim, T); g.restore();
     smBoxes.push([o, box]);
   }
-  smBox = (smBoxes.find(b => b[0] === sm) || [])[1] || null;
-  g.save(); g.globalCompositeOperation = 'source-atop'; g.fillStyle = grainPat; g.fillRect(0, 0, W, H); g.restore();
-  ctx.clearRect(0, 0, W, H); ctx.drawImage(layer, 0, 0, W, H);
+}
+function drawRest() {
   drawField(ctx);
   for (const b of bits) {
     if (b.k === 'drip') { ctx.fillStyle = 'rgba(150,185,230,.85)'; const r = 2.2 * b.len + .6; ctx.beginPath(); ctx.moveTo(b.x, b.y - r * 2.2); ctx.quadraticCurveTo(b.x + r * 1.1, b.y - r * .2, b.x, b.y + r); ctx.quadraticCurveTo(b.x - r * 1.1, b.y - r * .2, b.x, b.y - r * 2.2); ctx.fill(); continue; }
@@ -1868,7 +1917,7 @@ function loop(now) {
   const busy = G.phase !== 'idle' || poked || T < tagSway.until || allSurfaces().some(s => s.jact) || flakes.length || bits.length || fa0 !== G.fieldA || (hov && T - hovT < 1.4) || snowmen.some(o => o.lift || o.fall || o.hop || (T - Math.max(0, ...Object.values(o.anim))) < 1);
   if (busy || dirty) { render(); dirty = false; }
   emitT += dt; if (emitT > .25) { emitT = 0; emit(); }
-  hitT += dt; if (hitT > .1) { hitT = 0; sendHits(); }
+  hitT += dt; if (hitT > .1) { hitT = 0; sendHits(); quickTick(); }
   requestAnimationFrame(loop);
 }
 
@@ -1894,7 +1943,7 @@ function togglePanel(force) {
   G.panel = force == null ? !G.panel : !!force;
   $('panel').classList.toggle('hidden', !G.panel);
   if (!NATIVE) $('sfItem').classList.toggle('on', G.panel);
-  if (G.panel) fwOpen('panel');
+  if (G.panel) { fwOpen('panel'); toggleQuick(false); }
   emit(); sendHits(true);
 }
 function toggleGallery(force) { G.gallery = force == null ? !G.gallery : !!force; $('gallery').classList.toggle('hidden', !G.gallery); if (G.gallery) { renderGallery(); fwOpen('gallery'); } sendHits(true); }
@@ -1958,12 +2007,48 @@ window.addEventListener('resize', fwReclamp);
 $('treeSize').addEventListener('input', e => { setScale({ k: 'tree' }, +e.target.value / 100); clearTimeout(scaleSave); scaleSave = setTimeout(saveSettings, 300); });
 $('smSize').addEventListener('input', e => { setScale({ k: 'sm', o: sm }, +e.target.value / 100); clearTimeout(scaleSave); scaleSave = setTimeout(saveSnowman, 300); });
 
+// =====================================================================
+//  点圣诞树：旁边弹出一个小菜单，能直接开始 / 暂停 / 跳过
+// =====================================================================
+let quickOpen = false, quickT = 0;
+function toggleQuick(on) {
+  quickOpen = on == null ? !quickOpen : !!on;
+  $('quick').classList.toggle('hidden', !quickOpen);
+  if (quickOpen) { if (G.panel) togglePanel(false); renderQuick(stateLabel()); placeQuick(); quickT = T; }
+  sendHits(true);
+}
+function renderQuick(st) {
+  $('qPhase').textContent = st.phase; $('qTime').textContent = st.time;
+  const m = mins(), focusMin = Math.round(m[0]);
+  const B = (cmd, text, cls = '') => `<button class="btn ${cls}" data-cmd="${cmd}">${text}</button>`;
+  let h = '';
+  if (G.phase === 'idle') h = B('start', '开始专注 ' + focusMin + ' 分钟', 'primary wide');
+  else if (G.phase === 'focus') h = B('pause', '暂停', 'primary') + B('stop', '结束') + B('skip', '直接完成这一轮', 'wide');
+  else if (G.phase === 'paused') h = B('start', '继续', 'primary') + B('stop', '结束');
+  else if (G.phase === 'full') h = B('skip', '开始休息', 'primary wide');
+  else if (G.phase === 'rest') h = B('skip', G.set.autoNext && !G.trying ? '休息好了，开始下一个' : '休息好了', 'primary wide') + B('stop', '结束', 'wide');
+  const q = $('qBtns'); if (q.dataset.h !== h) { q.innerHTML = h; q.dataset.h = h; }
+}
+function placeQuick() {   // 放在树的旁边（左边放得下就放左边），不跑出屏幕
+  const el = $('quick'), b = tree.box; if (!b) { el.style.left = (W - 260) + 'px'; el.style.top = (SAFE.t + 20) + 'px'; return; }
+  const S = safeBox(), w = el.offsetWidth || 236, h = el.offsetHeight || 200;
+  let x = b.x - w - 6; if (x < S.x) x = b.x + b.w + 6;
+  const y = clamp(b.y + b.h * .35 - h / 2, S.y, S.y + S.h - h);
+  el.style.left = clamp(x, S.x, S.x + S.w - w) / KX + 'px'; el.style.top = y / KY + 'px';
+}
+function quickTick() {   // 鼠标离开 8 秒后自己收起来
+  if (!quickOpen) return;
+  const r = mapRect($('quick').getBoundingClientRect()), b = tree.box, m = ptr;
+  if (inBox({ x: r.x - 20, y: r.y - 20, w: r.w + 40, h: r.h + 40 }, m.x, m.y) || (b && inBox(b, m.x, m.y))) quickT = T;
+  else if (T - quickT > 8) toggleQuick(false);
+}
+
 window.SnowApp = {
   setWindows, setDock,
   command(name, arg) {
     if (name === 'start') start(); else if (name === 'pause') pause(); else if (name === 'toggle') { G.phase === 'focus' ? pause() : start(); }
     else if (name === 'stop') stop(); else if (name === 'skip') skip();
-    else if (name === 'set') { const [k, v] = String(arg).split(':'); if (k === 'autoNext' || k === 'mouse') setSetting(k, v === 'toggle' ? !G.set[k] : v === 'true'); else { setSetting(k, v); if (k === 'preset' && v === 'custom') togglePanel(true); } }
+    else if (name === 'set') { const [k, v] = String(arg).split(':'); if (k === 'autoNext' || k === 'mouse' || k === 'onTop') setSetting(k, v === 'toggle' ? !G.set[k] : v === 'true'); else { setSetting(k, v); if (k === 'preset' && v === 'custom') togglePanel(true); } }
     else if (name === 'try') tryMode(arg);
     else if (name === 'panel') togglePanel(arg === 'open' ? true : arg === 'close' ? false : null);
     else if (name === 'gallery') toggleGallery();
@@ -1975,6 +2060,7 @@ window.SnowApp = {
     updateCards();
   },
   setMouse(x, y) { mouse.x = x; mouse.y = y; mouse.on = true; ptr.x = x; ptr.y = y; hoverAt(x, y); },
+  setOS(major) { WIN_R = major >= 26 ? 20 : 11; for (const e of wins.values()) e.s.set(e.s.x, e.s.y, e.s.w); dirty = true; },
   setSafe(t, b, l, r) { safeFromApp = true; Object.assign(SAFE, { t, b, l, r }); applySafe(); },
   setFloor(y) { FLOOR = y; dirty = true; if (!safeFromApp) { SAFE.b = Math.max(0, H - y); applySafe(); } },
   notice(text) { const n = $('pcNote'); if (n) n.textContent = text; },
@@ -2025,7 +2111,8 @@ function updatePanel(st) {
   const main = $('pMain'); main.textContent = G.phase === 'focus' ? '暂停' : G.phase === 'paused' ? '继续' : '开始下雪';
   main.disabled = G.phase === 'rest' || G.phase === 'full'; $('pSkip').disabled = G.phase === 'idle'; $('pStop').disabled = G.phase === 'idle';
   for (const b of document.querySelectorAll('#panel [data-set]')) b.classList.toggle('on', G.set[b.dataset.set] === b.dataset.val);
-  for (const b of document.querySelectorAll('#panel [data-toggle]')) b.classList.toggle('on', !!G.set[b.dataset.toggle]);
+  for (const b of document.querySelectorAll('[data-toggle]')) b.classList.toggle('on', !!G.set[b.dataset.toggle]);
+  if (quickOpen) renderQuick(st);
   if (document.activeElement !== $('treeSize')) $('treeSize').value = Math.round((G.set.treeS || 1) * 100);
   { const m = mins(); for (const inp of document.querySelectorAll('[data-dur]')) if (document.activeElement !== inp) inp.value = Math.round(m[+inp.dataset.dur] * 10) / 10; $('durRow').classList.toggle('off', G.set.preset !== 'custom'); }
   $('dockNote').textContent = G.dockNote;
@@ -2053,7 +2140,9 @@ $('pcName').addEventListener('input', e => { G.set.author = e.target.value.trim(
 $('gSnow').addEventListener('input', renderGallery); $('gRounds').addEventListener('input', renderGallery);
 document.addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.cmd) SnowApp.command(t.dataset.cmd);
+  if (t.dataset.q === 'more') { toggleQuick(false); togglePanel(true); }
+  if (t.dataset.q === 'album') { toggleQuick(false); toggleAlbum(true); }
+  if (t.dataset.cmd) { const inQ = !!t.closest('#quick'); SnowApp.command(t.dataset.cmd); if (inQ) toggleQuick(false); }
   if (t.dataset.set) { SnowApp.command('set', t.dataset.set + ':' + t.dataset.val); if (G.gallery) renderGallery(); }
   if (t.dataset.toggle) SnowApp.command('set', t.dataset.toggle + ':toggle');
   if (t.dataset.try) SnowApp.command('try', t.dataset.try);
@@ -2082,7 +2171,7 @@ document.addEventListener('click', e => {
   if (t.dataset.pc === 'close' || t.dataset.pc === 'again') { showCard(false); updateCards(); }
   if (t.dataset.pc === 'save' || t.dataset.pc === 'copy' || t.dataset.pc === 'share') cardAction(t.dataset.pc);
 });
-document.addEventListener('keydown', e => { if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; if (e.key === 'z' && (e.metaKey || e.ctrlKey) && G.restKind === 'write' && !G.card) { strokes.pop(); if (fw) wrRebuild(fw, strokes); dirty = true; return; } if (e.key === 'Escape') { if (!$('giftOpen').classList.contains('hidden')) { closeGiftOpen(); return; } if (!$('album').classList.contains('hidden')) { toggleAlbum(false); return; } if (G.card) { showCard(false); updateCards(); return; } if (G.gallery) toggleGallery(false); else if (G.panel) togglePanel(false); } });
+document.addEventListener('keydown', e => { if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; if (e.key === 'z' && (e.metaKey || e.ctrlKey) && G.restKind === 'write' && !G.card) { strokes.pop(); if (fw) wrRebuild(fw, strokes); dirty = true; return; } if (e.key === 'Escape') { if (quickOpen) { toggleQuick(false); return; } if (!$('giftOpen').classList.contains('hidden')) { closeGiftOpen(); return; } if (!$('album').classList.contains('hidden')) { toggleAlbum(false); return; } if (G.card) { showCard(false); updateCards(); return; } if (G.gallery) toggleGallery(false); else if (G.panel) togglePanel(false); } });
 
 // ---------- 鼠标：点树开面板 / 拖树 / 拖雪人 / 写字 ----------
 const inBox = (b, x, y) => b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
@@ -2096,14 +2185,17 @@ function zones() {
   if (G.phase === 'rest' && G.restKind === 'write') z.push({ x: 0, y: 0, w: W, h: H });   // 整个屏幕都是雪地
   return z;
 }
-const inZone = (x, y) => zones().some(r => inBox(r, x, y));
+const inZone = (x, y) => (G.phase === 'rest' && G.restKind === 'write') || (!covered(x, y) && zones().some(r => inBox(r, x, y))) || (!!dragging);
 function sendHits(force) {
   const rects = [];
   if (dragging || drawing || fwDrag) rects.push({ x: 0, y: 0, w: W, h: H });
-  for (const r of zones()) rects.push(r);
-  for (const id of ['smCard', 'wrCard', 'restPill', 'panel', 'gallery', 'postcard', 'album', 'giftOpen']) { const el = $(id); if (!el.classList.contains('hidden')) rects.push(mapRect(el.getBoundingClientRect())); }
-  const key = JSON.stringify(rects.map(r => [Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)]));
-  if (key !== lastHit || force) { lastHit = key; post({ type: 'hit', rects }); }
+  const objs = zones();
+  if (G.set.onTop || (G.phase === 'rest' && G.restKind === 'write')) for (const r of objs) rects.push(r);
+  for (const id of ['quick', 'smCard', 'wrCard', 'restPill', 'panel', 'gallery', 'postcard', 'album', 'giftOpen']) { const el = $(id); if (!el.classList.contains('hidden')) rects.push(mapRect(el.getBoundingClientRect())); }
+  // 不置顶时：树、雪人这些只在没被窗口挡住的地方能点
+  const holes = G.set.onTop ? [] : winOrder.map(e => e.r).concat(dockR ? [dockR] : []);
+  const objR = G.set.onTop ? [] : objs, key = JSON.stringify([rects, objR, holes].map(a => a.map(r => [Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)])));
+  if (key !== lastHit || force) { lastHit = key; post({ type: 'hit', rects, objs: objR, holes }); }
 }
 document.addEventListener('pointermove', e => {
   const x = mapX(e.clientX), y = mapY(e.clientY);
@@ -2131,6 +2223,7 @@ document.addEventListener('pointermove', e => {
 document.addEventListener('pointerleave', () => { mouse.on = false; });
 cv.addEventListener('pointerdown', e => {
   const x = mapX(e.clientX), y = mapY(e.clientY);
+  if (covered(x, y) && !(G.phase === 'rest' && G.restKind === 'write')) return;
   if (onKnob(x, y)) { const a = anchorOf(hov); dragging = { k: 'scale', h: hov, ax: a.x, ay: a.y, d0: Math.max(20, Math.hypot(x - a.x, y - a.y)), s0: getScale(hov) }; cv.setPointerCapture(e.pointerId); return; }
   for (let i = smBoxes.length - 1; i >= 0; i--) { const [o, b] = smBoxes[i]; if (inBox(b, x, y)) {
     const gy = Math.min(H - 10, groundTop(o.x) + 6);
@@ -2148,7 +2241,7 @@ const endPtr = () => {
     else o.hop = T;   // 平时点一下：它会蹦一下
     dirty = true;
   }
-  if (dragging && dragging.k === 'tree') { if (dragging.moved) saveSettings(); else togglePanel(); }
+  if (dragging && dragging.k === 'tree') { if (dragging.moved) { saveSettings(); if (quickOpen) placeQuick(); } else toggleQuick(); }
   if (dragging && dragging.k === 'scale') { if (dragging.h.k === 'tree') saveSettings(); else saveSnowman(); }
   dragging = null; drawing = null;
 };
@@ -2162,12 +2255,13 @@ function objAt(x, y, pad = 0) {
 }
 const sameObj = (a, b) => !!a && !!b && a.k === b.k && a.o === b.o;
 function boxOf(h) { return !h ? null : h.k === 'tree' ? tree.box : ((smBoxes.find(e => e[0] === h.o) || [])[1] || null); }
-function knobPos() { const b = boxOf(hov); return b ? { x: b.x + b.w, y: b.y } : null; }
+function knobPos() { const b = boxOf(hov); if (!b) return null; return hov.k === 'tree' ? { x: b.x + b.w * .5 + b.w * .32, y: b.y + 10 } : { x: b.x + b.w - 2, y: b.y + 2 }; }
 const knobOn = () => !!hov && ((T - hovT < 1.3 && T - hovS > .3) || (dragging && dragging.k === 'scale') || !!gest) && !(G.phase === 'rest' && G.restKind === 'write');
-function onKnob(x, y) { if (!knobOn()) return false; const k = knobPos(); return !!k && Math.hypot(x - k.x, y - k.y) < 15; }
+function onKnob(x, y) { if (!knobOn()) return false; const k = knobPos(); return !!k && !covered(k.x, k.y) && Math.hypot(x - k.x, y - k.y) < 15; }
 function hoverAt(x, y) {
   if (dragging && dragging.k !== 'tree' && dragging.k !== 'sm') return;
   if (onKnob(x, y)) { hovT = T; return; }
+  if (!dragging && covered(x, y)) return;
   const o = dragging ? (dragging.k === 'tree' ? { k: 'tree' } : { k: 'sm', o: dragging.o }) : objAt(x, y, 10);
   if (o) { if (!sameObj(o, hov) || T - hovT > 1.3) { hovS = T; dirty = true; } hov = o; hovT = T; }
 }
@@ -2179,11 +2273,9 @@ function setScale(h, v) {
   dirty = true;
 }
 function drawKnob(g) {
-  if (!knobOn()) return; const k = knobPos(); if (!k) return;
+  if (!knobOn()) return; const k = knobPos(); if (!k || covered(k.x, k.y)) return;
   const a = clamp(1.3 - (T - hovT), 0, 1);
   g.save(); g.globalAlpha = dragging && dragging.k === 'scale' ? 1 : a;
-  const b = boxOf(hov);   // 虚线框：告诉人「这个东西被选中了，拖角上的圆点改大小」
-  if (b) { g.strokeStyle = 'rgba(95,134,201,.55)'; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.beginPath(); if (g.roundRect) g.roundRect(b.x, b.y, b.w, b.h, 10); else g.rect(b.x, b.y, b.w, b.h); g.stroke(); g.setLineDash([]); }
   g.shadowColor = 'rgba(30,50,90,.28)'; g.shadowBlur = 6; g.shadowOffsetY = 1;
   g.fillStyle = '#fff'; g.beginPath(); g.arc(k.x, k.y, 11, 0, 7); g.fill(); g.shadowColor = 'transparent';
   g.strokeStyle = '#5F86C9'; g.lineWidth = 1.8; g.lineCap = 'round'; g.lineJoin = 'round';
@@ -2195,7 +2287,7 @@ function drawKnob(g) {
 let scaleSave = 0;
 function nudgeScale(h, f) { setScale(h, getScale(h) * f); if (!sameObj(h, hov)) hovS = T - 1; hov = h; hovT = T; clearTimeout(scaleSave); scaleSave = setTimeout(() => { if (h.k === 'tree') saveSettings(); else saveSnowman(); }, 400); }
 cv.addEventListener('wheel', e => {
-  const x = mapX(e.clientX), y = mapY(e.clientY), h = objAt(x, y);
+  const x = mapX(e.clientX), y = mapY(e.clientY), h = covered(x, y) ? null : objAt(x, y);
   if (!h || (G.phase === 'rest' && G.restKind === 'write')) return;
   e.preventDefault(); nudgeScale(h, Math.exp(-clamp(e.deltaY, -60, 60) * (e.ctrlKey ? .012 : .003)));
 }, { passive: false });

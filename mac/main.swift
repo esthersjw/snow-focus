@@ -26,6 +26,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var web: SnowWebView!
     var statusItem: NSStatusItem!
     var hitRects: [CGRect] = []
+    var objRects: [CGRect] = []
+    var holeRects: [CGRect] = []
     var lastSafe = ""
     var state: [String: Any] = [:]
     var lastWindowsJSON = ""
@@ -283,6 +285,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         let pt = CGPoint(x: x, y: y)
         var inside = false
         for r in hitRects where r.contains(pt) { inside = true; break }
+        if !inside && objRects.contains(where: { $0.contains(pt) }) && !holeRects.contains(where: { $0.contains(pt) }) { inside = true }
         if window.ignoresMouseEvents == inside {
             window.ignoresMouseEvents = !inside
         }
@@ -301,17 +304,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             state = body
             if let title = body["title"] as? String { statusItem.button?.title = title }
         case "hit":
-            var rects: [CGRect] = []
-            if let arr = body["rects"] as? [[String: Any]] {
-                for r in arr {
-                    let x = (r["x"] as? NSNumber)?.doubleValue ?? 0
-                    let y = (r["y"] as? NSNumber)?.doubleValue ?? 0
-                    let w = (r["w"] as? NSNumber)?.doubleValue ?? 0
-                    let h = (r["h"] as? NSNumber)?.doubleValue ?? 0
-                    rects.append(CGRect(x: x, y: y, width: w, height: h))
+            func parse(_ key: String) -> [CGRect] {
+                var out: [CGRect] = []
+                if let arr = body[key] as? [[String: Any]] {
+                    for r in arr {
+                        let x = (r["x"] as? NSNumber)?.doubleValue ?? 0
+                        let y = (r["y"] as? NSNumber)?.doubleValue ?? 0
+                        let w = (r["w"] as? NSNumber)?.doubleValue ?? 0
+                        let h = (r["h"] as? NSNumber)?.doubleValue ?? 0
+                        out.append(CGRect(x: x, y: y, width: w, height: h))
+                    }
                 }
+                return out
             }
-            hitRects = rects
+            hitRects = parse("rects")
+            objRects = parse("objs")     // 树、雪人：不置顶时只在没被窗口挡住的地方能点
+            holeRects = parse("holes")
         case "dockAX":
             let opts = [kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String: true] as CFDictionary
             _ = AXIsProcessTrustedWithOptions(opts)
@@ -330,6 +338,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         case "quit":
             NSApp.terminate(nil)
         case "ready":
+            js("SnowApp.setOS(\(ProcessInfo.processInfo.operatingSystemVersion.majorVersion))")
+            lastSafe = ""
             lastWindowsJSON = ""
             lastDockJSON = ""
             lastDockStatus = ""
