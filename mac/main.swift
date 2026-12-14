@@ -26,6 +26,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     var web: SnowWebView!
     var statusItem: NSStatusItem!
     var hitRects: [CGRect] = []
+    var lastSafe = ""
     var state: [String: Any] = [:]
     var lastWindowsJSON = ""
     var lastDockJSON = ""
@@ -126,6 +127,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
     @objc func screensChanged() {
         window.setFrame(screen.frame, display: true)
         lastFloor = -1
+        lastSafe = ""
         lastWindowsJSON = ""
         lastDockJSON = ""
         pushDock()
@@ -147,6 +149,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
         if abs(floorY - lastFloor) > 0.5 {
             lastFloor = floorY
             js("SnowApp.setFloor(\(Double(floorY)))")
+        }
+        // 菜单栏和 Dock 占掉的地方：小窗口不会跑到它们下面
+        let safe = "\(Double(sf.maxY - vf.maxY)), \(Double(vf.minY - sf.minY)), \(Double(vf.minX - sf.minX)), \(Double(sf.maxX - vf.maxX))"
+        if safe != lastSafe {
+            lastSafe = safe
+            js("SnowApp.setSafe(\(safe))")
         }
 
         let options: CGWindowListOption = [.optionOnScreenOnly, .excludeDesktopElements]

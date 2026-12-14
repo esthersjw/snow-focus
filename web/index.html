@@ -62,30 +62,46 @@
   .foot .time { flex: 1; color: var(--ink2); font-variant-numeric: tabular-nums; }
   .x { position: absolute; right: 10px; top: 8px; border: 0; background: transparent; font-size: 20px; line-height: 1; color: var(--ink2); cursor: pointer; padding: 4px 6px; border-radius: 8px; }
   .x:hover { background: #EEF2F8; }
-  #toast { left: 50%; top: 100px; transform: translateX(-50%); font-size: 15px; font-weight: 600; padding: 12px 20px; transition: opacity .4s; pointer-events: none; }
+  :root { --st: 26px; --sb: 0px; --sl: 0px; --sr: 0px; }
+  #toast { z-index: 100001; left: 50%; top: calc(var(--st) + 64px); transform: translateX(-50%); font-size: 15px; font-weight: 600; padding: 12px 20px; transition: opacity .4s; pointer-events: none; }
   #toast.fade { opacity: 0; }
-  #restPill { left: 50%; transform: translateX(-50%); top: 40px; display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 16px; border-radius: 999px; }
+  #restPill { left: 50%; transform: translateX(-50%); top: calc(var(--st) + 12px); display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 16px; border-radius: 999px; }
   #restPill .time { color: var(--ink2); font-variant-numeric: tabular-nums; }
   #smCard { width: 300px; }
-  #wrCard { left: 50%; top: 36px; transform: translateX(-50%); padding: 10px 12px 10px 18px; border-radius: 20px; }
+  #wrCard { left: 50%; top: calc(var(--st) + 10px); transform: translateX(-50%); padding: 10px 12px 10px 18px; border-radius: 20px; }
   #wrCard .wrRow { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-  #postcard { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(860px, calc(100vw - 40px)); z-index: 85; padding: 18px 20px; box-sizing: border-box; max-height: calc(100vh - 30px); overflow-y: auto; }
-  #pcStage { position: relative; border-radius: 12px; box-shadow: 0 8px 24px rgba(40,60,100,.18); overflow: hidden; }
+  /* ---------- 可以拖动、可以改大小的小窗口（贺卡、收藏册、选树、控制面板） ---------- */
+  .fw { display: flex; flex-direction: column; overflow: hidden; box-sizing: border-box; }
+  .fw .whead { flex: none; cursor: grab; padding-right: 34px; -webkit-user-select: none; user-select: none; }
+  .fw .whead:active { cursor: grabbing; }
+  .fw .fwBody { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+  .grip { position: absolute; right: 2px; bottom: 2px; width: 18px; height: 18px; cursor: nwse-resize; z-index: 3; border-radius: 0 0 14px 0;
+    background: linear-gradient(135deg, transparent 52%, rgba(80,100,140,.35) 52%, rgba(80,100,140,.35) 58%, transparent 58%, transparent 70%, rgba(80,100,140,.35) 70%, rgba(80,100,140,.35) 76%, transparent 76%); }
+  .grip:hover { background-color: rgba(95,134,201,.10); }
+  #postcard { z-index: 85; padding: 16px 18px; }
+  .pcBody { flex: 1 1 auto; min-height: 0; display: flex; gap: 18px; margin-top: 4px; }
+  .pcLeft { flex: 1 1 auto; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .pcRight { flex: none; width: 292px; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding: 2px 4px 2px 2px; }
+  .pcRight .lbl { margin: 4px 0 0; }
+  #postcard.narrow .pcBody { flex-direction: column; gap: 10px; }
+  #postcard.narrow .pcRight { width: auto; flex: 0 1 auto; max-height: 46%; }
+  .pcRight > * { flex: none; }
+  .pcFoot { flex: none; display: flex; align-items: center; gap: 8px; margin-top: 12px; padding-right: 10px; }
+  .pcFoot .time { flex: 1; min-width: 0; color: var(--ink2); font-size: 12px; }
+  #pcStage { position: relative; flex: none; width: 100%; border-radius: 12px; box-shadow: 0 8px 24px rgba(40,60,100,.18); overflow: hidden; }
   #pcImg { display: block; width: 100%; height: auto; -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
   #pcStkLayer { position: absolute; inset: 0; }
   .stk { position: absolute; cursor: grab; touch-action: none; }
   .stk img { display: block; width: 100%; height: auto; pointer-events: none; filter: drop-shadow(0 1px 1.5px rgba(30,40,70,.12)); }
   .stk .sx { position: absolute; right: -8px; top: -8px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: rgba(40,50,80,.75); color: #fff; font-size: 13px; line-height: 22px; padding: 0; cursor: pointer; display: none; }
   .stk:hover .sx { display: block; }
-  .pcDeco { margin-top: 10px; display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; align-items: center; }
-  .pcDeco .lbl { margin: 0; white-space: nowrap; }
   .pcPick { display: flex; gap: 6px; overflow-x: auto; padding: 2px; min-height: 52px; align-items: center; }
   .pcPick .pi { flex: none; width: 46px; height: 50px; border-radius: 9px; border: 1px solid rgba(80,100,140,.18); background: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 3px; box-sizing: border-box; }
   .pcPick .pi img { max-width: 100%; max-height: 100%; pointer-events: none; }
   .pcPick .pi.on { outline: 2px solid #5F86C9; }
   .pcPick .pi.def { font-size: 11px; color: var(--ink); width: auto; padding: 0 9px; }
   .pcPick .empty { font-size: 12px; color: rgba(60,70,95,.55); }
-  #giftOpen { position: fixed; inset: 0; z-index: 95; display: flex; align-items: center; justify-content: center; background: rgba(28,40,72,.30); }
+  #giftOpen { position: fixed; inset: 0; z-index: 100000; display: flex; align-items: center; justify-content: center; background: rgba(28,40,72,.30); }
   #giftOpen.hidden { display: none; }
   #goBox { position: relative; width: 360px; height: 430px; }
   #goGift { position: absolute; left: 50%; top: 120px; width: 150px; transform: translateX(-50%); transition: transform .35s ease-in, opacity .3s; filter: drop-shadow(0 10px 16px rgba(20,35,70,.3)); }
@@ -102,7 +118,8 @@
   #goText .n { font-size: 19px; font-weight: 700; margin: 3px 0 10px; }
   #goText .new { display: inline-block; font-size: 11px; font-weight: 700; color: #fff; background: #E0574A; border-radius: 999px; padding: 1px 7px; margin-left: 6px; vertical-align: 3px; }
   #goText .row { justify-content: center; }
-  #album { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(820px, calc(100vw - 32px)); z-index: 90; padding: 20px 22px; box-sizing: border-box; max-height: calc(100vh - 40px); overflow-y: auto; }
+  #album { z-index: 90; padding: 20px 22px; }
+  #album #alGrid { margin-top: 4px; }
   #alGrid h4 { margin: 14px 0 6px; font-size: 13px; color: rgba(60,70,95,.7); font-weight: 600; }
   .alRow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
   .ai { position: relative; border-radius: 12px; background: #fff; border: 1px solid rgba(80,100,140,.12); padding: 8px 6px 6px; text-align: center; }
@@ -113,23 +130,23 @@
   .ai.no b { color: rgba(60,70,95,.4); }
   .ai .cnt { position: absolute; right: 6px; top: 5px; font-size: 11px; color: rgba(60,70,95,.6); }
   html:not(.demo) .demo-only { display: none !important; }
-  #postcard .pcBar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
   .durRow { gap: 10px 14px; align-items: center; font-size: 12.5px; color: var(--ink); }
   .durRow.off { opacity: .55; }
   .durRow input { font: inherit; font-size: 13px; width: 52px; padding: 4px 6px; border-radius: 8px; border: 1px solid rgba(80,100,140,.22); background: #fff; color: var(--ink); text-align: center; -webkit-user-select: text; user-select: text; }
   .durRow input:focus { outline: 2px solid #8FA8DA; }
   .durHint { font-size: 11.5px; color: rgba(60,70,95,.55); }
-  #pcName { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(80,100,140,.22); width: 220px; background: #fff; color: var(--ink); -webkit-user-select: text; user-select: text; }
+  #pcName { font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(80,100,140,.22); width: 100%; box-sizing: border-box; background: #fff; color: var(--ink); -webkit-user-select: text; user-select: text; }
   #pcName:focus, #pcMsg:focus { outline: 2px solid #8FA8DA; }
-  #pcMsg { display: block; width: 100%; box-sizing: border-box; margin-top: 10px; font: inherit; font-size: 14px; line-height: 1.5; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(80,100,140,.22); background: #fff; color: var(--ink); resize: none; -webkit-user-select: text; user-select: text; }
+  #pcMsg { display: block; width: 100%; box-sizing: border-box; margin: 0; font: inherit; font-size: 14px; line-height: 1.5; padding: 8px 12px; border-radius: 10px; border: 1px solid rgba(80,100,140,.22); background: #fff; color: var(--ink); resize: none; -webkit-user-select: text; user-select: text; }
   .accs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
   .acc { border: 1px solid rgba(80,100,140,.16); background: #fff; border-radius: 12px; padding: 4px 2px 3px; cursor: pointer; display: flex; flex-direction: column; align-items: center; font-size: 11px; color: var(--ink2); }
   .acc canvas { width: 44px; height: 46px; }
   .acc.on { background: #E3ECFA; border-color: #8FA8DA; color: #2D4A86; }
 
   /* ---------- 控制面板 ---------- */
-  #panel { width: 338px; z-index: 80; padding: 16px; max-height: calc(100vh - 70px); overflow-y: auto; box-sizing: border-box; }
-  html.demo #panel { top: 32px; right: 12px; }
+  #panel { z-index: 80; padding: 16px; }
+  .sizeRow { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink2); }
+  .sizeRow input[type=range] { flex: 1; min-width: 80px; }
   #panel .status { display: flex; align-items: baseline; justify-content: space-between; padding-right: 28px; }
   #panel .big { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
   #panel .bar2 { height: 6px; border-radius: 3px; background: #EEF2F8; margin: 8px 0 12px; overflow: hidden; }
@@ -137,11 +154,11 @@
   #panel .ctl { display: flex; gap: 6px; } #panel .ctl .btn { flex: 1; }
   #panel .today { margin-top: 12px; color: var(--ink2); font-size: 12px; line-height: 1.5; }
   #panel .note { color: var(--ink2); font-size: 11.5px; margin-top: 6px; line-height: 1.5; }
-  #demoHint { left: 24px; top: 40px; width: 290px; font-size: 12.5px; line-height: 1.6; color: var(--ink2); }
+  #demoHint { left: 24px; top: calc(var(--st) + 14px); width: 290px; font-size: 12.5px; line-height: 1.6; color: var(--ink2); }
   #demoHint b { color: var(--ink); }
 
   /* ---------- 圣诞树预览 ---------- */
-  #gallery { left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(1000px, calc(100vw - 32px)); z-index: 90; padding: 20px 22px; box-sizing: border-box; max-height: calc(100vh - 40px); overflow-y: auto; }
+  #gallery { z-index: 90; padding: 20px 22px; }
   #gallery .trees { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
   #gallery .tc { border-radius: 14px; background: linear-gradient(180deg, #A8BFE6, #DCE6F6 78%, #F7FAFE 78%); display: flex; flex-direction: column; align-items: center; padding-bottom: 10px; border: 2px solid transparent; }
   #gallery .tc.on { border-color: #5F86C9; }
@@ -196,6 +213,8 @@
   <div class="row"><button class="pill" data-balls="2">2 个</button><button class="pill" data-balls="3">3 个</button></div>
   <div class="lbl">配饰</div>
   <div class="accs" id="accGrid"></div>
+  <div class="lbl">大小</div>
+  <div class="sizeRow"><input type="range" id="smSize" min="50" max="250" step="1"></div>
   <div class="lbl">表情</div>
   <div class="row"><button class="pill" data-face="dots">豆豆嘴</button><button class="pill" data-face="smile">微笑</button><button class="pill" data-face="o">惊讶</button><button class="pill" data-face="sleepy">困困</button></div>
   <div class="foot"><span class="time" id="smTime"></span><button class="btn" data-sm="remove">推倒它</button><button class="btn" data-sm="new">再堆一个</button><button class="btn primary" data-cmd="skip">休息好了</button></div>
@@ -211,19 +230,20 @@
 
 <div id="postcard" class="card hidden">
   <button class="x" data-pc="close" title="回去接着写">×</button>
-  <div class="t">你的雪地贺卡</div>
-  <div class="sub" id="pcSub">写几句想说的话、换个样式，然后保存或分享</div>
-  <div id="pcStage"><img id="pcImg" alt="雪地贺卡" draggable="false"><div id="pcStkLayer"></div></div>
-  <div class="pcBar">
-    <div class="row"><button class="pill" data-pcs="0">圣诞信封</button><button class="pill" data-pcs="1">雪夜蓝</button><button class="pill" data-pcs="2">晴天雪</button></div>
-    <input id="pcName" maxlength="24" placeholder="落款（可以不填）">
+  <div class="whead"><div class="t">你的雪地贺卡</div><div class="sub" id="pcSub">写几句想说的话、换个样式，然后保存或分享。拖标题可以移动，拖右下角可以改大小</div></div>
+  <div class="pcBody">
+    <div class="pcLeft"><div id="pcStage"><img id="pcImg" alt="雪地贺卡" draggable="false"><div id="pcStkLayer"></div></div></div>
+    <div class="pcRight">
+      <div class="lbl">样式</div>
+      <div class="row"><button class="pill" data-pcs="0">圣诞信封</button><button class="pill" data-pcs="1">雪夜蓝</button><button class="pill" data-pcs="2">晴天雪</button></div>
+      <div class="lbl">想说的话</div>
+      <textarea id="pcMsg" maxlength="60" rows="3" placeholder="想对 TA 说点什么？会用手写字写在贺卡右边（可以不填）"></textarea>
+      <input id="pcName" maxlength="24" placeholder="落款（可以不填）">
+      <div class="lbl">邮票</div><div class="pcPick" id="pcStamps"></div>
+      <div class="lbl">贴纸</div><div class="pcPick" id="pcStks"></div>
+    </div>
   </div>
-  <textarea id="pcMsg" maxlength="60" rows="2" placeholder="想对 TA 说点什么？会用手写字写在贺卡右边（可以不填）"></textarea>
-  <div class="pcDeco">
-    <div class="lbl">邮票</div><div class="pcPick" id="pcStamps"></div>
-    <div class="lbl">贴纸</div><div class="pcPick" id="pcStks"></div>
-  </div>
-  <div class="foot">
+  <div class="pcFoot">
     <span class="time" id="pcNote"></span>
     <button class="btn" data-pc="again">再写一张</button>
     <button class="btn" data-pc="copy">复制图片</button>
@@ -235,8 +255,9 @@
 <!-- ============ 控制面板（浏览器和 Mac 应用共用） ============ -->
 <div id="panel" class="card hidden">
   <button class="x" data-cmd="panel" title="收起">×</button>
-  <div class="status"><span id="pPhase">准备好了吗</span><span class="big" id="pTime">25:00</span></div>
-  <div class="bar2"><i id="pBar"></i></div>
+  <div class="whead"><div class="status"><span id="pPhase">准备好了吗</span><span class="big" id="pTime">25:00</span></div>
+  <div class="bar2"><i id="pBar"></i></div></div>
+  <div class="fwBody">
   <div class="ctl">
     <button class="btn primary" id="pMain" data-cmd="toggle">开始下雪</button>
     <button class="btn" data-cmd="skip" id="pSkip">跳过</button>
@@ -254,10 +275,12 @@
   <div class="row">
     <button class="pill" data-set="rest" data-val="random">随机</button><button class="pill" data-set="rest" data-val="snowman">堆雪人</button><button class="pill" data-set="rest" data-val="write">雪上写字</button><button class="pill" data-set="rest" data-val="melt">融雪</button>
   </div>
-  <div class="lbl">圣诞树（也可以直接拖动树换位置）</div>
+  <div class="lbl">圣诞树（树和雪人都能拖到桌面任何地方）</div>
   <div class="row">
     <button class="pill" data-set="tree" data-val="fir">绘本冷杉</button><button class="pill" data-set="tree" data-val="brush">蝴蝶结树</button><button class="pill" data-set="tree" data-val="scallop">花边小树</button><button class="pill" data-set="tree" data-val="none">不要树</button><button class="pill try" data-cmd="gallery">看看所有树</button>
   </div>
+  <div class="sizeRow" style="margin-top:8px">树的大小 <input type="range" id="treeSize" min="50" max="220" step="1"> <button class="pill" data-cmd="treeHome">放回右下角</button></div>
+  <div class="note">鼠标放在树或雪人上，会出现一个小圆点，拖它就能放大缩小；触控板双指捏合也可以。</div>
   <div class="lbl">时长</div>
   <div class="row">
     <button class="pill" data-set="preset" data-val="std">25 / 5 分钟</button><button class="pill" data-set="preset" data-val="long">50 / 10 分钟</button><button class="pill" data-set="preset" data-val="fast">演示 1 分钟</button><button class="pill" data-set="preset" data-val="custom">自定义</button>
@@ -275,6 +298,7 @@
   <div class="note native-only" id="dockNote"></div>
   <div class="today" id="pToday"></div>
   <div class="foot native-only"><span class="time">点圣诞树或 Dock 图标可再次打开</span><button class="btn danger" data-cmd="quit">退出</button></div>
+  </div>
 </div>
 
 <div id="giftOpen" class="hidden">
@@ -285,20 +309,20 @@
 </div>
 <div id="album" class="card hidden">
   <button class="x" data-al="close" title="关上">×</button>
-  <div class="t">我的收藏册</div>
-  <div class="sub" id="alSub"></div>
+  <div class="whead"><div class="t">我的收藏册</div>
+  <div class="sub" id="alSub"></div></div>
   <div class="row"><button class="pill" data-alk="stamp">邮票</button><button class="pill" data-alk="sticker">贴纸</button></div>
-  <div id="alGrid"></div>
+  <div id="alGrid" class="fwBody"></div>
 </div>
 <div id="gallery" class="card hidden">
   <button class="x" data-cmd="gallery" title="关闭">×</button>
-  <div class="t">选一棵圣诞树</div>
-  <div class="sub">拖动滑块，看看积雪和装饰多起来是什么样</div>
+  <div class="whead"><div class="t">选一棵圣诞树</div>
+  <div class="sub">拖动滑块，看看积雪和装饰多起来是什么样</div></div>
   <div class="sliders">
     <label>积雪 <input type="range" id="gSnow" min="0" max="100" value="60"></label>
     <label>完成轮数（礼物） <input type="range" id="gRounds" min="0" max="10" value="4"></label>
   </div>
-  <div class="trees" id="gTrees"></div>
+  <div class="fwBody"><div class="trees" id="gTrees"></div></div>
 </div>
 
 <div id="demoHint" class="card demo-only">
@@ -343,6 +367,8 @@ const cv = $('snow'), ctx = cv.getContext('2d');
 const layer = document.createElement('canvas'), lctx = layer.getContext('2d');
 let W = 0, H = 0, DPR = 1, FLOOR = null, T = 0, dirty = true, KX = 1, KY = 1, OX = 0, OY = 0, PXS = 1;
 const floorY = () => FLOOR == null ? H : FLOOR;
+// 屏幕上真正能放东西的范围（去掉菜单栏和 Dock），单位是 CSS 像素
+const SAFE = { t: NATIVE ? 38 : 26, b: 0, l: 0, r: 0 };
 const mapX = cx => (cx - OX) * KX, mapY = cy => (cy - OY) * KY;
 const mapRect = b => ({ x: mapX(b.left), y: mapY(b.top), w: b.width * KX, h: b.height * KY });
 
@@ -377,7 +403,7 @@ const RESTS = { snowman: '堆雪人', write: '雪上写字', melt: '融雪' };
 const PRESETS = { std: [25, 5, 15], long: [50, 10, 20], fast: [1, .5, .75], custom: null };   // custom 用 G.set.custom
 const G = {
   phase: 'idle', elapsed: 0, dur: 0, fullT: 0, restKind: null, fieldA: 0, fieldTarget: 0, brush: 16, cardMsg: '', card: false, cardStyle: 0, timeUpShown: false, isLong: false, trying: null, rounds: 0, panel: false, gallery: false, dockNote: '',
-  set: Object.assign({ author: '', snowType: 'powder', rest: 'random', tree: 'fir', preset: NATIVE ? 'std' : 'fast', autoNext: false, mouse: true, treeX: .9, custom: [25, 5, 15] }, store.get('settings2', {})),
+  set: Object.assign({ author: '', snowType: 'powder', rest: 'random', tree: 'fir', preset: NATIVE ? 'std' : 'fast', autoNext: false, mouse: true, treeX: .9, treeY: null, treeS: 1, custom: [25, 5, 15] }, store.get('settings2', {})),
 };
 if (!TREES[G.set.tree] && G.set.tree !== 'none') G.set.tree = 'fir';
 if (!TYPES[G.set.snowType]) G.set.snowType = 'powder';
@@ -493,21 +519,25 @@ const wins = new Map(); let winOrder = [];
 let dockS = null, dockR = null;
 const tree = { fill: 0, mul: 1, box: null };
 // 可以堆很多个雪人，每个都能随时拖到桌面任意位置（像小宠物）；sm 指向正在装扮的那个
-const newSm = (x, o = {}) => Object.assign({ x, balls: 2, acc: { carrot: true, muffler: true, arms: true }, face: 'dots', anim: {}, fill: 0, lift: null, fall: null, hop: null, y: null }, o);
+const newSm = (x, o = {}) => Object.assign({ x, s: 1, balls: 2, acc: { carrot: true, muffler: true, arms: true }, face: 'dots', anim: {}, fill: 0, lift: null, fall: null, hop: null, y: null }, o);
 const snowmen = (() => {
   let list = store.get('snowmen2', null);
   if (!list) { const old = store.get('snowman', null); list = old && old.exists ? [old] : []; }
-  return list.map(o => newSm(o.x, { balls: o.balls === 3 ? 3 : 2, acc: o.acc || {}, face: o.face || 'dots', y: typeof o.y === 'number' ? o.y : null }));
+  return list.map(o => newSm(o.x, { balls: o.balls === 3 ? 3 : 2, acc: o.acc || {}, face: o.face || 'dots', y: typeof o.y === 'number' ? o.y : null, s: typeof o.s === 'number' ? o.s : 1 }));
 })();
 let sm = snowmen[snowmen.length - 1] || newSm(0);
-const saveSnowman = () => store.set('snowmen2', snowmen.map(o => ({ x: Math.round(o.x), y: o.y == null ? null : Math.round(o.y), balls: o.balls, acc: o.acc, face: o.face })));
+const saveSnowman = () => store.set('snowmen2', snowmen.map(o => ({ x: Math.round(o.x), y: o.y == null ? null : Math.round(o.y), balls: o.balls, acc: o.acc, face: o.face, s: Math.round((o.s || 1) * 100) / 100 })));
 const eachSm = f => snowmen.forEach(f);
 
 const flakes = [], bits = [];
 let spawnAcc = 0;
 const mouse = { x: -999, y: -999, on: false };
 const allSurfaces = () => { const a = winOrder.map(e => e.s); if (dockS) a.push(dockS); a.push(ground); return a; };
-const treeSc = () => clamp(H / 900, .78, 1.12);
+const TREE_S = [.5, 2.2], SM_S = [.5, 2.5];
+const treeSc = () => clamp(H / 900, .78, 1.12) * clamp(G.set.treeS || 1, TREE_S[0], TREE_S[1]);
+const smSc = o => clamp(H / 900, .85, 1.15) * clamp(o.s || 1, SM_S[0], SM_S[1]);
+function treeGround(x, sc) { return Math.min(H - 6 - (col.slots[4] ? 12 : 4) * sc, groundTop(x) + 8); }
+function treeBase() { const sc = treeSc(), x = treeX(), g = treeGround(x, sc); return G.set.treeY == null ? g : Math.min(G.set.treeY, g); }
 const treeX = () => clamp(G.set.treeX, .05, .95) * W;
 
 function measure() {
@@ -1269,7 +1299,7 @@ function renderAlbum() {
     }
   }
 }
-function toggleAlbum(on) { const el = $('album'); const v = on == null ? el.classList.contains('hidden') : on; el.classList.toggle('hidden', !v); if (v) renderAlbum(); sendHits(true); }
+function toggleAlbum(on) { const el = $('album'); const v = on == null ? el.classList.contains('hidden') : on; el.classList.toggle('hidden', !v); if (v) { renderAlbum(); fwOpen('album'); } sendHits(true); }
 if (IMG_TREES) setTimeout(() => Object.keys(IMG_TREES.img).forEach(treeImgs), 0);   // 打开页面就把三棵树都预加载好
 function drawImgTree(g, style, F) {
   const m = IMG_TREES.meta[style], ims = treeImgs(style);
@@ -1313,7 +1343,7 @@ function drawTree(g) {
     treeCache.key = key; c.width = Math.ceil(TW * sc * PXS); c.height = Math.ceil(TH * sc * PXS);
     const tg = c.getContext('2d'); tg.setTransform(PXS * sc, 0, 0, PXS * sc, TW / 2 * sc * PXS, (TH - 8) * sc * PXS); drawTreeTo(tg, style, F, 0, col.slots);
   }
-  const x = treeX(), base = Math.min(H - 6 - (col.slots[4] ? 12 : 4) * sc, groundTop(x) + 8);   // 正前方有礼物时抬一点，别被屏幕底边挡住
+  const x = treeX(), base = treeBase();   // 放在地上时：正前方有礼物就抬一点，别被屏幕底边挡住；也可以拖到桌面任何地方
   const bx = x - TW / 2 * sc, by = base - (TH - 8) * sc;
   g.drawImage(c, bx, by, TW * sc, TH * sc);
   tree.box = { x: x - 100 * sc, y: by + 20 * sc, w: 200 * sc, h: (TH - 28) * sc };
@@ -1684,7 +1714,7 @@ function wrapText(g, text, maxW) {   // 中文按字断行，英文按词断行�
 const mins0 = () => Math.round(mins()[0]) || 25;
 function showCard(on) {
   G.card = !!on; $('postcard').classList.toggle('hidden', !G.card); $('wrCard').classList.toggle('hidden', G.card || !(G.phase === 'rest' && G.restKind === 'write'));
-  if (G.card) { $('pcName').value = G.set.author || ''; $('pcMsg').value = G.cardMsg || ''; $('pcNote').textContent = ''; renderCard(); }
+  if (G.card) { if (G.panel) togglePanel(false); $('pcName').value = G.set.author || ''; $('pcMsg').value = G.cardMsg || ''; $('pcNote').textContent = ''; fwOpen('postcard'); renderCard(); fitPc(); }
   sendHits(true);
 }
 let cardCanvas = null;
@@ -1770,7 +1800,7 @@ function render() {
     if (o.hop) { const p = (T - o.hop) / .5; if (p >= 1) o.hop = null; else by -= Math.sin(p * Math.PI) * 26 * (1 - p * .3); }
     o.lifted = !!o.lift || !!o.fall || !!o.hop;
     g.save(); if (tilt) { g.translate(o.x, by); g.rotate(tilt); g.translate(-o.x, -by); }
-    const box = drawSnowman(g, o, o.x, by, clamp(H / 900, .85, 1.15), o.fill, o.anim, T); g.restore();
+    o._by = by; const box = drawSnowman(g, o, o.x, by, smSc(o), o.fill, o.anim, T); g.restore();
     smBoxes.push([o, box]);
   }
   smBox = (smBoxes.find(b => b[0] === sm) || [])[1] || null;
@@ -1790,6 +1820,7 @@ function render() {
     else ctx.drawImage(f.spr, f.x - s * 2, f.y - s * 2, s * 4, s * 4);
   }
   ctx.globalAlpha = 1;
+  drawKnob(ctx);
 }
 
 // =====================================================================
@@ -1834,7 +1865,7 @@ function loop(now) {
   updateFlakes(dt); updateBits(dt);
   const fa0 = G.fieldA; G.fieldA += clamp(G.fieldTarget - G.fieldA, -dt * 1.6, dt * 2.2);
   if (G.fieldA <= 0 && G.fieldTarget === 0 && strokes.length) { strokes.length = 0; if (fw) fw.reset(); }
-  const busy = G.phase !== 'idle' || poked || T < tagSway.until || allSurfaces().some(s => s.jact) || flakes.length || bits.length || fa0 !== G.fieldA || snowmen.some(o => o.lift || o.fall || o.hop || (T - Math.max(0, ...Object.values(o.anim))) < 1);
+  const busy = G.phase !== 'idle' || poked || T < tagSway.until || allSurfaces().some(s => s.jact) || flakes.length || bits.length || fa0 !== G.fieldA || (hov && T - hovT < 1.4) || snowmen.some(o => o.lift || o.fall || o.hop || (T - Math.max(0, ...Object.values(o.anim))) < 1);
   if (busy || dirty) { render(); dirty = false; }
   emitT += dt; if (emitT > .25) { emitT = 0; emit(); }
   hitT += dt; if (hitT > .1) { hitT = 0; sendHits(); }
@@ -1863,10 +1894,70 @@ function togglePanel(force) {
   G.panel = force == null ? !G.panel : !!force;
   $('panel').classList.toggle('hidden', !G.panel);
   if (!NATIVE) $('sfItem').classList.toggle('on', G.panel);
-  if (G.panel && NATIVE) { const p = $('panel'); p.style.right = '16px'; p.style.top = 'auto'; p.style.bottom = Math.max(16, H - floorY() + 16) + 'px'; }
+  if (G.panel) fwOpen('panel');
   emit(); sendHits(true);
 }
-function toggleGallery(force) { G.gallery = force == null ? !G.gallery : !!force; $('gallery').classList.toggle('hidden', !G.gallery); if (G.gallery) renderGallery(); sendHits(true); }
+function toggleGallery(force) { G.gallery = force == null ? !G.gallery : !!force; $('gallery').classList.toggle('hidden', !G.gallery); if (G.gallery) { renderGallery(); fwOpen('gallery'); } sendHits(true); }
+// =====================================================================
+//  小窗口：贺卡、收藏册、选树、控制面板都能拖标题移动、拖右下角改大小，
+//  而且永远待在菜单栏和 Dock 之间，不会被挡住
+// =====================================================================
+const FW = {}; let fwZ = 100, fwDrag = null, safeFromApp = false;
+function applySafe() {
+  const st = document.documentElement.style;
+  st.setProperty('--st', SAFE.t + 'px'); st.setProperty('--sb', SAFE.b + 'px'); st.setProperty('--sl', SAFE.l + 'px'); st.setProperty('--sr', SAFE.r + 'px');
+  fwReclamp(); if (!$('smCard').classList.contains('hidden')) positionSmCard();
+}
+function safeBox() { const vw = window.innerWidth, vh = window.innerHeight; return { x: SAFE.l + 8, y: SAFE.t + 8, w: Math.max(200, vw - SAFE.l - SAFE.r - 16), h: Math.max(200, vh - SAFE.t - SAFE.b - 16) }; }
+function fwSetup(id, opt) {
+  const el = $(id); el.classList.add('fw');
+  const gp = document.createElement('div'); gp.className = 'grip'; gp.title = '拖这里改大小'; el.append(gp);
+  const st = FW[id] = { el, opt, g: store.get('fw_' + id, null), cur: null };
+  el.addEventListener('pointerdown', e => {
+    el.style.zIndex = ++fwZ;
+    const t = e.target, rz = t === gp, mv = !rz && t.closest('.whead') && !t.closest('button,input,textarea,select,a');
+    if (!rz && !mv) return;
+    e.preventDefault(); const r = el.getBoundingClientRect();
+    fwDrag = { id, rz, sx: e.clientX, sy: e.clientY, r, h0: st.cur && st.cur.h };
+    el.setPointerCapture(e.pointerId); sendHits(true);
+  });
+  el.addEventListener('pointermove', e => {
+    if (!fwDrag || fwDrag.id !== id) return;
+    const d = fwDrag, dx = e.clientX - d.sx, dy = e.clientY - d.sy;
+    st.cur = fwApply(id, d.rz ? { x: d.r.left, y: d.r.top, w: d.r.width + dx, h: d.r.height + dy } : { x: d.r.left + dx, y: d.r.top + dy, w: d.r.width, h: d.h0 });
+    if (id === 'postcard') fitPc();
+  });
+  const up = () => { if (!fwDrag || fwDrag.id !== id) return; fwDrag = null; st.g = st.cur; store.set('fw_' + id, st.g); sendHits(true); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('lostpointercapture', up);
+}
+function fwApply(id, g) {
+  const { el, opt } = FW[id], S = safeBox(), mn = opt.min;
+  const w = clamp(g.w, Math.min(mn.w, S.w), S.w), h = g.h == null ? null : clamp(g.h, Math.min(mn.h, S.h), S.h);
+  Object.assign(el.style, { width: w + 'px', height: h == null ? '' : h + 'px', maxHeight: S.h + 'px', right: 'auto', bottom: 'auto', transform: 'none' });
+  const ah = el.offsetHeight;
+  let x = g.x, y = g.y;
+  if (x == null) { x = opt.anchor === 'center' ? S.x + (S.w - w) / 2 : S.x + S.w - w; y = opt.anchor === 'br' ? S.y + S.h - ah : opt.anchor === 'tr' ? S.y : S.y + (S.h - ah) / 2; }
+  x = clamp(x, S.x, S.x + S.w - w); y = clamp(y, S.y, Math.max(S.y, S.y + S.h - ah));
+  el.style.left = x + 'px'; el.style.top = y + 'px';
+  return { x, y, w, h };
+}
+function fwOpen(id) { const st = FW[id]; if (!st) return; const S = safeBox(); st.cur = fwApply(id, st.g || st.opt.def(S)); st.el.style.zIndex = ++fwZ; }
+function fwReclamp() { for (const id in FW) { const st = FW[id]; if (!st.el.classList.contains('hidden') && st.cur) { st.cur = fwApply(id, st.cur); if (id === 'postcard') fitPc(); } } }
+function fitPc() {   // 贺卡预览按窗口大小缩放，保持 3:2
+  const el = $('postcard'); if (el.classList.contains('hidden')) return;
+  el.classList.toggle('narrow', el.clientWidth < 720);
+  const L = el.querySelector('.pcLeft'), w = L.clientWidth, h = L.clientHeight;
+  if (w && h) $('pcStage').style.width = Math.max(160, Math.min(w, h * 1.5)) + 'px';
+}
+fwSetup('postcard', { min: { w: 460, h: 380 }, anchor: 'center', def: S => ({ w: Math.min(880, S.w), h: Math.min(540, S.h) }) });
+fwSetup('album', { min: { w: 380, h: 260 }, anchor: 'center', def: S => ({ w: Math.min(820, S.w), h: null }) });
+fwSetup('gallery', { min: { w: 420, h: 280 }, anchor: 'center', def: S => ({ w: Math.min(1000, S.w), h: null }) });
+fwSetup('panel', { min: { w: 300, h: 220 }, anchor: NATIVE ? 'br' : 'tr', def: S => ({ w: 338, h: null }) });
+if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitPc()); ro.observe($('postcard')); ro.observe(document.querySelector('.pcLeft')); }
+window.addEventListener('resize', fwReclamp);
+$('treeSize').addEventListener('input', e => { setScale({ k: 'tree' }, +e.target.value / 100); clearTimeout(scaleSave); scaleSave = setTimeout(saveSettings, 300); });
+$('smSize').addEventListener('input', e => { setScale({ k: 'sm', o: sm }, +e.target.value / 100); clearTimeout(scaleSave); scaleSave = setTimeout(saveSnowman, 300); });
+
 window.SnowApp = {
   setWindows, setDock,
   command(name, arg) {
@@ -1877,13 +1968,15 @@ window.SnowApp = {
     else if (name === 'panel') togglePanel(arg === 'open' ? true : arg === 'close' ? false : null);
     else if (name === 'gallery') toggleGallery();
     else if (name === 'album') toggleAlbum(true);
+    else if (name === 'treeHome') { Object.assign(G.set, { treeX: .9, treeY: null, treeS: 1 }); saveSettings(); dirty = true; }
     else if (name === 'resetSnowman') { snowmen.length = 0; saveSnowman(); dirty = true; }
     else if (name === 'dockAX') post({ type: 'dockAX' });
     else if (name === 'quit') post({ type: 'quit' });
     updateCards();
   },
-  setMouse(x, y) { mouse.x = x; mouse.y = y; mouse.on = true; },
-  setFloor(y) { FLOOR = y; dirty = true; },
+  setMouse(x, y) { mouse.x = x; mouse.y = y; mouse.on = true; ptr.x = x; ptr.y = y; hoverAt(x, y); },
+  setSafe(t, b, l, r) { safeFromApp = true; Object.assign(SAFE, { t, b, l, r }); applySafe(); },
+  setFloor(y) { FLOOR = y; dirty = true; if (!safeFromApp) { SAFE.b = Math.max(0, H - y); applySafe(); } },
   notice(text) { const n = $('pcNote'); if (n) n.textContent = text; },
   dockStatus(s) { G.dockNote = s === 'estimate' ? 'Dock 的位置是估算的。点上面的按钮并在「系统设置 → 隐私与安全性 → 辅助功能」里允许 Snow Focus，雪会严格贴着 Dock。' : s === 'none' ? 'Dock 在屏幕侧边或设置了自动隐藏，这时 Dock 上不积雪。' : ''; emit(); },
   debug: { makeCard, col, ITEMS, giftBoxes, openGift, awardGift, get tagBox() { return tagBox; }, exportCard: () => exportCard(), G, wins, flakes, ground, tree, snowmen, get sm() { return sm; }, strokes, instantFill, drawTreeTo, drawSnowman, get dock() { return dockS; } },
@@ -1910,7 +2003,7 @@ function updateCards() {
 }
 function positionSmCard() {
   const left = sm.x + 130 > W - 330 ? sm.x - 140 - 300 : sm.x + 110;
-  smCard.style.left = clamp(left, 12, W - 312) + 'px'; const fy = sm.y == null ? floorY() : sm.y; smCard.style.bottom = clamp(H - fy + 20, 30, Math.max(30, H - smCard.offsetHeight - 40)) + 'px';
+  smCard.style.left = clamp(left, 12, W - 312) + 'px'; const fy = sm.y == null ? floorY() : sm.y; smCard.style.bottom = clamp(H - fy + 20, SAFE.b + 12, Math.max(SAFE.b + 12, H - smCard.offsetHeight - SAFE.t - 10)) + 'px';
 }
 for (const [key, name] of ACCS) {
   const b = document.createElement('button'); b.className = 'acc'; b.dataset.acc = key;
@@ -1922,6 +2015,7 @@ function refreshSmCard() {
   for (const b of document.querySelectorAll('[data-balls]')) b.classList.toggle('on', +b.dataset.balls === sm.balls);
   for (const b of document.querySelectorAll('[data-face]')) b.classList.toggle('on', b.dataset.face === sm.face);
   for (const b of document.querySelectorAll('[data-acc]')) b.classList.toggle('on', !!sm.acc[b.dataset.acc]);
+  $('smSize').value = Math.round((sm.s || 1) * 100);
 }
 function updatePanel(st) {
   $('pPhase').textContent = st.phase; $('pTime').textContent = st.time;
@@ -1932,6 +2026,7 @@ function updatePanel(st) {
   main.disabled = G.phase === 'rest' || G.phase === 'full'; $('pSkip').disabled = G.phase === 'idle'; $('pStop').disabled = G.phase === 'idle';
   for (const b of document.querySelectorAll('#panel [data-set]')) b.classList.toggle('on', G.set[b.dataset.set] === b.dataset.val);
   for (const b of document.querySelectorAll('#panel [data-toggle]')) b.classList.toggle('on', !!G.set[b.dataset.toggle]);
+  if (document.activeElement !== $('treeSize')) $('treeSize').value = Math.round((G.set.treeS || 1) * 100);
   { const m = mins(); for (const inp of document.querySelectorAll('[data-dur]')) if (document.activeElement !== inp) inp.value = Math.round(m[+inp.dataset.dur] * 10) / 10; $('durRow').classList.toggle('off', G.set.preset !== 'custom'); }
   $('dockNote').textContent = G.dockNote;
   $('pToday').textContent = (G.rounds ? '今天已经完成 ' + G.rounds + ' 轮' + '。' : '今天还没有下过雪。专注越久，树上的雪积得越厚；每完成一轮，树下多一个礼物（最多放 5 个，拆了才能放新的）。') + (giftCount() ? '树下有 ' + giftCount() + ' 个礼物还没拆。' : '') + (snowmen.length ? '桌面上有 ' + snowmen.length + ' 个雪人，随时可以拖着走。' : '');
@@ -1997,13 +2092,14 @@ function zones() {
   for (const [, b] of smBoxes) z.push(b);
   for (const gb of giftBoxes) z.push(gb.box);
   if (tagBox) z.push(tagBox);
+  const kb = knobOn() && knobPos(); if (kb) z.push({ x: kb.x - 16, y: kb.y - 16, w: 32, h: 32 });
   if (G.phase === 'rest' && G.restKind === 'write') z.push({ x: 0, y: 0, w: W, h: H });   // 整个屏幕都是雪地
   return z;
 }
 const inZone = (x, y) => zones().some(r => inBox(r, x, y));
 function sendHits(force) {
   const rects = [];
-  if (dragging || drawing) rects.push({ x: 0, y: 0, w: W, h: H });
+  if (dragging || drawing || fwDrag) rects.push({ x: 0, y: 0, w: W, h: H });
   for (const r of zones()) rects.push(r);
   for (const id of ['smCard', 'wrCard', 'restPill', 'panel', 'gallery', 'postcard', 'album', 'giftOpen']) { const el = $(id); if (!el.classList.contains('hidden')) rects.push(mapRect(el.getBoundingClientRect())); }
   const key = JSON.stringify(rects.map(r => [Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)]));
@@ -2012,26 +2108,37 @@ function sendHits(force) {
 document.addEventListener('pointermove', e => {
   const x = mapX(e.clientX), y = mapY(e.clientY);
   if (!NATIVE) { mouse.x = x; mouse.y = y; mouse.on = true; }
+  ptr.x = x; ptr.y = y; hoverAt(x, y);
   const over = !!(dragging || drawing || inZone(x, y));
   cv.style.pointerEvents = over ? 'auto' : 'none';
-  cv.style.cursor = G.restKind === 'write' && G.phase === 'rest' ? 'crosshair' : (over ? 'grab' : '');
+  cv.style.cursor = G.restKind === 'write' && G.phase === 'rest' ? 'crosshair' : (dragging && dragging.k === 'scale') || onKnob(x, y) ? 'nesw-resize' : (over ? 'grab' : '');
+  if (dragging && dragging.k === 'scale') { const d = dragging, k = Math.hypot(x - d.ax, y - d.ay) / d.d0; setScale(d.h, d.s0 * k); hovT = T; }
   if (dragging && dragging.k === 'sm') {
     const o = dragging.o; if (Math.hypot(x - dragging.x0, y - dragging.y0) > 4) dragging.moved = true;
     if (dragging.moved) { const nx = clamp(x - dragOff, 40, W - 40); o.lift = { y: y + dragging.dy, vx: (nx - o.x) / Math.max(1 / 60, T - (dragging.t || T)) * .016 }; dragging.t = T; o.x = nx; if (o === sm) positionSmCard(); dirty = true; }
   }
-  if (dragging && dragging.k === 'tree') { if (Math.abs(x - dragging.x0) > 4) dragging.moved = true; if (dragging.moved) { G.set.treeX = clamp((x - dragOff) / W, .05, .95); dirty = true; } }
+  if (dragging && dragging.k === 'tree') {
+    const d = dragging; if (Math.hypot(x - d.x0, y - d.y0) > 4) d.moved = true;
+    if (d.moved) {   // 树可以放在桌面任何地方；拖到地面附近会自动落回地上
+      G.set.treeX = clamp((x - d.ox) / W, .04, .96);
+      const sc = treeSc(), gnd = treeGround(treeX(), sc), by = y - d.oy;
+      G.set.treeY = by > gnd - 22 ? null : clamp(by, SAFE.t * KY + 320 * sc, gnd);
+      hovT = T; dirty = true;
+    }
+  }
   if (drawing) { const p = drawing.pts[drawing.pts.length - 1]; if (Math.hypot(x - p.x, y - p.y) > 1.5) drawing.pts.push({ x, y }); dirty = true; }
 });
 document.addEventListener('pointerleave', () => { mouse.on = false; });
 cv.addEventListener('pointerdown', e => {
   const x = mapX(e.clientX), y = mapY(e.clientY);
+  if (onKnob(x, y)) { const a = anchorOf(hov); dragging = { k: 'scale', h: hov, ax: a.x, ay: a.y, d0: Math.max(20, Math.hypot(x - a.x, y - a.y)), s0: getScale(hov) }; cv.setPointerCapture(e.pointerId); return; }
   for (let i = smBoxes.length - 1; i >= 0; i--) { const [o, b] = smBoxes[i]; if (inBox(b, x, y)) {
     const gy = Math.min(H - 10, groundTop(o.x) + 6);
     dragging = { k: 'sm', o, x0: x, y0: y, dy: (o.y == null ? gy : clamp(o.y, 120, H - 10)) - y, moved: false }; dragOff = x - o.x; cv.setPointerCapture(e.pointerId); return; } }
   if (G.phase === 'rest' && G.restKind === 'write' && !G.card) { drawing = { w: G.brush, pts: [{ x, y }] }; strokes.push(drawing); cv.setPointerCapture(e.pointerId); dirty = true; return; }
   if (tagBox && inBox(tagBox, x, y) && !(G.phase === 'rest' && G.restKind === 'write')) { openFrontGift(); return; }
   if (!(G.phase === 'rest' && G.restKind === 'write')) { const gb = giftBoxes.slice().reverse().find(b => inBox(b.box, x, y)); if (gb) { openGift(gb.i); return; } }
-  if (inBox(tree.box, x, y)) { dragging = { k: 'tree', x0: x, moved: false }; dragOff = x - treeX(); cv.setPointerCapture(e.pointerId); }
+  if (inBox(tree.box, x, y)) { dragging = { k: 'tree', x0: x, y0: y, ox: x - treeX(), oy: y - treeBase(), moved: false }; cv.setPointerCapture(e.pointerId); }
 });
 const endPtr = () => {
   if (dragging && dragging.k === 'sm') {
@@ -2042,8 +2149,60 @@ const endPtr = () => {
     dirty = true;
   }
   if (dragging && dragging.k === 'tree') { if (dragging.moved) saveSettings(); else togglePanel(); }
+  if (dragging && dragging.k === 'scale') { if (dragging.h.k === 'tree') saveSettings(); else saveSnowman(); }
   dragging = null; drawing = null;
 };
+
+// ---------- 放大缩小：鼠标停在树或雪人上会出现一个小圆点，拖它；也可以滚轮 / 触控板双指捏合 ----------
+let hov = null, hovT = -9, hovS = -9; const ptr = { x: -999, y: -999 };
+function objAt(x, y, pad = 0) {
+  for (let i = smBoxes.length - 1; i >= 0; i--) { const [o, b] = smBoxes[i]; if (inBox({ x: b.x - pad, y: b.y - pad, w: b.w + pad * 2, h: b.h + pad * 2 }, x, y)) return { k: 'sm', o }; }
+  if (tree.box && inBox({ x: tree.box.x - pad, y: tree.box.y - pad, w: tree.box.w + pad * 2, h: tree.box.h + pad * 2 }, x, y)) return { k: 'tree' };
+  return null;
+}
+const sameObj = (a, b) => !!a && !!b && a.k === b.k && a.o === b.o;
+function boxOf(h) { return !h ? null : h.k === 'tree' ? tree.box : ((smBoxes.find(e => e[0] === h.o) || [])[1] || null); }
+function knobPos() { const b = boxOf(hov); return b ? { x: b.x + b.w, y: b.y } : null; }
+const knobOn = () => !!hov && ((T - hovT < 1.3 && T - hovS > .3) || (dragging && dragging.k === 'scale') || !!gest) && !(G.phase === 'rest' && G.restKind === 'write');
+function onKnob(x, y) { if (!knobOn()) return false; const k = knobPos(); return !!k && Math.hypot(x - k.x, y - k.y) < 15; }
+function hoverAt(x, y) {
+  if (dragging && dragging.k !== 'tree' && dragging.k !== 'sm') return;
+  if (onKnob(x, y)) { hovT = T; return; }
+  const o = dragging ? (dragging.k === 'tree' ? { k: 'tree' } : { k: 'sm', o: dragging.o }) : objAt(x, y, 10);
+  if (o) { if (!sameObj(o, hov) || T - hovT > 1.3) { hovS = T; dirty = true; } hov = o; hovT = T; }
+}
+function anchorOf(h) { return h.k === 'tree' ? { x: treeX(), y: treeBase() } : { x: h.o.x, y: h.o._by || floorY() }; }
+const getScale = h => h.k === 'tree' ? (G.set.treeS || 1) : (h.o.s || 1);
+function setScale(h, v) {
+  if (h.k === 'tree') { G.set.treeS = clamp(v, TREE_S[0], TREE_S[1]); const el = $('treeSize'); if (el) el.value = Math.round(G.set.treeS * 100); }
+  else { h.o.s = clamp(v, SM_S[0], SM_S[1]); if (h.o === sm) { const el = $('smSize'); if (el) el.value = Math.round(h.o.s * 100); } }
+  dirty = true;
+}
+function drawKnob(g) {
+  if (!knobOn()) return; const k = knobPos(); if (!k) return;
+  const a = clamp(1.3 - (T - hovT), 0, 1);
+  g.save(); g.globalAlpha = dragging && dragging.k === 'scale' ? 1 : a;
+  const b = boxOf(hov);   // 虚线框：告诉人「这个东西被选中了，拖角上的圆点改大小」
+  if (b) { g.strokeStyle = 'rgba(95,134,201,.55)'; g.lineWidth = 1.4; g.setLineDash([5, 4]); g.beginPath(); if (g.roundRect) g.roundRect(b.x, b.y, b.w, b.h, 10); else g.rect(b.x, b.y, b.w, b.h); g.stroke(); g.setLineDash([]); }
+  g.shadowColor = 'rgba(30,50,90,.28)'; g.shadowBlur = 6; g.shadowOffsetY = 1;
+  g.fillStyle = '#fff'; g.beginPath(); g.arc(k.x, k.y, 11, 0, 7); g.fill(); g.shadowColor = 'transparent';
+  g.strokeStyle = '#5F86C9'; g.lineWidth = 1.8; g.lineCap = 'round'; g.lineJoin = 'round';
+  g.beginPath(); g.moveTo(k.x - 4.5, k.y + 4.5); g.lineTo(k.x + 4.5, k.y - 4.5);
+  g.moveTo(k.x + .5, k.y - 4.5); g.lineTo(k.x + 4.5, k.y - 4.5); g.lineTo(k.x + 4.5, k.y - .5);
+  g.moveTo(k.x - .5, k.y + 4.5); g.lineTo(k.x - 4.5, k.y + 4.5); g.lineTo(k.x - 4.5, k.y + .5); g.stroke();
+  g.restore();
+}
+let scaleSave = 0;
+function nudgeScale(h, f) { setScale(h, getScale(h) * f); if (!sameObj(h, hov)) hovS = T - 1; hov = h; hovT = T; clearTimeout(scaleSave); scaleSave = setTimeout(() => { if (h.k === 'tree') saveSettings(); else saveSnowman(); }, 400); }
+cv.addEventListener('wheel', e => {
+  const x = mapX(e.clientX), y = mapY(e.clientY), h = objAt(x, y);
+  if (!h || (G.phase === 'rest' && G.restKind === 'write')) return;
+  e.preventDefault(); nudgeScale(h, Math.exp(-clamp(e.deltaY, -60, 60) * (e.ctrlKey ? .012 : .003)));
+}, { passive: false });
+let gest = null;   // Safari / Mac 应用里的触控板捏合
+document.addEventListener('gesturestart', e => { const h = objAt(ptr.x, ptr.y, 10); if (!h) return; e.preventDefault(); gest = { h, s0: getScale(h) }; });
+document.addEventListener('gesturechange', e => { if (!gest) return; e.preventDefault(); setScale(gest.h, gest.s0 * e.scale); hov = gest.h; hovT = T; });
+document.addEventListener('gestureend', e => { if (!gest) return; e.preventDefault(); if (gest.h.k === 'tree') saveSettings(); else saveSnowman(); gest = null; });
 cv.addEventListener('pointerup', endPtr); cv.addEventListener('pointercancel', endPtr); cv.addEventListener('lostpointercapture', endPtr); window.addEventListener('pointerup', endPtr);
 
 // =====================================================================
@@ -2054,6 +2213,9 @@ function pushDemo() {
   const list = [...document.querySelectorAll('.win')].filter(el => el.style.display !== 'none').map(el => Object.assign(mapRect(el.getBoundingClientRect()), { id: +el.id.slice(1), z: +el.style.zIndex })).sort((a, b) => b.z - a.z);
   setWindows(list);
   setDock(mapRect($('dock').getBoundingClientRect()));
+  const mb = $('menubar').getBoundingClientRect(), dk = $('dock').getBoundingClientRect();
+  const nt = Math.round(mb.bottom), nb = Math.max(0, Math.round(window.innerHeight - dk.top + 4));
+  if (nt !== SAFE.t || nb !== SAFE.b) { SAFE.t = nt; SAFE.b = nb; applySafe(); }
 }
 if (!NATIVE) {
   let drag = null, zTop = 3;
