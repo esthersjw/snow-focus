@@ -19,10 +19,13 @@ APP="dist/Snow Focus.app"
 rm -rf dist
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/web"
 
+echo "▸ 构建画面（app/ → app/dist）"
+(cd app && npm ci --no-audit --no-fund && npm run build)
+
 echo "▸ 编译（Apple 芯片 + Intel 芯片）"
 for ARCH in arm64 x86_64; do
   xcrun swiftc -swift-version 5 -O -sdk "$SDK" -target "$ARCH-apple-macos13.0" \
-    -o "dist/SnowFocus-$ARCH" mac/main.swift -framework Cocoa -framework WebKit
+    -o "dist/SnowFocus-$ARCH" mac/*.swift -framework Cocoa -framework WebKit
 done
 lipo -create dist/SnowFocus-arm64 dist/SnowFocus-x86_64 -output "$APP/Contents/MacOS/SnowFocus"
 rm dist/SnowFocus-arm64 dist/SnowFocus-x86_64
@@ -32,8 +35,9 @@ cp mac/Info.plist "$APP/Contents/Info.plist"
 $PB -c "Set :CFBundleShortVersionString $VERSION" "$APP/Contents/Info.plist"
 $PB -c "Set :CFBundleVersion $BUILD_NUMBER" "$APP/Contents/Info.plist"
 cp mac/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
-cp web/index.html web/trees.js web/FONT-LICENSE-ZCOOLKuaiLe.txt "$APP/Contents/Resources/web/"
-cp -R web/sounds "$APP/Contents/Resources/web/sounds"
+cp app/dist/index.html "$APP/Contents/Resources/web/"
+cp -R app/dist/sounds "$APP/Contents/Resources/web/sounds"
+cp app/src/assets/fonts/FONT-LICENSE-ZCOOLKuaiLe.txt "$APP/Contents/Resources/web/"
 
 echo "▸ 签名（${SIGN_IDENTITY}）"
 if [ "$SIGN_IDENTITY" = "-" ]; then

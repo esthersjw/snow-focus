@@ -1,0 +1,77 @@
+/* ---------- 控制面板：绘本、冬天、手写感 ---------- */
+.hand { font-family: KuaiLe, "Hannotate SC", "HanziPen SC", -apple-system, sans-serif; font-weight: 400; }
+#panel { z-index: 80; padding: 0; background: #FFFDF8; border-radius: 22px; box-shadow: 0 18px 44px rgba(46,64,108,.22), 0 0 0 1px rgba(90,110,150,.10); }
+#panel .x { top: 12px; right: 12px; z-index: 2; color: rgba(70,85,115,.55); }
+#panel .pHero { padding: 18px 20px 14px; border-radius: 22px 22px 0 0; position: relative; overflow: hidden;
+  background: radial-gradient(120% 90% at 85% -20%, #DCE7FA 0%, rgba(220,231,250,0) 60%), linear-gradient(180deg, #EEF3FC 0%, #FFFDF8 100%); }
+#panel .pHero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+  background-image: radial-gradient(circle at 12% 30%, #fff 1.2px, transparent 1.6px), radial-gradient(circle at 70% 18%, #fff 1px, transparent 1.4px), radial-gradient(circle at 42% 60%, #fff 1.4px, transparent 1.8px), radial-gradient(circle at 88% 55%, #fff 1px, transparent 1.4px), radial-gradient(circle at 26% 82%, #fff 1px, transparent 1.4px); }
+#panel .pTop { display: flex; align-items: baseline; gap: 10px; padding-right: 26px; }
+#pPhase { font-size: 16px; color: #50618A; }
+#pRound { font-size: 11.5px; color: #8E98AE; }
+#panel .big { font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; font-size: 46px; font-weight: 600; letter-spacing: .5px; color: #33405E; font-variant-numeric: tabular-nums; line-height: 1.1; margin: 4px 0 10px; }
+#panel .bar2 { height: 8px; border-radius: 6px; background: rgba(120,145,195,.16); overflow: hidden; box-shadow: inset 0 1px 1px rgba(60,80,130,.08); }
+#panel .bar2 i { display: block; height: 100%; width: 0; border-radius: 6px; transition: width .3s; background: linear-gradient(180deg, #FFFFFF 0%, #E4ECF9 100%); box-shadow: 0 0 0 1px rgba(150,175,220,.55) inset; }
+#panel .fwBody { padding: 4px 20px 16px; }
+#panel .ctl { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 8px; margin: 6px 0 4px; }
+#panel .btn { border-radius: 14px; padding: 10px 12px; font-size: 13.5px; }
+#panel .btn.primary { background: linear-gradient(180deg, #7C9DDC, #5E80C4); box-shadow: 0 4px 12px rgba(80,110,180,.32), inset 0 1px 0 rgba(255,255,255,.35); }
+#panel .btn.primary:hover { background: linear-gradient(180deg, #7496D8, #5577BC); }
+#panel .btn.primary:disabled { box-shadow: none; }
+.btn.ghost { background: #F2F4F9; color: #50607F; }
+.btn.ghost:hover { background: #E9EDF5; }
+.pSec { margin-top: 16px; }
+.pSec h4 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: 15px; color: #5A6888; letter-spacing: .5px; }
+.pSec h4 small { font-family: -apple-system, sans-serif; font-size: 11px; color: #A0A8BA; letter-spacing: 0; }
+.hLink { margin-left: auto; border: 0; background: transparent; padding: 0; font: 12px -apple-system, "PingFang SC", sans-serif; color: #6F8CC8; cursor: pointer; letter-spacing: 0; }
+.hLink:hover { color: #4F6FB0; }
+.seg { display: flex; gap: 3px; padding: 3px; border-radius: 13px; background: #F0F3F8; }
+.seg button { flex: 1; border: 0; background: transparent; font: inherit; font-size: 12.5px; color: #6A7590; padding: 7px 4px; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+.seg button:hover { color: #3B4660; }
+.seg button.on { background: #fff; color: #33405E; font-weight: 600; box-shadow: 0 1px 3px rgba(50,70,110,.14), 0 0 0 .5px rgba(50,70,110,.06); }
+.treePick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.treePick button { border: 0; background: #F6F7FA; border-radius: 14px; padding: 6px 2px 5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; font-size: 11.5px; color: #6A7590; box-shadow: 0 0 0 1px rgba(80,100,140,.06) inset; transition: background .15s; }
+.treePick button:hover { background: #EEF2F8; }
+.treePick img { height: 54px; width: 54px; object-fit: contain; }
+.treePick .none i { height: 54px; width: 36px; display: block; border: 1.5px dashed rgba(110,125,160,.35); border-radius: 10px; margin: 0 9px; box-sizing: border-box; }
+.treePick button.on { background: #EAF0FB; color: #33405E; font-weight: 600; box-shadow: 0 0 0 1.5px #8EA9DD inset; }
+.sizeRow { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12.5px; color: #6A7590; }
+.sizeRow .hLink { margin-left: 0; }
+input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 80px; height: 4px; border-radius: 3px; background: #E3E8F2; outline: none; }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(40,60,100,.28), 0 0 0 1px rgba(90,110,150,.15); cursor: pointer; }
+#panel .durRow { display: flex; gap: 8px; margin-top: 8px; font-size: 12.5px; color: #6A7590; }
+#panel .durRow.off { display: none; }
+#panel .durRow label { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 2px; background: #F6F7FA; border-radius: 11px; padding: 4px 6px; white-space: nowrap; }
+#panel .durRow input { flex: none; width: 30px; border: 0; background: transparent; font-weight: 600; color: #33405E; text-align: center; padding: 3px 0; -moz-appearance: textfield; }
+#panel .durRow input::-webkit-inner-spin-button, #panel .durRow input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+#panel .durRow input:focus { outline: none; }
+.sw { display: flex; width: 100%; align-items: center; justify-content: space-between; border: 0; background: transparent; padding: 7px 0; font: inherit; font-size: 13px; color: #45516D; cursor: pointer; text-align: left; }
+.sw + .sw { border-top: 1px solid rgba(80,100,140,.07); }
+.sw i { flex: none; position: relative; width: 36px; height: 21px; border-radius: 11px; background: #DCE1EB; transition: background .2s; }
+.sw i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(30,45,80,.25); transition: transform .2s; }
+.sw.on i { background: #7C9DDC; } .sw.on i::after { transform: translateX(15px); }
+.mix { display: grid; gap: 4px; }
+.mx { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; font-size: 12.5px; color: #5A6888; padding: 3px 0; }
+.mx input[type=range] { width: 100%; }
+.mx.on span { color: #33405E; font-weight: 600; }
+.seg.mini { margin: 8px 0 2px 74px; } .seg.mini button { font-size: 11.5px; padding: 5px 4px; }
+#credits { z-index: 92; padding: 18px 20px; }
+#crList .cr { padding: 9px 0; border-top: 1px solid rgba(80,100,140,.08); font-size: 12.5px; line-height: 1.55; color: #45516D; }
+#crList .cr b { color: #33405E; } #crList .cr i { font-style: normal; color: #8E98AE; font-size: 11.5px; word-break: break-all; }
+#crList h5 { margin: 12px 0 2px; font-size: 12px; color: #8E98AE; font-weight: 600; }
+.tryRow { display: flex; flex-wrap: wrap; gap: 6px; }
+.tryRow button { border: 1px dashed rgba(110,130,175,.35); background: transparent; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; color: #6A7590; cursor: pointer; }
+.tryRow button:hover { background: #F2F5FB; color: #3B4660; border-style: solid; }
+.tryRow button.on { background: #EAF0FB; color: #33405E; border: 1px solid #8EA9DD; }
+.maker { margin-top: 12px; text-align: center; font-size: 11px; color: #A3ABBD; letter-spacing: .2px; }
+.maker a { color: #8E98AE; cursor: pointer; text-decoration: none; }
+.maker a:hover { color: #5E80C4; text-decoration: underline; }
+.maker .dot { margin: 0 6px; color: #C9CFDB; }
+.pFoot { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(80,100,140,.08); }
+.pFoot .btn { padding: 7px 12px; font-size: 12.5px; }
+.pFoot .today { flex: 1; min-width: 0; font-size: 11.5px; color: #98A1B5; line-height: 1.45; }
+.btn.quit { background: transparent; color: #C0594A; padding: 7px 8px; }
+.btn.quit:hover { background: #FBEFEC; }
+#panel .note { font-size: 11.5px; color: #98A1B5; margin-top: 4px; line-height: 1.5; }
+#demoHint { left: 24px; top: calc(var(--st) + 14px); width: 290px; font-size: 12.5px; line-height: 1.6; color: var(--ink2); }
+#demoHint b { color: var(--ink); }

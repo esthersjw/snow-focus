@@ -1,0 +1,486 @@
+{
+ "meta": {
+  "brush": {
+   "w": 478,
+   "h": 640,
+   "baseY": 588
+  },
+  "fir": {
+   "w": 406,
+   "h": 640,
+   "baseY": 634
+  },
+  "scallop": {
+   "w": 440,
+   "h": 640,
+   "baseY": 634
+  }
+ },
+ "trees": {
+  "brush": [
+   "trees/brush-0.webp",
+   "trees/brush-1.webp",
+   "trees/brush-2.webp",
+   "trees/brush-3.webp"
+  ],
+  "fir": [
+   "trees/fir-0.webp",
+   "trees/fir-1.webp",
+   "trees/fir-2.webp",
+   "trees/fir-3.webp"
+  ],
+  "scallop": [
+   "trees/scallop-0.webp",
+   "trees/scallop-1.webp",
+   "trees/scallop-2.webp",
+   "trees/scallop-3.webp"
+  ]
+ },
+ "gifts": {
+  "brush": [
+   {
+    "w": 160,
+    "h": 220,
+    "srcH": 676,
+    "file": "gifts/brush-0.webp"
+   },
+   {
+    "w": 257,
+    "h": 220,
+    "srcH": 421,
+    "file": "gifts/brush-1.webp"
+   },
+   {
+    "w": 219,
+    "h": 220,
+    "srcH": 359,
+    "file": "gifts/brush-2.webp"
+   },
+   {
+    "w": 199,
+    "h": 220,
+    "srcH": 546,
+    "file": "gifts/brush-3.webp"
+   },
+   {
+    "w": 216,
+    "h": 220,
+    "srcH": 499,
+    "file": "gifts/brush-4.webp"
+   }
+  ],
+  "fir": [
+   {
+    "w": 224,
+    "h": 220,
+    "srcH": 412,
+    "file": "gifts/fir-0.webp"
+   },
+   {
+    "w": 129,
+    "h": 220,
+    "srcH": 567,
+    "file": "gifts/fir-1.webp"
+   },
+   {
+    "w": 275,
+    "h": 220,
+    "srcH": 334,
+    "file": "gifts/fir-2.webp"
+   },
+   {
+    "w": 248,
+    "h": 220,
+    "srcH": 265,
+    "file": "gifts/fir-3.webp"
+   },
+   {
+    "w": 192,
+    "h": 220,
+    "srcH": 496,
+    "file": "gifts/fir-4.webp"
+   }
+  ],
+  "scallop": [
+   {
+    "w": 208,
+    "h": 220,
+    "srcH": 417,
+    "file": "gifts/scallop-0.webp"
+   },
+   {
+    "w": 136,
+    "h": 220,
+    "srcH": 559,
+    "file": "gifts/scallop-1.webp"
+   },
+   {
+    "w": 280,
+    "h": 220,
+    "srcH": 367,
+    "file": "gifts/scallop-2.webp"
+   },
+   {
+    "w": 226,
+    "h": 220,
+    "srcH": 279,
+    "file": "gifts/scallop-3.webp"
+   },
+   {
+    "w": 202,
+    "h": 220,
+    "srcH": 469,
+    "file": "gifts/scallop-4.webp"
+   }
+  ]
+ },
+ "items": [
+  {
+   "id": "bs0",
+   "style": "brush",
+   "kind": "stamp",
+   "name": "雪人",
+   "w": 256,
+   "h": 300,
+   "file": "items/bs0.webp"
+  },
+  {
+   "id": "bs1",
+   "style": "brush",
+   "kind": "stamp",
+   "name": "驯鹿",
+   "w": 253,
+   "h": 300,
+   "file": "items/bs1.webp"
+  },
+  {
+   "id": "bs2",
+   "style": "brush",
+   "kind": "stamp",
+   "name": "热可可",
+   "w": 257,
+   "h": 300,
+   "file": "items/bs2.webp"
+  },
+  {
+   "id": "bs3",
+   "style": "brush",
+   "kind": "stamp",
+   "name": "毛线手套",
+   "w": 261,
+   "h": 300,
+   "file": "items/bs3.webp"
+  },
+  {
+   "id": "bs4",
+   "style": "brush",
+   "kind": "stamp",
+   "name": "雪夜小屋",
+   "w": 259,
+   "h": 300,
+   "file": "items/bs4.webp"
+  },
+  {
+   "id": "bs5",
+   "style": "brush",
+   "kind": "stamp",
+   "name": "圣诞花环",
+   "w": 259,
+   "h": 300,
+   "file": "items/bs5.webp"
+  },
+  {
+   "id": "bk0",
+   "style": "brush",
+   "kind": "sticker",
+   "name": "金铃铛",
+   "w": 290,
+   "h": 300,
+   "file": "items/bk0.webp"
+  },
+  {
+   "id": "bk1",
+   "style": "brush",
+   "kind": "sticker",
+   "name": "拐杖糖",
+   "w": 193,
+   "h": 300,
+   "file": "items/bk1.webp"
+  },
+  {
+   "id": "bk2",
+   "style": "brush",
+   "kind": "sticker",
+   "name": "圣诞袜",
+   "w": 259,
+   "h": 300,
+   "file": "items/bk2.webp"
+  },
+  {
+   "id": "bk3",
+   "style": "brush",
+   "kind": "sticker",
+   "name": "冬青",
+   "w": 300,
+   "h": 251,
+   "file": "items/bk3.webp"
+  },
+  {
+   "id": "bk4",
+   "style": "brush",
+   "kind": "sticker",
+   "name": "红蝴蝶结",
+   "w": 300,
+   "h": 235,
+   "file": "items/bk4.webp"
+  },
+  {
+   "id": "bk5",
+   "style": "brush",
+   "kind": "sticker",
+   "name": "姜饼人",
+   "w": 275,
+   "h": 300,
+   "file": "items/bk5.webp"
+  },
+  {
+   "id": "fs0",
+   "style": "fir",
+   "kind": "stamp",
+   "name": "雪地小火车",
+   "w": 300,
+   "h": 297,
+   "file": "items/fs0.webp"
+  },
+  {
+   "id": "fs1",
+   "style": "fir",
+   "kind": "stamp",
+   "name": "林间小鹿",
+   "w": 300,
+   "h": 298,
+   "file": "items/fs1.webp"
+  },
+  {
+   "id": "fs2",
+   "style": "fir",
+   "kind": "stamp",
+   "name": "雪夜小镇",
+   "w": 300,
+   "h": 294,
+   "file": "items/fs2.webp"
+  },
+  {
+   "id": "fs3",
+   "style": "fir",
+   "kind": "stamp",
+   "name": "猫头鹰",
+   "w": 300,
+   "h": 298,
+   "file": "items/fs3.webp"
+  },
+  {
+   "id": "fs4",
+   "style": "fir",
+   "kind": "stamp",
+   "name": "木雪橇",
+   "w": 297,
+   "h": 300,
+   "file": "items/fs4.webp"
+  },
+  {
+   "id": "fs5",
+   "style": "fir",
+   "kind": "stamp",
+   "name": "落雪松林",
+   "w": 300,
+   "h": 290,
+   "file": "items/fs5.webp"
+  },
+  {
+   "id": "fk0",
+   "style": "fir",
+   "kind": "sticker",
+   "name": "松果",
+   "w": 258,
+   "h": 300,
+   "file": "items/fk0.webp"
+  },
+  {
+   "id": "fk1",
+   "style": "fir",
+   "kind": "sticker",
+   "name": "知更鸟",
+   "w": 300,
+   "h": 245,
+   "file": "items/fk1.webp"
+  },
+  {
+   "id": "fk2",
+   "style": "fir",
+   "kind": "sticker",
+   "name": "小提灯",
+   "w": 219,
+   "h": 300,
+   "file": "items/fk2.webp"
+  },
+  {
+   "id": "fk3",
+   "style": "fir",
+   "kind": "sticker",
+   "name": "槲寄生",
+   "w": 300,
+   "h": 253,
+   "file": "items/fk3.webp"
+  },
+  {
+   "id": "fk4",
+   "style": "fir",
+   "kind": "sticker",
+   "name": "一杯热茶",
+   "w": 281,
+   "h": 300,
+   "file": "items/fk4.webp"
+  },
+  {
+   "id": "fk5",
+   "style": "fir",
+   "kind": "sticker",
+   "name": "毛线帽",
+   "w": 272,
+   "h": 300,
+   "file": "items/fk5.webp"
+  },
+  {
+   "id": "ss0",
+   "style": "scallop",
+   "kind": "stamp",
+   "name": "雪人宝宝",
+   "w": 300,
+   "h": 299,
+   "file": "items/ss0.webp"
+  },
+  {
+   "id": "ss1",
+   "style": "scallop",
+   "kind": "stamp",
+   "name": "小企鹅",
+   "w": 297,
+   "h": 300,
+   "file": "items/ss1.webp"
+  },
+  {
+   "id": "ss2",
+   "style": "scallop",
+   "kind": "stamp",
+   "name": "圣诞帽",
+   "w": 299,
+   "h": 300,
+   "file": "items/ss2.webp"
+  },
+  {
+   "id": "ss3",
+   "style": "scallop",
+   "kind": "stamp",
+   "name": "抱礼物的小熊",
+   "w": 296,
+   "h": 300,
+   "file": "items/ss3.webp"
+  },
+  {
+   "id": "ss4",
+   "style": "scallop",
+   "kind": "stamp",
+   "name": "星星月亮",
+   "w": 292,
+   "h": 300,
+   "file": "items/ss4.webp"
+  },
+  {
+   "id": "ss5",
+   "style": "scallop",
+   "kind": "stamp",
+   "name": "雪花水晶球",
+   "w": 294,
+   "h": 300,
+   "file": "items/ss5.webp"
+  },
+  {
+   "id": "sk0",
+   "style": "scallop",
+   "kind": "sticker",
+   "name": "糖果",
+   "w": 300,
+   "h": 220,
+   "file": "items/sk0.webp"
+  },
+  {
+   "id": "sk1",
+   "style": "scallop",
+   "kind": "sticker",
+   "name": "姜饼屋",
+   "w": 300,
+   "h": 276,
+   "file": "items/sk1.webp"
+  },
+  {
+   "id": "sk2",
+   "style": "scallop",
+   "kind": "sticker",
+   "name": "彩色灯泡",
+   "w": 236,
+   "h": 300,
+   "file": "items/sk2.webp"
+  },
+  {
+   "id": "sk3",
+   "style": "scallop",
+   "kind": "sticker",
+   "name": "小白兔",
+   "w": 238,
+   "h": 300,
+   "file": "items/sk3.webp"
+  },
+  {
+   "id": "sk4",
+   "style": "scallop",
+   "kind": "sticker",
+   "name": "雪花",
+   "w": 281,
+   "h": 300,
+   "file": "items/sk4.webp"
+  },
+  {
+   "id": "sk5",
+   "style": "scallop",
+   "kind": "sticker",
+   "name": "棉花糖热可可",
+   "w": 300,
+   "h": 258,
+   "file": "items/sk5.webp"
+  }
+ ],
+ "tags": {
+  "brush": {
+   "w": 150,
+   "h": 220,
+   "cy": 0.56,
+   "ink": "#8A2D22",
+   "file": "tags/brush.webp"
+  },
+  "fir": {
+   "w": 152,
+   "h": 220,
+   "cy": 0.57,
+   "ink": "#3E5A44",
+   "file": "tags/fir.webp"
+  },
+  "scallop": {
+   "w": 152,
+   "h": 220,
+   "cy": 0.55,
+   "ink": "#C9506F",
+   "file": "tags/scallop.webp"
+  }
+ }
+}

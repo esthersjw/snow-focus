@@ -13,10 +13,38 @@ permissions:
   contents: write
 
 jobs:
+  # 先在 Linux 上构建画面、做类型检查、跑冒烟测试（便宜又快）
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: 构建画面
+        run: cd app && npm ci && npm run typecheck && npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 冒烟测试
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          python tests/smoke.py
+
+  # 测试通过后，在云端 Mac 上编译、打包 DMG
   build:
+    needs: test
     runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
 
       - name: 编译并打包
         env:

@@ -16,13 +16,20 @@ APP="build/Snow Focus.app"
 rm -rf build
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources/web"
 
+if ! command -v npm >/dev/null 2>&1; then
+  echo "没找到 npm。请先安装 Node.js（https://nodejs.org），装好后再运行一次。"
+  exit 1
+fi
+echo "正在构建画面…"
+(cd app && npm ci --no-audit --no-fund && npm run build)
+
 echo "正在编译…（第一次大约半分钟）"
-swiftc -swift-version 5 -O -o "$APP/Contents/MacOS/SnowFocus" mac/main.swift -framework Cocoa -framework WebKit
+swiftc -swift-version 5 -O -o "$APP/Contents/MacOS/SnowFocus" mac/*.swift -framework Cocoa -framework WebKit
 
 cp mac/Info.plist "$APP/Contents/Info.plist"
 cp mac/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
-cp web/index.html web/trees.js "$APP/Contents/Resources/web/"
-cp -R web/sounds "$APP/Contents/Resources/web/sounds"
+cp app/dist/index.html "$APP/Contents/Resources/web/"
+cp -R app/dist/sounds "$APP/Contents/Resources/web/sounds"
 codesign --force --deep -s - "$APP" >/dev/null 2>&1 || true
 
 # 安装到 ~/应用程序，以后用聚焦搜索 “Snow Focus” 或在启动台里就能打开

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Snow Focus · 桌面下雪番茄钟</title>
+<meta name="claude:search" content="A playable preview of a Mac pomodoro timer where snow falls on a fake desktop and piles up on window tops and the Dock while you focus, following the windows' rounded corners and moving with them when dragged. On breaks you build a snowman with hats and scarves, write in a snowdrift, or watch the snow melt. Flat illustrated Christmas trees in four styles, soft blue winter palette. Also known as a desktop snow app or xsnow-style focus timer.">
+</head>
+<body>
+
+<!-- ============ 演示桌面（只在浏览器里出现；Mac 应用里是真实桌面） ============ -->
+<div id="desktop" class="demo-only">
+  <div class="dicon" style="right:22px;top:46px"><svg viewBox="0 0 64 52" width="64" height="52"><defs><linearGradient id="fF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FD3FF"/><stop offset="1" stop-color="#58AEF2"/></linearGradient></defs><path d="M2 6Q2 2 6 2H22Q25 2 26.5 4.5L28 7H58Q62 7 62 11V46Q62 50 58 50H6Q2 50 2 46Z" fill="#3E95DE"/><rect x="2" y="13" width="60" height="37" rx="4" fill="url(#fF)"/><path d="M6 13.7H58" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/></svg>圣诞素材</div>
+  <div class="dicon" style="right:22px;top:146px"><svg viewBox="0 0 64 52" width="64" height="52"><path d="M2 6Q2 2 6 2H22Q25 2 26.5 4.5L28 7H58Q62 7 62 11V46Q62 50 58 50H6Q2 50 2 46Z" fill="#3E95DE"/><rect x="2" y="13" width="60" height="37" rx="4" fill="url(#fF)"/><path d="M6 13.7H58" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/></svg>工作坊</div>
+  <div class="dicon" style="right:116px;top:42px"><svg viewBox="0 0 48 60" width="44" height="55"><defs><linearGradient id="dF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F5F7"/><stop offset="1" stop-color="#CDD2D9"/></linearGradient></defs><path d="M7 2H32L44 14V55Q44 58 41 58H7Q4 58 4 55V5Q4 2 7 2Z" fill="#fff" stroke="#D3D7DD" stroke-width="1"/><path d="M32 2V11Q32 14 35 14H44Z" fill="url(#dF)"/><g stroke="#E3E6EB" stroke-width="1.6"><path d="M10 24H38M10 29H38M10 34H34M10 39H38"/></g><text x="24" y="53" text-anchor="middle" font-size="7.5" font-weight="700" fill="#8E949D" font-family="-apple-system,Helvetica,sans-serif">MD</text></svg>脚本.md</div>
+  <div class="win" id="w1" style="left:6%;top:15%;width:420px;height:300px;z-index:3">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><b>备忘录</b></div>
+    <div class="body"><b>圣诞前要完成</b><br>· 写完圣诞内容脚本<br>· 剪辑广告片<br>· 准备周六工作坊课件<br><div class="ln" style="width:80%"></div><div class="ln" style="width:62%"></div><div class="ln" style="width:70%"></div></div>
+  </div>
+  <div class="win" id="w2" style="left:33%;top:32%;width:480px;height:300px;z-index:2">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><b>Safari</b></div>
+    <div class="body"><div class="ln" style="width:45%;height:16px;background:#DDE6F5"></div><div class="ln"></div><div class="ln" style="width:90%"></div><div class="ln" style="width:76%"></div><div class="ln" style="width:84%"></div><div class="ln" style="width:58%"></div></div>
+  </div>
+  <div class="win" id="w3" style="left:52%;top:12%;width:340px;height:230px;z-index:1">
+    <div class="bar"><div class="dots"><i></i><i></i><i></i></div><b>访达</b></div>
+    <div class="body"><div class="grid"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+  </div>
+  <div id="dock">
+    <i data-open="w3" title="访达" style="background:linear-gradient(#6FC3FF,#2C79E0)"></i><i data-open="w1" title="备忘录" style="background:linear-gradient(#FFFFFF,#E3E7EE)"></i><i data-open="w2" title="Safari" style="background:linear-gradient(#5BD6F5,#1F8FE8)"></i><i style="background:linear-gradient(#FFD86B,#F2A33A)"></i><i style="background:linear-gradient(#8FE388,#36B24A)"></i><i style="background:linear-gradient(#FF8A80,#E5483F)"></i><i style="background:linear-gradient(#C3A6FF,#7B5CE6)"></i><i style="background:linear-gradient(#3B3F4A,#15171C)"></i><b></b><i style="background:linear-gradient(#EEF1F6,#C9CFD9)"></i>
+  </div>
+</div>
+<div id="menubar" class="demo-only">
+  <div class="l"><span>访达</span><span>文件</span><span>编辑</span><span>显示</span><span>前往</span><span>窗口</span></div>
+  <div class="r"><button id="sfItem">❄︎ Snow Focus</button><span id="clock"></span></div>
+</div>
+
+<canvas id="snow"></canvas>
+
+<div id="toast" class="card hidden"></div>
+
+<div id="restPill" class="card hidden">
+  <span id="restText">雪在慢慢融化</span><span class="time" id="restTime"></span>
+  <button class="btn" data-cmd="skip">休息好了</button>
+</div>
+
+<div id="smCard" class="card hidden">
+  <div class="t">堆个雪人吧</div>
+  <div class="sub">点一下就装上；堆好了可以再堆一个，雪人随时都能拖到桌面任意位置</div>
+  <div class="lbl">雪球</div>
+  <div class="row"><button class="pill" data-balls="2">2 个</button><button class="pill" data-balls="3">3 个</button></div>
+  <div class="lbl">配饰</div>
+  <div class="accs" id="accGrid"></div>
+  <div class="lbl">大小</div>
+  <div class="sizeRow"><input type="range" id="smSize" min="50" max="250" step="1"></div>
+  <div class="lbl">表情</div>
+  <div class="row"><button class="pill" data-face="dots">豆豆嘴</button><button class="pill" data-face="smile">微笑</button><button class="pill" data-face="o">惊讶</button><button class="pill" data-face="sleepy">困困</button></div>
+  <div class="foot"><span class="time" id="smTime"></span><button class="btn" data-sm="remove">推倒它</button><button class="btn" data-sm="new">再堆一个</button><button class="btn primary" data-cmd="skip">休息好了</button></div>
+</div>
+
+<div id="wrCard" class="card hidden">
+  <div class="wrRow">
+    <div><div class="t">在雪地上写点什么</div><div class="sub" style="margin:0">整个屏幕都是雪地，按住鼠标就能写、能画</div></div>
+    <div class="row"><span class="lbl" style="margin:0 2px 0 6px">笔</span><button class="pill" data-brush="10">细</button><button class="pill" data-brush="16">中</button><button class="pill" data-brush="26">粗</button></div>
+    <div class="row"><button class="btn" data-wr="undo">撤销</button><button class="btn" data-wr="clear">抹平</button><button class="btn primary" data-wr="card">做成贺卡</button><button class="btn" data-cmd="skip">休息好了</button></div>
+  </div>
+</div>
+
+<div id="postcard" class="card hidden">
+  <button class="x" data-pc="close" title="回去接着写">×</button>
+  <div class="whead"><div class="t">你的雪地贺卡</div><div class="sub" id="pcSub">写几句想说的话、换个样式，然后保存或分享。拖标题可以移动，拖右下角可以改大小</div></div>
+  <div class="pcBody">
+    <div class="pcLeft"><div id="pcStage"><img id="pcImg" alt="雪地贺卡" draggable="false"><div id="pcStkLayer"></div></div></div>
+    <div class="pcRight">
+      <div class="lbl">样式</div>
+      <div class="row"><button class="pill" data-pcs="0">圣诞信封</button><button class="pill" data-pcs="1">雪夜蓝</button><button class="pill" data-pcs="2">晴天雪</button></div>
+      <div class="lbl">想说的话</div>
+      <textarea id="pcMsg" maxlength="60" rows="3" placeholder="想对 TA 说点什么？会用手写字写在贺卡右边（可以不填）"></textarea>
+      <input id="pcName" maxlength="24" placeholder="落款（可以不填）">
+      <div class="lbl">邮票</div><div class="pcPick" id="pcStamps"></div>
+      <div class="lbl">贴纸</div><div class="pcPick" id="pcStks"></div>
+    </div>
+  </div>
+  <div class="pcFoot">
+    <span class="time" id="pcNote"></span>
+    <button class="btn" data-pc="again">再写一张</button>
+    <button class="btn" data-pc="copy">复制图片</button>
+    <button class="btn native-only" data-pc="share">分享…</button>
+    <button class="btn primary" data-pc="save">保存图片</button>
+  </div>
+</div>
+
+<!-- ============ 点圣诞树弹出的快捷菜单 ============ -->
+<div id="quick" class="card hidden">
+  <div class="qHead"><span id="qPhase" class="hand"></span><b id="qTime"></b></div>
+  <div class="qBtns" id="qBtns"></div>
+  <button class="sw" data-toggle="autoNext"><span>休息完自动开始下一个</span><i></i></button>
+  <div class="qFoot"><button class="qLink" data-q="album">收藏册</button><button class="qLink" data-q="more">更多设置…</button></div>
+</div>
+
+<!-- ============ 控制面板（浏览器和 Mac 应用共用） ============ -->
+<div id="panel" class="card hidden">
+  <button class="x" data-cmd="panel" title="收起">×</button>
+  <div class="whead pHero">
+    <div class="pTop"><span id="pPhase" class="hand">准备好了吗</span><span id="pRound"></span></div>
+    <div class="big" id="pTime">25:00</div>
+    <div class="bar2"><i id="pBar"></i></div>
+  </div>
+  <div class="fwBody">
+  <div class="ctl">
+    <button class="btn primary" id="pMain" data-cmd="toggle">开始下雪</button>
+    <button class="btn ghost" data-cmd="skip" id="pSkip">跳过</button>
+    <button class="btn ghost" data-cmd="stop" id="pStop">结束</button>
+  </div>
+
+  <section class="pSec">
+    <h4 class="hand">雪的下法</h4>
+    <div class="seg"><button data-set="snowType" data-val="flurry">细雪</button><button data-set="snowType" data-val="powder">粉雪</button><button data-set="snowType" data-val="graupel">霰</button><button data-set="snowType" data-val="squall">风雪</button></div>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">声音<button class="hLink" data-cmd="credits">声音来源 ›</button></h4>
+    <div class="mix">
+      <label class="mx"><span>下雪</span><input type="range" data-snd="snow" min="0" max="100" step="1"></label>
+      <label class="mx"><span>壁炉</span><input type="range" data-snd="fire" min="0" max="100" step="1"></label>
+      <label class="mx"><span>窗外的风</span><input type="range" data-snd="wind" min="0" max="100" step="1"></label>
+      <label class="mx"><span>音乐</span><input type="range" data-snd="music" min="0" max="100" step="1"></label>
+    </div>
+    <div class="seg mini" id="trackSeg"><button data-track="wintery">钢琴和雪橇铃</button><button data-track="winterwind">风和铃铛</button></div>
+    <button class="sw" data-toggle="sndRest"><span>休息的时候也放</span><i></i></button>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">休息的时候</h4>
+    <div class="seg"><button data-set="rest" data-val="random">随机</button><button data-set="rest" data-val="snowman">堆雪人</button><button data-set="rest" data-val="write">雪上写字</button><button data-set="rest" data-val="melt">看雪融化</button></div>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">圣诞树<button class="hLink" data-cmd="gallery">看看积雪的样子 ›</button></h4>
+    <div class="treePick">
+      <button data-set="tree" data-val="brush"><img alt=""><span>蝴蝶结树</span></button>
+      <button data-set="tree" data-val="fir"><img alt=""><span>绘本冷杉</span></button>
+      <button data-set="tree" data-val="scallop"><img alt=""><span>花边小树</span></button>
+      <button data-set="tree" data-val="none" class="none"><i></i><span>不要树</span></button>
+    </div>
+    <div class="sizeRow"><span>大小</span><input type="range" id="treeSize" min="50" max="220" step="1"><button class="hLink" data-cmd="treeHome">放回原处</button></div>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">时长</h4>
+    <div class="seg"><button data-set="preset" data-val="std">25 / 5 分钟</button><button data-set="preset" data-val="long">50 / 10 分钟</button><button data-set="preset" data-val="custom">自己定</button></div>
+    <div class="durRow" id="durRow">
+      <label>专注<input type="number" data-dur="0" min="1" max="180" step="1">分</label>
+      <label>休息<input type="number" data-dur="1" min="1" max="60" step="1">分</label>
+      <label>长休息<input type="number" data-dur="2" min="1" max="90" step="1">分</label>
+    </div>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">小开关</h4>
+    <button class="sw" data-toggle="autoNext"><span>休息完自动开始下一个</span><i></i></button>
+    <button class="sw" data-toggle="onTop"><span>树和雪人放在最前面</span><i></i></button>
+    <button class="sw" data-toggle="mouse"><span>鼠标可以拨弄窗口上的雪</span><i></i></button>
+    <button class="hLink native-only" data-cmd="dockAX" style="margin-top:4px">让 Dock 上的雪贴得更准 ›</button>
+    <div class="note native-only" id="dockNote"></div>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">试一试<small>不算进番茄数</small></h4>
+    <div class="tryRow"><button data-try="nearfull">快积满</button><button data-try="snowman">堆雪人</button><button data-try="write">雪上写字</button><button data-try="melt">融雪</button><button data-cmd="welcome">第一次打开</button><button data-set="preset" data-val="fast">1 分钟番茄</button><button class="demo-only" data-try="gift">送我一个礼物</button></div>
+  </section>
+
+  <div class="pFoot">
+    <button class="btn ghost" data-al="open">🎁 收藏册</button>
+    <span class="today" id="pToday"></span>
+    <button class="btn quit native-only" data-cmd="quit">退出</button>
+  </div>
+  <div class="maker">by Esther不二<span class="dot">·</span><a data-link="https://www.xiaohongshu.com/user/profile/55c6c7695894460904f87b47">RED</a><span class="dot">·</span><a data-link="https://x.com/SjwEsther">X</a><span class="dot">·</span><a data-link="https://github.com/esthersjw/snow-focus">GitHub</a></div>
+  </div>
+</div>
+
+<div id="giftOpen" class="hidden">
+  <div id="goBox"><img id="goGift" alt=""><img id="goItem" alt="">
+    <div id="goText"><div class="k" id="goKind"></div><div class="n" id="goName"></div>
+      <div class="row"><button class="btn" data-go="album">看看收藏册</button><button class="btn primary" data-go="close">收进收藏册</button></div></div>
+  </div>
+</div>
+<div id="album" class="card hidden">
+  <button class="x" data-al="close" title="关上">×</button>
+  <div class="whead"><div class="t">我的收藏册</div>
+  <div class="sub" id="alSub"></div></div>
+  <div class="row"><button class="pill" data-alk="stamp">邮票</button><button class="pill" data-alk="sticker">贴纸</button></div>
+  <div id="alGrid" class="fwBody"></div>
+</div>
+<div id="credits" class="card hidden">
+  <button class="x" data-cmd="credits" title="关上">×</button>
+  <div class="whead"><div class="t hand" style="font-size:18px">声音来源</div><div class="sub">谢谢这些把声音免费分享出来的人</div></div>
+  <div class="fwBody" id="crList"></div>
+</div>
+<div id="gallery" class="card hidden">
+  <button class="x" data-cmd="gallery" title="关闭">×</button>
+  <div class="whead"><div class="t">选一棵圣诞树</div>
+  <div class="sub">拖动滑块，看看积雪和装饰多起来是什么样</div></div>
+  <div class="sliders">
+    <label>积雪 <input type="range" id="gSnow" min="0" max="100" value="60"></label>
+    <label>完成轮数（礼物） <input type="range" id="gRounds" min="0" max="10" value="4"></label>
+  </div>
+  <div class="fwBody"><div class="trees" id="gTrees"></div></div>
+</div>
+
+<div id="demoHint" class="card demo-only">
+  <b>这是浏览器里的演示桌面。</b>右上角面板里点「一键试玩」能直接看每种休息玩法。窗口可以拖、可以点红点关掉，关掉后点 Dock 里对应的图标再打开。点圣诞树也能打开面板。
+</div>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

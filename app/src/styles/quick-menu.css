@@ -1,0 +1,13 @@
+/* ---------- 快捷菜单 ---------- */
+#quick { width: 244px; padding: 14px 14px 8px; z-index: 88; box-sizing: border-box; border-radius: 20px; background: #FFFDF8; }
+#quick .qHead span { font-size: 14.5px; color: #50618A; }
+#quick .qHead b { font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; font-weight: 600; }
+#quick .btn { border-radius: 13px; } #quick .btn.primary { background: linear-gradient(180deg, #7C9DDC, #5E80C4); box-shadow: 0 3px 10px rgba(80,110,180,.28); }
+#quick .sw { font-size: 12.5px; padding: 6px 2px; }
+#quick .qHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--ink2); font-size: 12.5px; }
+#quick .qHead b { font-size: 24px; color: var(--ink); font-variant-numeric: tabular-nums; }
+#quick .qBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; }
+#quick .qBtns .btn { padding: 9px 8px; } #quick .qBtns .wide { grid-column: span 2; }
+#quick .qFoot { display: flex; justify-content: space-between; margin-top: 4px; }
+.qLink { border: 0; background: transparent; font: inherit; font-size: 12.5px; color: #557BBE; cursor: pointer; padding: 6px 2px; }
+.qLink:hover { text-decoration: underline; }

@@ -1,0 +1,10 @@
+/* ---------- 圣诞树预览 ---------- */
+#gallery { z-index: 90; padding: 20px 22px; }
+#gallery .trees { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+#gallery .tc { border-radius: 14px; background: linear-gradient(180deg, #A8BFE6, #DCE6F6 78%, #F7FAFE 78%); display: flex; flex-direction: column; align-items: center; padding-bottom: 10px; border: 2px solid transparent; }
+#gallery .tc.on { border-color: #5F86C9; }
+#gallery .tc canvas { width: 100%; height: auto; }
+#gallery .tc b { font-size: 13.5px; margin: 2px 0 6px; }
+#gallery .sliders { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 6px; color: var(--ink2); font-size: 12.5px; align-items: center; }
+#gallery input[type=range] { width: 160px; vertical-align: middle; }
+@media (max-width: 760px) { #gallery .trees { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

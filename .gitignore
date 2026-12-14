@@ -1,3 +1,6 @@
 dist/
 build/
 .DS_Store
+app/node_modules/
+app/dist/
+__pycache__/

@@ -1,0 +1,37 @@
+// 入口：先准备素材，再按原来的顺序启动每个模块
+import './styles/index.css';
+import './assets';
+import * as m0 from './core/util';
+import * as m1 from './core/canvas';
+import * as m2 from './snow/types';
+import * as m3 from './core/state';
+import * as m4 from './snow/surface';
+import * as m5 from './snow/windows';
+import * as m6 from './snow/mousePlay';
+import * as m7 from './core/timer';
+import * as m8 from './snow/flakes';
+import * as m9 from './rest/restModes';
+import * as m10 from './snow/drawBank';
+import * as m11 from './tree/legacyTree';
+import * as m12 from './tree/artTrees';
+import * as m13 from './tree/imageTree';
+import * as m14 from './gifts/gifts';
+import * as m15 from './snowman/snowman';
+import * as m16 from './rest/writing';
+import * as m17 from './postcard/postcard';
+import * as m18 from './core/loop';
+import * as m19 from './ui/emit';
+import * as m20 from './ui/floatWindows';
+import * as m21 from './ui/quickMenu';
+import * as m22 from './sound/sound';
+import * as m23 from './ui/welcome';
+import * as m24 from './core/bridge';
+import * as m25 from './ui/toast';
+import * as m26 from './ui/panel';
+import * as m27 from './input/pointer';
+import * as m28 from './input/scale';
+import * as m29 from './demo/demo';
+import * as m30 from './boot';
+
+const mods: any[] = [m0, m1, m2, m3, m4, m5, m6, m7, m8, m9, m10, m11, m12, m13, m14, m15, m16, m17, m18, m19, m20, m21, m22, m23, m24, m25, m26, m27, m28, m29, m30];
+for (const m of mods) if (typeof m.init === 'function') m.init();

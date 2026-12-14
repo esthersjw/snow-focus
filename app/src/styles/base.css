@@ -1,0 +1,6 @@
+:root { --ink: #3B4660; --ink2: #7A859C; --paper: #FFFDF7; --line: rgba(80,100,140,.12); }
+html, body { margin: 0; height: 100%; overflow: hidden; font-family: -apple-system, "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif; color: var(--ink); -webkit-user-select: none; user-select: none; }
+html.native, html.native body { background: transparent; }
+html.native .demo-only { display: none !important; }
+html.demo .native-only { display: none !important; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
