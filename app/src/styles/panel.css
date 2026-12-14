@@ -30,6 +30,7 @@
 #panel .ctl { display: grid; grid-template-columns: 1fr; gap: 8px; }
 #panel .ctl.run { grid-template-columns: 1.6fr 1fr 1fr; }
 #panel .ctl:not(.run) .ghost { display: none; }
+#panel .ctl.two { grid-template-columns: 2.2fr 1fr; } #panel .ctl .hidden { display: none; }
 #panel .btn { border-radius: 15px; padding: 11px 12px; font-size: 14px; font-weight: 600; }
 #panel .btn.primary { background: linear-gradient(180deg, #7C9DDC, #5E80C4); box-shadow: 0 5px 14px rgba(80,110,180,.30), inset 0 1px 0 rgba(255,255,255,.35); }
 #panel .btn.primary:hover { background: linear-gradient(180deg, #7496D8, #5577BC); }

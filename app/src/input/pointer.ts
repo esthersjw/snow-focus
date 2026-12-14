@@ -13,7 +13,7 @@ import { giftBoxes, openFrontGift, openGift, tagBox } from '../gifts/gifts';
 import { smBoxes } from '../snowman/snowman';
 import { covered } from '../postcard/postcard';
 import { fwDrag } from '../ui/floatWindows';
-import { placeQuick, quickOpen, toggleQuick } from '../ui/quickMenu';
+import { togglePanel } from '../ui/emit';
 import { positionSmCard, refreshSmCard } from '../ui/panel';
 import { anchorOf, getScale, hoverAt, knobOn, knobPos, onKnob, ptr, setScale } from './scale';
 
@@ -38,7 +38,7 @@ export function sendHits(force) {
   if (RT.dragging || RT.drawing || fwDrag) rects.push({ x: 0, y: 0, w: RT.W, h: RT.H });
   const objs = zones();
   if (G.set.onTop || (G.phase === 'rest' && G.restKind === 'write')) for (const r of objs) rects.push(r);
-  for (const id of ['credits', 'wishWin', 'quick', 'smCard', 'wrCard', 'restPill', 'panel', 'gallery', 'postcard', 'album', 'giftOpen']) { const el = $(id); if (!el.classList.contains('hidden')) rects.push(mapRect(el.getBoundingClientRect())); }
+  for (const id of ['credits', 'wishWin', 'smCard', 'wrCard', 'restPill', 'panel', 'gallery', 'postcard', 'album', 'giftOpen']) { const el = $(id); if (!el.classList.contains('hidden')) rects.push(mapRect(el.getBoundingClientRect())); }
   // 不置顶时：树、雪人这些只在没被窗口挡住的地方能点
   const holes = G.set.onTop ? [] : RT.winOrder.map(e => e.r).concat(RT.dockR ? [RT.dockR] : []);
   const objR = G.set.onTop ? [] : objs, key = JSON.stringify([rects, objR, holes].map(a => a.map(r => [Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)])));
@@ -53,7 +53,7 @@ export const endPtr = () => {
     else o.hop = RT.T;   // 平时点一下：它会蹦一下
     RT.dirty = true;
   }
-  if (RT.dragging && RT.dragging.k === 'tree') { if (RT.dragging.moved) { saveSettings(); if (quickOpen) placeQuick(); } else toggleQuick(); }
+  if (RT.dragging && RT.dragging.k === 'tree') { if (RT.dragging.moved) saveSettings(); else togglePanel(); }
   if (RT.dragging && RT.dragging.k === 'scale') { if (RT.dragging.h.k === 'tree') saveSettings(); else saveSnowman(); }
   RT.dragging = null; RT.drawing = null;
 };

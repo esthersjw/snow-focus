@@ -41,7 +41,7 @@ async def main():
         check(tb is not None, '圣诞树已画出来')
         cx, cy = tb['x'] + tb['w'] / 2, tb['y'] + tb['h'] * .55
         await pg.mouse.click(cx, cy); await pg.wait_for_timeout(300)
-        check(await pg.is_visible('#quick'), '点树弹出快捷菜单')
+        check(await pg.is_visible('#panel'), '点树直接打开控制面板')
         await pg.keyboard.press('Escape'); await pg.wait_for_timeout(200)
         await pg.mouse.move(cx, cy); await pg.mouse.down(); await pg.mouse.move(600, 380, steps=8); await pg.mouse.up(); await pg.wait_for_timeout(300)
         st = await pg.evaluate("JSON.parse(localStorage.getItem('sf_settings2'))")

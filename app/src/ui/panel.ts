@@ -16,7 +16,6 @@ import { drawSnowman } from '../snowman/snowman';
 import { wrRebuild } from '../rest/writing';
 import { addSticker, cardAction, renderCard, showCard } from '../postcard/postcard';
 import { setSetting, toggleGallery, togglePanel } from './emit';
-import { quickOpen, renderQuick, toggleQuick } from './quickMenu';
 import { toggleCredits } from '../sound/sound';
 import { toast } from './toast';
 
@@ -47,12 +46,13 @@ const flake = on => `<svg viewBox="0 0 24 24" class="${on ? 'on' : ''}"><path d=
 export function updatePanel(st) {
   $('pPhase').textContent = st.phase; $('pTime').textContent = st.time;
   if (!NATIVE) $('sfItem').textContent = st.title === '❄︎' ? '❄︎ Snow Focus' : st.title;
-  const main = $('pMain'); main.textContent = G.phase === 'focus' ? '暂停' : G.phase === 'paused' ? '继续' : '开始下雪';
-  main.disabled = G.phase === 'rest' || G.phase === 'full'; $('pSkip').disabled = G.phase === 'idle'; $('pStop').disabled = G.phase === 'idle';
-  $('pCtl').classList.toggle('run', G.phase !== 'idle');
+  const main = $('pMain'), resting = G.phase === 'rest' || G.phase === 'full';
+  main.textContent = G.phase === 'focus' ? '暂停' : G.phase === 'paused' ? '继续' : G.phase === 'full' ? '开始休息' : G.phase === 'rest' ? (G.set.autoNext && !G.trying ? '休息好了，开始下一个' : '休息好了') : '开始下雪';
+  main.dataset.cmd = resting ? 'skip' : 'toggle';
+  $('pSkip').classList.toggle('hidden', resting); $('pStop').disabled = G.phase === 'idle';
+  $('pCtl').classList.toggle('run', G.phase !== 'idle'); $('pCtl').classList.toggle('two', resting);
   for (const b of document.querySelectorAll('#panel [data-set]')) b.classList.toggle('on', G.set[b.dataset.set] === b.dataset.val);
   for (const b of document.querySelectorAll('[data-toggle]')) b.classList.toggle('on', !!G.set[b.dataset.toggle]);
-  if (quickOpen) renderQuick(st);
   if (document.activeElement !== $('treeSize')) $('treeSize').value = Math.round((G.set.treeS || 1) * 100);
   // 今天的轮次：四朵雪花攒满就是长休息
   const inRound = G.phase === 'focus' || G.phase === 'paused', r = G.rounds % 4, longNow = G.rounds > 0 && r === 0 && (G.phase === 'full' || G.phase === 'rest');
@@ -184,7 +184,6 @@ export function init() {
 
   document.addEventListener('click', e => {
     const t = e.target.closest('button, a[data-link]'); if (!t) return;
-    if (t.dataset.q === 'more') { toggleQuick(false); togglePanel(true); }
     if (t.dataset.pflip != null) flipPanel();
     if (t.dataset.chip) setChip(t.dataset.chip);
     if (t.dataset.wish === 'open') toggleWish(true);
@@ -193,8 +192,7 @@ export function init() {
       const [i, d] = t.dataset.step.split(':').map(Number), lim = [[5, 180, 5], [1, 60, 1], [5, 90, 5]][i], c = (G.set.custom || [25, 5, 15]).slice();
       c[i] = Math.max(lim[0], Math.min(lim[1], Math.round(c[i] / lim[2]) * lim[2] + d * lim[2])); G.set.custom = c; setSetting('preset', 'custom');
     }
-    if (t.dataset.q === 'album') { toggleQuick(false); toggleAlbum(true); }
-    if (t.dataset.cmd) { const inQ = !!t.closest('#quick'); SnowApp.command(t.dataset.cmd); if (inQ) toggleQuick(false); }
+    if (t.dataset.cmd) SnowApp.command(t.dataset.cmd);
     if (t.dataset.set) { SnowApp.command('set', t.dataset.set + ':' + t.dataset.val); if (G.gallery) renderGallery(); }
     if (t.dataset.toggle) SnowApp.command('set', t.dataset.toggle + ':toggle');
     if (t.dataset.link) { if (NATIVE) post({ type: 'open', url: t.dataset.link }); else window.open(t.dataset.link, '_blank', 'noopener'); }
@@ -226,5 +224,5 @@ export function init() {
     if (t.dataset.pc === 'save' || t.dataset.pc === 'copy' || t.dataset.pc === 'share') { wish('card'); cardAction(t.dataset.pc); }
   });
 
-  document.addEventListener('keydown', e => { if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; if (e.key === 'z' && (e.metaKey || e.ctrlKey) && G.restKind === 'write' && !G.card) { strokes.pop(); if (RT.fw) wrRebuild(RT.fw, strokes); RT.dirty = true; return; } if (e.key === 'Escape') { if (!$('credits').classList.contains('hidden')) { toggleCredits(false); return; } if (!$('wishWin').classList.contains('hidden')) { toggleWish(false); return; } if (quickOpen) { toggleQuick(false); return; } if (!$('giftOpen').classList.contains('hidden')) { closeGiftOpen(); return; } if (!$('album').classList.contains('hidden')) { toggleAlbum(false); return; } if (G.card) { showCard(false); updateCards(); return; } if (G.gallery) toggleGallery(false); else if (G.panel) togglePanel(false); } });
+  document.addEventListener('keydown', e => { if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; if (e.key === 'z' && (e.metaKey || e.ctrlKey) && G.restKind === 'write' && !G.card) { strokes.pop(); if (RT.fw) wrRebuild(RT.fw, strokes); RT.dirty = true; return; } if (e.key === 'Escape') { if (!$('credits').classList.contains('hidden')) { toggleCredits(false); return; } if (!$('wishWin').classList.contains('hidden')) { toggleWish(false); return; } if (!$('giftOpen').classList.contains('hidden')) { closeGiftOpen(); return; } if (!$('album').classList.contains('hidden')) { toggleAlbum(false); return; } if (G.card) { showCard(false); updateCards(); return; } if (G.gallery) toggleGallery(false); else if (G.panel) togglePanel(false); } });
 }

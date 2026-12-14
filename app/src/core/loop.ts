@@ -12,7 +12,6 @@ import { strokes } from '../rest/restModes';
 import { swayTag, tagBox, tagSway, treeCache } from '../gifts/gifts';
 import { render } from '../postcard/postcard';
 import { emit } from '../ui/emit';
-import { quickTick } from '../ui/quickMenu';
 import { tickSound } from '../sound/sound';
 import { toast } from '../ui/toast';
 import { inBox, sendHits } from '../input/pointer';
@@ -65,7 +64,7 @@ export function loop(now) {
   const busy = G.phase !== 'idle' || poked || RT.T < tagSway.until || allSurfaces().some(s => s.jact) || flakes.length || bits.length || fa0 !== G.fieldA || (RT.hov && RT.T - RT.hovT < 1.4) || snowmen.some(o => o.lift || o.fall || o.hop || (RT.T - Math.max(0, ...Object.values(o.anim))) < 1);
   if (busy || RT.dirty) { render(); RT.dirty = false; }
   emitT += dt; if (emitT > .25) { emitT = 0; emit(); }
-  hitT += dt; if (hitT > .1) { hitT = 0; sendHits(); quickTick(); }
+  hitT += dt; if (hitT > .1) { hitT = 0; sendHits(); }
   requestAnimationFrame(loop);
 }
 
