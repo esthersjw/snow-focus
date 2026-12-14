@@ -8,6 +8,11 @@ on:
     tags: ['v*']
   pull_request:
   workflow_dispatch:
+    inputs:
+      release:
+        description: '发布新版本（版本号读 mac/Info.plist，发布说明读 docs/release-notes/v版本号.md）'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -65,7 +70,17 @@ jobs:
           name: SnowFocus-dmg
           path: dist/*.dmg
 
-      - name: 发布版本
+      - name: 发布版本（在 Actions 页面点 Run workflow 并勾选「发布新版本」）
+        if: github.event_name == 'workflow_dispatch' && inputs.release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' mac/Info.plist)
+          gh release create "v$V" dist/*.dmg --target "$GITHUB_SHA" \
+            --title "Snow Focus $V" \
+            --notes-file "docs/release-notes/v$V.md"
+
+      - name: 发布版本（推版本标签时）
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
