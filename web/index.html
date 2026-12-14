@@ -222,11 +222,10 @@
   .tryRow button { border: 1px dashed rgba(110,130,175,.35); background: transparent; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; color: #6A7590; cursor: pointer; }
   .tryRow button:hover { background: #F2F5FB; color: #3B4660; border-style: solid; }
   .tryRow button.on { background: #EAF0FB; color: #33405E; border: 1px solid #8EA9DD; }
-  .maker { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 18px; padding: 10px 12px; border-radius: 14px; background: linear-gradient(180deg, #F3F6FC, #EEF2FA); }
-  .maker .hand { font-size: 14px; color: #5A6888; }
-  .maker .links { display: flex; gap: 6px; }
-  .maker .links button { border: 0; border-radius: 999px; padding: 5px 11px; background: #fff; font: inherit; font-size: 12px; font-weight: 600; color: #50607F; cursor: pointer; box-shadow: 0 1px 2px rgba(40,60,100,.10), 0 0 0 1px rgba(80,100,140,.08); }
-  .maker .links button:hover { color: #33405E; box-shadow: 0 2px 6px rgba(40,60,100,.16), 0 0 0 1px rgba(80,100,140,.12); }
+  .maker { margin-top: 12px; text-align: center; font-size: 11px; color: #A3ABBD; letter-spacing: .2px; }
+  .maker a { color: #8E98AE; cursor: pointer; text-decoration: none; }
+  .maker a:hover { color: #5E80C4; text-decoration: underline; }
+  .maker .dot { margin: 0 6px; color: #C9CFDB; }
   .pFoot { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(80,100,140,.08); }
   .pFoot .btn { padding: 7px 12px; font-size: 12.5px; }
   .pFoot .today { flex: 1; min-width: 0; font-size: 11.5px; color: #98A1B5; line-height: 1.45; }
@@ -411,20 +410,12 @@
     <div class="tryRow"><button data-try="nearfull">快积满</button><button data-try="snowman">堆雪人</button><button data-try="write">雪上写字</button><button data-try="melt">融雪</button><button data-cmd="welcome">第一次打开</button><button data-set="preset" data-val="fast">1 分钟番茄</button><button class="demo-only" data-try="gift">送我一个礼物</button></div>
   </section>
 
-  <div class="maker">
-    <span class="hand">不二做的小东西</span>
-    <div class="links">
-      <button data-link="https://www.xiaohongshu.com/user/profile/55c6c7695894460904f87b47">小红书</button>
-      <button data-link="https://x.com/SjwEsther">X</button>
-      <button data-link="https://github.com/esthersjw/snow-focus">GitHub</button>
-    </div>
-  </div>
-
   <div class="pFoot">
     <button class="btn ghost" data-al="open">🎁 收藏册</button>
     <span class="today" id="pToday"></span>
     <button class="btn quit native-only" data-cmd="quit">退出</button>
   </div>
+  <div class="maker">by Esther不二<span class="dot">·</span><a data-link="https://www.xiaohongshu.com/user/profile/55c6c7695894460904f87b47">RED</a><span class="dot">·</span><a data-link="https://x.com/SjwEsther">X</a><span class="dot">·</span><a data-link="https://github.com/esthersjw/snow-focus">GitHub</a></div>
   </div>
 </div>
 
@@ -2365,7 +2356,7 @@ let nameT = 0; $('pcMsg').addEventListener('input', e => { G.cardMsg = e.target.
 $('pcName').addEventListener('input', e => { G.set.author = e.target.value.trim(); saveSettings(); clearTimeout(nameT); nameT = setTimeout(renderCard, 250); });
 $('gSnow').addEventListener('input', renderGallery); $('gRounds').addEventListener('input', renderGallery);
 document.addEventListener('click', e => {
-  const t = e.target.closest('button'); if (!t) return;
+  const t = e.target.closest('button, a[data-link]'); if (!t) return;
   if (t.dataset.q === 'more') { toggleQuick(false); togglePanel(true); }
   if (t.dataset.q === 'album') { toggleQuick(false); toggleAlbum(true); }
   if (t.dataset.cmd) { const inQ = !!t.closest('#quick'); SnowApp.command(t.dataset.cmd); if (inQ) toggleQuick(false); }
