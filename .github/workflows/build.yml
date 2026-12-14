@@ -1,0 +1,44 @@
+# 每次推送代码：GitHub 的云端 Mac 自动编译、打包 DMG（在 Actions 页面可下载）
+# 每次打版本标签（比如 v0.6.0）：额外发布到 Releases 页面，别人就能下载
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 编译并打包
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then export VERSION="${GITHUB_REF_NAME#v}"; fi
+          bash scripts/package.sh
+
+      # TODO（有了苹果开发者账号之后）：在这里导入 Developer ID 证书、
+      # 用 SIGN_IDENTITY 正式签名，再用 notarytool 送苹果公证并 staple。
+
+      - name: 上传 DMG（Actions 页面可下载）
+        uses: actions/upload-artifact@v4
+        with:
+          name: SnowFocus-dmg
+          path: dist/*.dmg
+
+      - name: 发布版本
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.dmg \
+            --title "Snow Focus ${GITHUB_REF_NAME#v}" \
+            --notes "下载 DMG → 双击打开 → 把 Snow Focus 拖进「应用程序」。"
