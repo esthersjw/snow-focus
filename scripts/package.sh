@@ -33,6 +33,7 @@ $PB -c "Set :CFBundleShortVersionString $VERSION" "$APP/Contents/Info.plist"
 $PB -c "Set :CFBundleVersion $BUILD_NUMBER" "$APP/Contents/Info.plist"
 cp mac/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp web/index.html web/trees.js web/FONT-LICENSE-ZCOOLKuaiLe.txt "$APP/Contents/Resources/web/"
+cp -R web/sounds "$APP/Contents/Resources/web/sounds"
 
 echo "▸ 签名（${SIGN_IDENTITY}）"
 if [ "$SIGN_IDENTITY" = "-" ]; then

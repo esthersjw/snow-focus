@@ -1,0 +1,15 @@
+Snow Focus 使用的声音（都允许商用）
+
+下雪
+- Snowfall Ambience, City — Kinoton — CC0 — https://freesound.org/s/719961/
+- Lightly snowing — florianreichelt — CC0 — https://freesound.org/s/453167/
+壁炉
+- Crackeling Fireplace — courter — CC0 — https://freesound.org/s/447818/
+- Fireplace crackling wood little flame — BonnyOrbit — CC0 — https://freesound.org/s/484338/
+窗外的风
+- Winter wind whistling through window — audible-edge — CC0 — https://freesound.org/s/69512/
+音乐
+- Wintery loop — Emma_MA — CC0 / 公有领域 — https://opengameart.org/content/wintery-loop
+- Winter Wind — wipics — CC0 — https://opengameart.org/content/winter-wind
+
+处理：统一响度、掐掉首尾、首尾交叉淡化成无缝循环、转成 96kbps MP3。

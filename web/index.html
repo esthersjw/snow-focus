@@ -209,6 +209,15 @@
   .sw i { flex: none; position: relative; width: 36px; height: 21px; border-radius: 11px; background: #DCE1EB; transition: background .2s; }
   .sw i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(30,45,80,.25); transition: transform .2s; }
   .sw.on i { background: #7C9DDC; } .sw.on i::after { transform: translateX(15px); }
+  .mix { display: grid; gap: 4px; }
+  .mx { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 10px; font-size: 12.5px; color: #5A6888; padding: 3px 0; }
+  .mx input[type=range] { width: 100%; }
+  .mx.on span { color: #33405E; font-weight: 600; }
+  .seg.mini { margin: 8px 0 2px 74px; } .seg.mini button { font-size: 11.5px; padding: 5px 4px; }
+  #credits { z-index: 92; padding: 18px 20px; }
+  #crList .cr { padding: 9px 0; border-top: 1px solid rgba(80,100,140,.08); font-size: 12.5px; line-height: 1.55; color: #45516D; }
+  #crList .cr b { color: #33405E; } #crList .cr i { font-style: normal; color: #8E98AE; font-size: 11.5px; word-break: break-all; }
+  #crList h5 { margin: 12px 0 2px; font-size: 12px; color: #8E98AE; font-weight: 600; }
   .tryRow { display: flex; flex-wrap: wrap; gap: 6px; }
   .tryRow button { border: 1px dashed rgba(110,130,175,.35); background: transparent; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; color: #6A7590; cursor: pointer; }
   .tryRow button:hover { background: #F2F5FB; color: #3B4660; border-style: solid; }
@@ -346,6 +355,18 @@
   </section>
 
   <section class="pSec">
+    <h4 class="hand">声音<button class="hLink" data-cmd="credits">声音来源 ›</button></h4>
+    <div class="mix">
+      <label class="mx"><span>下雪</span><input type="range" data-snd="snow" min="0" max="100" step="1"></label>
+      <label class="mx"><span>壁炉</span><input type="range" data-snd="fire" min="0" max="100" step="1"></label>
+      <label class="mx"><span>窗外的风</span><input type="range" data-snd="wind" min="0" max="100" step="1"></label>
+      <label class="mx"><span>音乐</span><input type="range" data-snd="music" min="0" max="100" step="1"></label>
+    </div>
+    <div class="seg mini" id="trackSeg"><button data-track="wintery">钢琴和雪橇铃</button><button data-track="winterwind">风和铃铛</button></div>
+    <button class="sw" data-toggle="sndRest"><span>休息的时候也放</span><i></i></button>
+  </section>
+
+  <section class="pSec">
     <h4 class="hand">休息的时候</h4>
     <div class="seg"><button data-set="rest" data-val="random">随机</button><button data-set="rest" data-val="snowman">堆雪人</button><button data-set="rest" data-val="write">雪上写字</button><button data-set="rest" data-val="melt">看雪融化</button></div>
   </section>
@@ -405,6 +426,11 @@
   <div class="sub" id="alSub"></div></div>
   <div class="row"><button class="pill" data-alk="stamp">邮票</button><button class="pill" data-alk="sticker">贴纸</button></div>
   <div id="alGrid" class="fwBody"></div>
+</div>
+<div id="credits" class="card hidden">
+  <button class="x" data-cmd="credits" title="关上">×</button>
+  <div class="whead"><div class="t hand" style="font-size:18px">声音来源</div><div class="sub">谢谢这些把声音免费分享出来的人</div></div>
+  <div class="fwBody" id="crList"></div>
 </div>
 <div id="gallery" class="card hidden">
   <button class="x" data-cmd="gallery" title="关闭">×</button>
@@ -510,11 +536,12 @@ const RESTS = { snowman: '堆雪人', write: '雪上写字', melt: '融雪' };
 const PRESETS = { std: [25, 5, 15], long: [50, 10, 20], fast: [1, .5, .75], custom: null };   // custom 用 G.set.custom
 const G = {
   phase: 'idle', elapsed: 0, dur: 0, fullT: 0, restKind: null, fieldA: 0, fieldTarget: 0, brush: 16, cardMsg: '', card: false, cardStyle: 0, timeUpShown: false, isLong: false, trying: null, rounds: 0, panel: false, gallery: false, dockNote: '',
-  set: Object.assign({ author: '', snowType: 'powder', rest: 'random', tree: 'brush', preset: NATIVE ? 'std' : 'fast', autoNext: true, mouse: true, onTop: true, treeX: .9, treeY: null, treeS: 1, custom: [25, 5, 15] }, store.get('settings2', {})),
+  set: Object.assign({ author: '', snowType: 'powder', rest: 'random', tree: 'brush', preset: NATIVE ? 'std' : 'fast', autoNext: true, mouse: true, onTop: true, snd: { snow: 35, fire: 0, wind: 0, music: 0 }, track: 'wintery', sndRest: false, treeX: .9, treeY: null, treeS: 1, custom: [25, 5, 15] }, store.get('settings2', {})),
 };
 if (!G.set.v3) { if (G.set.tree === 'fir') G.set.tree = 'brush'; G.set.autoNext = true; G.set.v3 = 1; store.set('settings2', G.set); }   // 默认：蝴蝶结树、休息完自动开始下一个
 if (!TREES[G.set.tree] && G.set.tree !== 'none') G.set.tree = 'brush';
 if (!TYPES[G.set.snowType] || G.set.snowType === 'star') G.set.snowType = 'powder';
+if (!G.set.snd || typeof G.set.snd !== 'object') G.set.snd = { snow: 35, fire: 0, wind: 0, music: 0 };
 if (!TYPES[G.set.snowType]) G.set.snowType = 'powder';
 if (!RESTS[G.set.rest] && G.set.rest !== 'random') G.set.rest = 'random';
 (() => { const d = store.get('day', null), today = new Date().toDateString(); G.rounds = d && d.date === today ? d.rounds : 0; })();
@@ -2019,7 +2046,7 @@ function loop(now) {
   if (G.welcomeT > 0) { G.welcomeT -= dt; spawn(dt * (G.welcomeT > 1.5 ? 1.25 : .4), 'flurry', 0); }
   if (G.phase === 'focus') spawn(dt);
   else if (G.phase === 'rest' && G.restKind === 'write') spawn(dt * .35, 'flurry');   // 写字时飘一点小雪
-  updateFlakes(dt); updateBits(dt);
+  updateFlakes(dt); updateBits(dt); tickSound(dt);
   const fa0 = G.fieldA; G.fieldA += clamp(G.fieldTarget - G.fieldA, -dt * 1.6, dt * 2.2);
   if (G.fieldA <= 0 && G.fieldTarget === 0 && strokes.length) { strokes.length = 0; if (fw) fw.reset(); }
   const busy = G.phase !== 'idle' || poked || T < tagSway.until || allSurfaces().some(s => s.jact) || flakes.length || bits.length || fa0 !== G.fieldA || (hov && T - hovT < 1.4) || snowmen.some(o => o.lift || o.fall || o.hop || (T - Math.max(0, ...Object.values(o.anim))) < 1);
@@ -2108,6 +2135,7 @@ function fitPc() {   // 贺卡预览按窗口大小缩放，保持 3:2
 }
 fwSetup('postcard', { min: { w: 460, h: 380 }, anchor: 'center', def: S => ({ w: Math.min(880, S.w), h: Math.min(540, S.h) }) });
 fwSetup('album', { min: { w: 380, h: 260 }, anchor: 'center', def: S => ({ w: Math.min(820, S.w), h: null }) });
+fwSetup('credits', { min: { w: 320, h: 260 }, anchor: 'center', def: S => ({ w: 400, h: Math.min(520, S.h) }) });
 fwSetup('gallery', { min: { w: 420, h: 280 }, anchor: 'center', def: S => ({ w: Math.min(1000, S.w), h: null }) });
 fwSetup('panel', { min: { w: 320, h: 220 }, anchor: NATIVE ? 'br' : 'tr', def: S => ({ w: 348, h: null }) });
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitPc()); ro.observe($('postcard')); ro.observe(document.querySelector('.pcLeft')); }
@@ -2153,6 +2181,69 @@ function quickTick() {   // 鼠标离开 8 秒后自己收起来
 
 // 面板里的三棵树用真的树图当缩略图
 if (IMG_TREES) for (const b of document.querySelectorAll('.treePick [data-val]')) { const im = b.querySelector('img'), L = IMG_TREES.img[b.dataset.val]; if (im && L) im.src = L[Math.min(1, L.length - 1)]; }
+// =====================================================================
+//  声音：下雪 / 壁炉 / 窗外的风 / 音乐，每一路可以单独调大小、叠在一起
+//  每一路用两个 <audio> 交替播放，交接时交叉淡化，听不出接缝；同一路有几段录音就轮流放
+//  专注时慢慢响起来，暂停、休息时慢慢变小（可以选休息时也放）
+// =====================================================================
+const SND = {
+  snow:  { clips: [['snow_city', 1], ['snow_light', .3]] },
+  fire:  { clips: [['fire_stone', 1], ['fire_small', .5]] },
+  wind:  { clips: [['wind_window', .9]] },
+  music: { tracks: { wintery: [['music_wintery', .8]], winterwind: [['music_winterwind', .8]] } },
+};
+const CREDITS = [
+  ['下雪', [['Snowfall Ambience, City', 'Kinoton', 'CC0', 'freesound.org/s/719961'], ['Lightly snowing', 'florianreichelt', 'CC0', 'freesound.org/s/453167']]],
+  ['壁炉', [['Crackeling Fireplace', 'courter', 'CC0', 'freesound.org/s/447818'], ['Fireplace crackling wood little flame', 'BonnyOrbit', 'CC0', 'freesound.org/s/484338']]],
+  ['窗外的风', [['Winter wind whistling through window', 'audible-edge', 'CC0', 'freesound.org/s/69512']]],
+  ['音乐', [['Wintery loop', 'Emma_MA', 'CC0 / 公有领域', 'opengameart.org/content/wintery-loop'], ['Winter Wind', 'wipics', 'CC0', 'opengameart.org/content/winter-wind']]],
+];
+const SXF = 3;   // 交接时的交叉淡化（秒）
+class Chan {
+  constructor(key) { this.key = key; this.els = []; this.cur = -1; this.i = 0; this.lv = 0; this.xp = 0; this.nextAt = 0; }
+  clips() { const d = SND[this.key]; return d.tracks ? d.tracks[G.set.track] || d.tracks.wintery : d.clips; }
+  el(k) { if (!this.els[k]) { const a = new Audio(); a.preload = 'auto'; this.els[k] = a; } return this.els[k]; }
+  play(k, ci) { const a = this.el(k), [name] = this.clips()[ci]; const src = 'sounds/' + name + '.mp3'; if (!a.src.endsWith(src)) a.src = src; a.currentTime = 0; a.dataset.ci = ci; a.volume = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); }
+  stop() { for (const a of this.els) if (a) { a.pause(); } this.cur = -1; this.xp = 0; }
+  restart() { this.stop(); }   // 换曲子时从头来
+  tick(dt, want) {
+    const user = (G.set.snd[this.key] || 0) / 100, target = want ? user : 0;
+    this.lv += clamp(target - this.lv, -dt / 2.5, dt / 3);   // 起来 3 秒，落下 2.5 秒
+    if (this.lv <= .002 && target === 0) { if (this.cur >= 0) this.stop(); this.lv = 0; return; }
+    const cl = this.clips();
+    if (this.cur < 0) { this.i = this.i % cl.length; this.cur = 0; this.play(0, this.i); this.xp = 0; }
+    const a = this.el(this.cur), b = this.els[1 - this.cur];
+    if (!this.xp && a.duration && a.currentTime > a.duration - SXF - .1) {   // 快放完了：另一个从下一段开头接上
+      this.i = (this.i + 1) % cl.length; this.play(1 - this.cur, this.i); this.xp = .0001;
+    }
+    if (this.xp) { this.xp = Math.min(1, this.xp + dt / SXF); if (this.xp >= 1) { a.pause(); this.cur = 1 - this.cur; this.xp = 0; } }
+    const g = ci => (cl[ci] || cl[0])[1], va = this.lv * g(+a.dataset.ci || 0) * Math.sqrt(1 - this.xp);
+    a.volume = clamp(va, 0, 1);
+    if (b && this.xp) b.volume = clamp(this.lv * g(+b.dataset.ci || 0) * Math.sqrt(this.xp), 0, 1);
+  }
+}
+const chans = ['snow', 'fire', 'wind', 'music'].map(k => new Chan(k));
+let sndPreview = 0;
+function tickSound(dt) {
+  const want = G.phase === 'focus' || (G.set.sndRest && (G.phase === 'rest' || G.phase === 'full')) || T < sndPreview;
+  for (const c of chans) c.tick(dt, want);
+}
+function renderSnd() {
+  for (const el of document.querySelectorAll('[data-snd]')) { if (document.activeElement !== el) el.value = G.set.snd[el.dataset.snd] || 0; el.closest('.mx').classList.toggle('on', (G.set.snd[el.dataset.snd] || 0) > 0); }
+  for (const b of document.querySelectorAll('[data-track]')) b.classList.toggle('on', b.dataset.track === G.set.track);
+}
+for (const el of document.querySelectorAll('[data-snd]')) el.addEventListener('input', () => {
+  G.set.snd = Object.assign({}, G.set.snd, { [el.dataset.snd]: +el.value }); saveSettings(); renderSnd();
+  if (G.phase !== 'focus') sndPreview = T + 4;   // 没在专注时拖滑块：先试听几秒
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-track]'); if (!b) return; G.set.track = b.dataset.track; saveSettings(); chans[3].restart(); renderSnd(); if (G.phase !== 'focus') { sndPreview = T + 5; if (!G.set.snd.music) { G.set.snd = Object.assign({}, G.set.snd, { music: 40 }); renderSnd(); } } });
+function toggleCredits(on) {
+  const el = $('credits'); const v = on == null ? el.classList.contains('hidden') : on; el.classList.toggle('hidden', !v);
+  if (v) { $('crList').innerHTML = CREDITS.map(([k, list]) => `<h5>${k}</h5>` + list.map(([t, a, l, u]) => `<div class="cr"><b>${t}</b> · ${a}<br>${l} · <i>${u}</i></div>`).join('')).join('') + '<h5>字体</h5><div class="cr"><b>站酷快乐体</b> · 站酷<br>SIL Open Font License</div>'; fwOpen('credits'); }
+  sendHits(true);
+}
+renderSnd();
+
 // ---------- 第一次打开：桌面上下一场小雪，再告诉人点树就能开始 ----------
 function welcome() {
   G.welcomeT = 7; togglePanel(false);
@@ -2166,12 +2257,13 @@ window.SnowApp = {
   command(name, arg) {
     if (name === 'start') start(); else if (name === 'pause') pause(); else if (name === 'toggle') { G.phase === 'focus' ? pause() : start(); }
     else if (name === 'stop') stop(); else if (name === 'skip') skip();
-    else if (name === 'set') { const [k, v] = String(arg).split(':'); if (k === 'autoNext' || k === 'mouse' || k === 'onTop') setSetting(k, v === 'toggle' ? !G.set[k] : v === 'true'); else { setSetting(k, v); if (k === 'preset' && v === 'custom') togglePanel(true); } }
+    else if (name === 'set') { const [k, v] = String(arg).split(':'); if (k === 'autoNext' || k === 'mouse' || k === 'onTop' || k === 'sndRest') setSetting(k, v === 'toggle' ? !G.set[k] : v === 'true'); else { setSetting(k, v); if (k === 'preset' && v === 'custom') togglePanel(true); } }
     else if (name === 'try') tryMode(arg);
     else if (name === 'panel') togglePanel(arg === 'open' ? true : arg === 'close' ? false : null);
     else if (name === 'gallery') toggleGallery();
     else if (name === 'album') toggleAlbum(true);
     else if (name === 'welcome') welcome();
+    else if (name === 'credits') toggleCredits();
     else if (name === 'treeHome') { Object.assign(G.set, { treeX: .9, treeY: null, treeS: 1 }); saveSettings(); dirty = true; }
     else if (name === 'resetSnowman') { snowmen.length = 0; saveSnowman(); dirty = true; }
     else if (name === 'dockAX') post({ type: 'dockAX' });
@@ -2184,7 +2276,7 @@ window.SnowApp = {
   setFloor(y) { FLOOR = y; dirty = true; if (!safeFromApp) { SAFE.b = Math.max(0, H - y); applySafe(); } },
   notice(text) { const n = $('pcNote'); if (n) n.textContent = text; },
   dockStatus(s) { G.dockNote = s === 'estimate' ? 'Dock 的位置是估算的。点上面的按钮并在「系统设置 → 隐私与安全性 → 辅助功能」里允许 Snow Focus，雪会严格贴着 Dock。' : s === 'none' ? 'Dock 在屏幕侧边或设置了自动隐藏，这时 Dock 上不积雪。' : ''; emit(); },
-  debug: { makeCard, col, ITEMS, giftBoxes, openGift, awardGift, get tagBox() { return tagBox; }, exportCard: () => exportCard(), G, wins, flakes, ground, tree, snowmen, get sm() { return sm; }, strokes, instantFill, drawTreeTo, drawSnowman, get dock() { return dockS; } },
+  debug: { get chans() { return chans; }, makeCard, col, ITEMS, giftBoxes, openGift, awardGift, get tagBox() { return tagBox; }, exportCard: () => exportCard(), G, wins, flakes, ground, tree, snowmen, get sm() { return sm; }, strokes, instantFill, drawTreeTo, drawSnowman, get dock() { return dockS; } },
 };
 
 // ---------- 提示 / 铃声 ----------
@@ -2292,7 +2384,7 @@ document.addEventListener('click', e => {
   if (t.dataset.pc === 'close' || t.dataset.pc === 'again') { showCard(false); updateCards(); }
   if (t.dataset.pc === 'save' || t.dataset.pc === 'copy' || t.dataset.pc === 'share') cardAction(t.dataset.pc);
 });
-document.addEventListener('keydown', e => { if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; if (e.key === 'z' && (e.metaKey || e.ctrlKey) && G.restKind === 'write' && !G.card) { strokes.pop(); if (fw) wrRebuild(fw, strokes); dirty = true; return; } if (e.key === 'Escape') { if (quickOpen) { toggleQuick(false); return; } if (!$('giftOpen').classList.contains('hidden')) { closeGiftOpen(); return; } if (!$('album').classList.contains('hidden')) { toggleAlbum(false); return; } if (G.card) { showCard(false); updateCards(); return; } if (G.gallery) toggleGallery(false); else if (G.panel) togglePanel(false); } });
+document.addEventListener('keydown', e => { if (e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; if (e.key === 'z' && (e.metaKey || e.ctrlKey) && G.restKind === 'write' && !G.card) { strokes.pop(); if (fw) wrRebuild(fw, strokes); dirty = true; return; } if (e.key === 'Escape') { if (!$('credits').classList.contains('hidden')) { toggleCredits(false); return; } if (quickOpen) { toggleQuick(false); return; } if (!$('giftOpen').classList.contains('hidden')) { closeGiftOpen(); return; } if (!$('album').classList.contains('hidden')) { toggleAlbum(false); return; } if (G.card) { showCard(false); updateCards(); return; } if (G.gallery) toggleGallery(false); else if (G.panel) togglePanel(false); } });
 
 // ---------- 鼠标：点树开面板 / 拖树 / 拖雪人 / 写字 ----------
 const inBox = (b, x, y) => b && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h;
@@ -2312,7 +2404,7 @@ function sendHits(force) {
   if (dragging || drawing || fwDrag) rects.push({ x: 0, y: 0, w: W, h: H });
   const objs = zones();
   if (G.set.onTop || (G.phase === 'rest' && G.restKind === 'write')) for (const r of objs) rects.push(r);
-  for (const id of ['quick', 'smCard', 'wrCard', 'restPill', 'panel', 'gallery', 'postcard', 'album', 'giftOpen']) { const el = $(id); if (!el.classList.contains('hidden')) rects.push(mapRect(el.getBoundingClientRect())); }
+  for (const id of ['credits', 'quick', 'smCard', 'wrCard', 'restPill', 'panel', 'gallery', 'postcard', 'album', 'giftOpen']) { const el = $(id); if (!el.classList.contains('hidden')) rects.push(mapRect(el.getBoundingClientRect())); }
   // 不置顶时：树、雪人这些只在没被窗口挡住的地方能点
   const holes = G.set.onTop ? [] : winOrder.map(e => e.r).concat(dockR ? [dockR] : []);
   const objR = G.set.onTop ? [] : objs, key = JSON.stringify([rects, objR, holes].map(a => a.map(r => [Math.round(r.x), Math.round(r.y), Math.round(r.w), Math.round(r.h)])));

@@ -22,6 +22,7 @@ swiftc -swift-version 5 -O -o "$APP/Contents/MacOS/SnowFocus" mac/main.swift -fr
 cp mac/Info.plist "$APP/Contents/Info.plist"
 cp mac/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp web/index.html web/trees.js "$APP/Contents/Resources/web/"
+cp -R web/sounds "$APP/Contents/Resources/web/sounds"
 codesign --force --deep -s - "$APP" >/dev/null 2>&1 || true
 
 # 安装到 ~/应用程序，以后用聚焦搜索 “Snow Focus” 或在启动台里就能打开
