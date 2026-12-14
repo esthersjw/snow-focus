@@ -37,7 +37,7 @@ jobs:
   # 测试通过后，在云端 Mac 上编译、打包 DMG
   build:
     needs: test
-    runs-on: macos-15
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -45,6 +45,9 @@ jobs:
           node-version: 22
           cache: npm
           cache-dependency-path: app/package-lock.json
+
+      - name: 安装 dmgbuild（做带背景图的安装窗口）
+        run: pip3 install --break-system-packages dmgbuild || pip3 install dmgbuild
 
       - name: 编译并打包
         env:
@@ -69,4 +72,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" dist/*.dmg \
             --title "Snow Focus ${GITHUB_REF_NAME#v}" \
-            --notes "下载 DMG → 双击打开 → 把 Snow Focus 拖进「应用程序」。"
+            --notes-file "docs/release-notes/${GITHUB_REF_NAME}.md"

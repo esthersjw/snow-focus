@@ -48,13 +48,20 @@ fi
 codesign --verify --strict "$APP"
 
 echo "▸ 做 DMG（打开后把雪花拖进「应用程序」）"
-STAGE="dist/dmg"
-mkdir -p "$STAGE"
-cp -R "$APP" "$STAGE/"
-ln -s /Applications "$STAGE/应用程序"
 DMG="dist/SnowFocus-$VERSION.dmg"
-hdiutil create -volname "Snow Focus" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
-rm -rf "$STAGE"
+if python3 -c "import dmgbuild" 2>/dev/null; then
+  # 带背景图的安装窗口：1 倍和 2 倍图合成一个 TIFF，Retina 屏上也清楚
+  tiffutil -cathidpicheck dmg/background.png dmg/background@2x.png -out dist/background.tiff >/dev/null
+  dmgbuild -s dmg/settings.py -D app="$APP" -D bg=dist/background.tiff "Snow Focus" "$DMG"
+else
+  echo "  （没装 dmgbuild，做一个没有背景图的普通 DMG；pip install dmgbuild 可以带上背景）"
+  STAGE="dist/dmg"
+  mkdir -p "$STAGE"
+  cp -R "$APP" "$STAGE/"
+  ln -s /Applications "$STAGE/应用程序"
+  hdiutil create -volname "Snow Focus" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
+  rm -rf "$STAGE"
+fi
 if [ "$SIGN_IDENTITY" != "-" ]; then codesign --timestamp -s "$SIGN_IDENTITY" "$DMG"; fi
 
 echo "✓ 完成：${DMG}（版本 ${VERSION}，构建 ${BUILD_NUMBER}）"
