@@ -245,7 +245,13 @@ export function drawRest() {
     const d = b.r * 4.6; ctx.drawImage(spr, b.x - d / 2, b.y - d / 2, d, d);
   }
   ctx.globalAlpha = 1;
+  // 雪下在桌面上、窗口后面：飘到窗口（和 Dock）范围里的雪花被挡住不画；落在窗口顶边上的照常积起来
+  // 休息时整个屏幕变成雪地（写字）就不用挡了
+  const hide = G.fieldA > .3 ? [] : RT.winOrder.map(e => e.r).concat(RT.dockR ? [RT.dockR] : []);
   for (const f of flakes) {
+    let behind = false;
+    for (const r of hide) if (f.x > r.x && f.x < r.x + r.w && f.y > r.y + 3 && f.y < r.y + r.h) { behind = true; break; }
+    if (behind) continue;
     const ty = TYPES[f.type], s = f.size; ctx.globalAlpha = f.a;
     if (f.type === 'star') { f.rot += f.vr * .016; ctx.globalAlpha = f.a * (.78 + .22 * Math.sin(f.t * 4 + f.ph)); ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(f.rot); ctx.drawImage(f.spr, -s * 3, -s * 3, s * 6, s * 6); ctx.restore(); continue; }
     if (ty.streak) { ctx.save(); ctx.translate(f.x, f.y); ctx.rotate(Math.atan2(f.vy, f.vxNow || 0) - Math.PI / 2); ctx.drawImage(f.spr, -s * 1.6, -s * 4.5, s * 3.2, s * 9); ctx.restore(); }
