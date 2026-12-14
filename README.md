@@ -4,6 +4,10 @@
 
 by Esther不二 · [小红书](https://www.xiaohongshu.com/user/profile/55c6c7695894460904f87b47) · [X](https://x.com/SjwEsther)
 
+下雪的灵感来自 Instagram 上的 [@design4me_](https://www.instagram.com/design4me_/)。
+
+[![License: CC BY-NC 4.0](https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)
+
 ## 下载
 
 到 [Releases](https://github.com/esthersjw/snow-focus/releases) 下载最新的 `SnowFocus-x.y.z.dmg`，双击打开，把雪花拖进「应用程序」。
@@ -74,3 +78,13 @@ cd .. && python3 tests/smoke.py   # 冒烟测试（需要 pip install playwright
 - 圣诞树、礼物、邮票贴纸、吊牌：用即梦生成后抠图
 - 手写字体：站酷快乐体，SIL Open Font License（`app/src/assets/fonts/FONT-LICENSE-ZCOOLKuaiLe.txt`）
 - 声音：Freesound 和 OpenGameArt 上的 CC0 素材，见 `app/public/sounds/CREDITS.txt`
+
+## 授权
+
+Snow Focus 采用 [知识共享 署名-非商业性使用 4.0 国际许可协议（CC BY-NC 4.0）](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans)，全文见 [LICENSE](LICENSE)。
+
+- 可以：免费使用、复制、修改、转发，但要注明出自 Esther不二 / Snow Focus，并附上原仓库链接
+- 不可以：用于商业用途（比如拿去卖钱、做成付费产品、放进商业项目里）
+- 想商用，请先联系我
+
+上面「素材和授权」里列出的第三方素材（字体、声音）仍然按各自原来的协议授权。
