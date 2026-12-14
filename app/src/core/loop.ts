@@ -56,8 +56,8 @@ export function loop(now) {
   if (tagBox && mouse.on && G.set.mouse !== undefined && inBox(tagBox, mouse.x, mouse.y)) swayTag();   // 鼠标碰到吊牌，它就晃一晃
   // 窗口突然停下：雪还想往前冲，会从前沿滑掉一些
   for (const e of RT.winOrder) { const s = e.s; if ((s.pdx || s.pdy) && RT.T - s.lastMove > .07) { crumble(s, 0, 0, true); } }
-  if (G.welcomeT > 0) { G.welcomeT -= dt; spawn(dt * (G.welcomeT > 1.5 ? 1.25 : .4), 'flurry', 0); }
-  if (G.phase === 'focus') spawn(dt);
+  if (G.welcomeT > 0) { G.welcomeT -= dt; spawn(dt * (G.welcomeT > 1.5 ? .8 : .3), 'flurry', 0); }
+  if (G.phase === 'focus') spawn(dt * (.15 + .85 * Math.min(1, G.elapsed / 90) ** 1.4));   // 刚开始只飘几片，一分半钟里慢慢下密
   else if (G.phase === 'rest' && G.restKind === 'write') spawn(dt * .35, 'flurry');   // 写字时飘一点小雪
   updateFlakes(dt); updateBits(dt); tickSound(dt);
   const fa0 = G.fieldA; G.fieldA += clamp(G.fieldTarget - G.fieldA, -dt * 1.6, dt * 2.2);

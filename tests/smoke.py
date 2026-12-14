@@ -25,6 +25,9 @@ async def main():
         print('启动')
         check(await pg.evaluate('typeof SnowApp === "object"'), '画面引擎已启动（SnowApp 存在）')
         check(await pg.is_visible('#panel'), '演示模式默认打开控制面板')
+        check(await pg.evaluate('SnowApp.debug.snowmen.length') == 0, '默认没有雪人')
+        tb0 = await pg.evaluate('SnowApp.debug.tree.box')
+        check(tb0 is not None and tb0['x'] + tb0['w'] > 1190 * .9, '蝴蝶结树默认在右下角边上')
 
         print('专注和积雪')
         await pg.evaluate("SnowApp.command('panel','close'); SnowApp.command('try','nearfull')")
@@ -57,6 +60,9 @@ async def main():
 
         print('声音')
         await pg.evaluate("SnowApp.command('set','preset:std'); SnowApp.command('start')"); await pg.wait_for_timeout(3500)
+        fl = await pg.evaluate("(()=>{const f=SnowApp.debug.flakes;return {n:f.length,big:f.filter(x=>x.size>3.3).length}})()")
+        check(fl['n'] < 120, f'刚开始专注时雪只飘几片，慢慢下密（3 秒时 {fl["n"]} 片）')
+        check(fl['big'] == 0, '雪粒都是小颗的')
         snd = await pg.evaluate("(()=>{const c=SnowApp.debug.chans[0];const a=c.els[c.cur];return a?{p:!a.paused,v:a.volume,src:a.src}:null})()")
         check(bool(snd and snd['p'] and snd['v'] > .2 and 'snow_' in snd['src']), '专注时下雪声慢慢响起来')
         await pg.evaluate("SnowApp.command('pause')"); await pg.wait_for_timeout(3500)

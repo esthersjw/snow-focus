@@ -34,7 +34,7 @@ export function init() {
       else if (name === 'album') toggleAlbum(true);
       else if (name === 'welcome') welcome();
       else if (name === 'credits') toggleCredits();
-      else if (name === 'treeHome') { Object.assign(G.set, { treeX: .9, treeY: null, treeS: 1 }); saveSettings(); RT.dirty = true; }
+      else if (name === 'treeHome') { Object.assign(G.set, { treeX: .92, treeY: null, treeS: 1 }); saveSettings(); RT.dirty = true; }
       else if (name === 'resetSnowman') { snowmen.length = 0; saveSnowman(); RT.dirty = true; }
       else if (name === 'dockAX') post({ type: 'dockAX' });
       else if (name === 'quit') post({ type: 'quit' });

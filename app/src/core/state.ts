@@ -20,9 +20,10 @@ export const mins = () => (G.set.preset === 'custom' ? G.set.custom : PRESETS[G.
 export function init() {     // custom 用 G.set.custom
   G = {
     phase: 'idle', elapsed: 0, dur: 0, fullT: 0, restKind: null, fieldA: 0, fieldTarget: 0, brush: 16, cardMsg: '', card: false, cardStyle: 0, timeUpShown: false, isLong: false, trying: null, rounds: 0, panel: false, gallery: false, dockNote: '',
-    set: Object.assign({ author: '', snowType: 'powder', rest: 'random', tree: 'brush', preset: NATIVE ? 'std' : 'fast', autoNext: true, mouse: true, onTop: true, snd: { snow: 35, fire: 0, wind: 0, music: 0 }, track: 'wintery', sndRest: false, treeX: .9, treeY: null, treeS: 1, custom: [25, 5, 15] }, store.get('settings2', {})),
+    set: Object.assign({ author: '', snowType: 'powder', rest: 'random', tree: 'brush', preset: NATIVE ? 'std' : 'fast', autoNext: true, mouse: true, onTop: true, snd: { snow: 35, fire: 0, wind: 0, music: 0 }, track: 'wintery', sndRest: false, treeX: .92, treeY: null, treeS: 1, custom: [25, 5, 15] }, store.get('settings2', {})),
   };
 
+  if (!G.set.v4) { Object.assign(G.set, { tree: 'brush', treeX: .92, treeY: null, treeS: 1, v4: 1 }); store.set('snowmen2', []); store.set('settings2', G.set); }   // 0.6.1：树回到右下角边上，旧雪人不再默认出现
   if (!G.set.v3) { if (G.set.tree === 'fir') G.set.tree = 'brush'; G.set.autoNext = true; G.set.v3 = 1; store.set('settings2', G.set); }
      // 默认：蝴蝶结树、休息完自动开始下一个
   if (!TREES[G.set.tree] && G.set.tree !== 'none') G.set.tree = 'brush';

@@ -13,7 +13,7 @@ export function spawn(dt, typeKey, starP) {
   const tk0 = typeKey || G.set.snowType, ty0 = TYPES[tk0]; RT.spawnAcc += ty0.rate * (RT.W / 1000) * dt;
   const sp = starP != null ? starP : (ty0.stars || 0);
   while (RT.spawnAcc >= 1 && flakes.length < 900) {
-    RT.spawnAccAcc--;
+    RT.spawnAcc--;
     const tk = sp && Math.random() < sp ? 'star' : tk0, ty = TYPES[tk];
     const sz = rand(ty.size[0], ty.size[1]);
     flakes.push({ x: ty.wind > 50 ? rand(-RT.W * .45, RT.W) : rand(-20, RT.W + 20), y: rand(-30, -6), vx: rand(-6, 6), vy: rand(ty.vy[0], ty.vy[1]) * (.7 + sz / ty.size[1] * .4),
