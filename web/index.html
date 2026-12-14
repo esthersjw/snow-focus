@@ -144,27 +144,81 @@
   .acc.on { background: #E3ECFA; border-color: #8FA8DA; color: #2D4A86; }
 
   /* ---------- 快捷菜单 ---------- */
-  #quick { width: 236px; padding: 12px 12px 8px; z-index: 88; box-sizing: border-box; }
+  #quick { width: 244px; padding: 14px 14px 8px; z-index: 88; box-sizing: border-box; border-radius: 20px; background: #FFFDF8; }
+  #quick .qHead span { font-size: 14.5px; color: #50618A; }
+  #quick .qHead b { font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; font-weight: 600; }
+  #quick .btn { border-radius: 13px; } #quick .btn.primary { background: linear-gradient(180deg, #7C9DDC, #5E80C4); box-shadow: 0 3px 10px rgba(80,110,180,.28); }
+  #quick .sw { font-size: 12.5px; padding: 6px 2px; }
   #quick .qHead { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--ink2); font-size: 12.5px; }
   #quick .qHead b { font-size: 24px; color: var(--ink); font-variant-numeric: tabular-nums; }
   #quick .qBtns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 10px 0; }
   #quick .qBtns .btn { padding: 9px 8px; } #quick .qBtns .wide { grid-column: span 2; }
-  #quick .pill { width: 100%; }
   #quick .qFoot { display: flex; justify-content: space-between; margin-top: 4px; }
   .qLink { border: 0; background: transparent; font: inherit; font-size: 12.5px; color: #557BBE; cursor: pointer; padding: 6px 2px; }
   .qLink:hover { text-decoration: underline; }
 
-  /* ---------- 控制面板 ---------- */
-  #panel { z-index: 80; padding: 16px; }
-  .sizeRow { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--ink2); }
-  .sizeRow input[type=range] { flex: 1; min-width: 80px; }
-  #panel .status { display: flex; align-items: baseline; justify-content: space-between; padding-right: 28px; }
-  #panel .big { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; }
-  #panel .bar2 { height: 6px; border-radius: 3px; background: #EEF2F8; margin: 8px 0 12px; overflow: hidden; }
-  #panel .bar2 i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #A9C1EC, #6F8FD0); border-radius: 3px; transition: width .3s; }
-  #panel .ctl { display: flex; gap: 6px; } #panel .ctl .btn { flex: 1; }
-  #panel .today { margin-top: 12px; color: var(--ink2); font-size: 12px; line-height: 1.5; }
-  #panel .note { color: var(--ink2); font-size: 11.5px; margin-top: 6px; line-height: 1.5; }
+  /* ---------- 控制面板：绘本、冬天、手写感 ---------- */
+  .hand { font-family: KuaiLe, "Hannotate SC", "HanziPen SC", -apple-system, sans-serif; font-weight: 400; }
+  #panel { z-index: 80; padding: 0; background: #FFFDF8; border-radius: 22px; box-shadow: 0 18px 44px rgba(46,64,108,.22), 0 0 0 1px rgba(90,110,150,.10); }
+  #panel .x { top: 12px; right: 12px; z-index: 2; color: rgba(70,85,115,.55); }
+  #panel .pHero { padding: 18px 20px 14px; border-radius: 22px 22px 0 0; position: relative; overflow: hidden;
+    background: radial-gradient(120% 90% at 85% -20%, #DCE7FA 0%, rgba(220,231,250,0) 60%), linear-gradient(180deg, #EEF3FC 0%, #FFFDF8 100%); }
+  #panel .pHero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55;
+    background-image: radial-gradient(circle at 12% 30%, #fff 1.2px, transparent 1.6px), radial-gradient(circle at 70% 18%, #fff 1px, transparent 1.4px), radial-gradient(circle at 42% 60%, #fff 1.4px, transparent 1.8px), radial-gradient(circle at 88% 55%, #fff 1px, transparent 1.4px), radial-gradient(circle at 26% 82%, #fff 1px, transparent 1.4px); }
+  #panel .pTop { display: flex; align-items: baseline; gap: 10px; padding-right: 26px; }
+  #pPhase { font-size: 16px; color: #50618A; }
+  #pRound { font-size: 11.5px; color: #8E98AE; }
+  #panel .big { font-family: ui-rounded, "SF Pro Rounded", -apple-system, sans-serif; font-size: 46px; font-weight: 600; letter-spacing: .5px; color: #33405E; font-variant-numeric: tabular-nums; line-height: 1.1; margin: 4px 0 10px; }
+  #panel .bar2 { height: 8px; border-radius: 6px; background: rgba(120,145,195,.16); overflow: hidden; box-shadow: inset 0 1px 1px rgba(60,80,130,.08); }
+  #panel .bar2 i { display: block; height: 100%; width: 0; border-radius: 6px; transition: width .3s; background: linear-gradient(180deg, #FFFFFF 0%, #E4ECF9 100%); box-shadow: 0 0 0 1px rgba(150,175,220,.55) inset; }
+  #panel .fwBody { padding: 4px 20px 16px; }
+  #panel .ctl { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 8px; margin: 6px 0 4px; }
+  #panel .btn { border-radius: 14px; padding: 10px 12px; font-size: 13.5px; }
+  #panel .btn.primary { background: linear-gradient(180deg, #7C9DDC, #5E80C4); box-shadow: 0 4px 12px rgba(80,110,180,.32), inset 0 1px 0 rgba(255,255,255,.35); }
+  #panel .btn.primary:hover { background: linear-gradient(180deg, #7496D8, #5577BC); }
+  #panel .btn.primary:disabled { box-shadow: none; }
+  .btn.ghost { background: #F2F4F9; color: #50607F; }
+  .btn.ghost:hover { background: #E9EDF5; }
+  .pSec { margin-top: 16px; }
+  .pSec h4 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 8px; font-size: 15px; color: #5A6888; letter-spacing: .5px; }
+  .pSec h4 small { font-family: -apple-system, sans-serif; font-size: 11px; color: #A0A8BA; letter-spacing: 0; }
+  .hLink { margin-left: auto; border: 0; background: transparent; padding: 0; font: 12px -apple-system, "PingFang SC", sans-serif; color: #6F8CC8; cursor: pointer; letter-spacing: 0; }
+  .hLink:hover { color: #4F6FB0; }
+  .seg { display: flex; gap: 3px; padding: 3px; border-radius: 13px; background: #F0F3F8; }
+  .seg button { flex: 1; border: 0; background: transparent; font: inherit; font-size: 12.5px; color: #6A7590; padding: 7px 4px; border-radius: 10px; cursor: pointer; white-space: nowrap; transition: background .15s, color .15s; }
+  .seg button:hover { color: #3B4660; }
+  .seg button.on { background: #fff; color: #33405E; font-weight: 600; box-shadow: 0 1px 3px rgba(50,70,110,.14), 0 0 0 .5px rgba(50,70,110,.06); }
+  .treePick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .treePick button { border: 0; background: #F6F7FA; border-radius: 14px; padding: 6px 2px 5px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font: inherit; font-size: 11.5px; color: #6A7590; box-shadow: 0 0 0 1px rgba(80,100,140,.06) inset; transition: background .15s; }
+  .treePick button:hover { background: #EEF2F8; }
+  .treePick img { height: 54px; width: 54px; object-fit: contain; }
+  .treePick .none i { height: 54px; width: 36px; display: block; border: 1.5px dashed rgba(110,125,160,.35); border-radius: 10px; margin: 0 9px; box-sizing: border-box; }
+  .treePick button.on { background: #EAF0FB; color: #33405E; font-weight: 600; box-shadow: 0 0 0 1.5px #8EA9DD inset; }
+  .sizeRow { display: flex; align-items: center; gap: 10px; margin-top: 10px; font-size: 12.5px; color: #6A7590; }
+  .sizeRow .hLink { margin-left: 0; }
+  input[type=range] { -webkit-appearance: none; appearance: none; flex: 1; min-width: 80px; height: 4px; border-radius: 3px; background: #E3E8F2; outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 4px rgba(40,60,100,.28), 0 0 0 1px rgba(90,110,150,.15); cursor: pointer; }
+  #panel .durRow { display: flex; gap: 8px; margin-top: 8px; font-size: 12.5px; color: #6A7590; }
+  #panel .durRow.off { display: none; }
+  #panel .durRow label { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 2px; background: #F6F7FA; border-radius: 11px; padding: 4px 6px; white-space: nowrap; }
+  #panel .durRow input { flex: none; width: 30px; border: 0; background: transparent; font-weight: 600; color: #33405E; text-align: center; padding: 3px 0; -moz-appearance: textfield; }
+  #panel .durRow input::-webkit-inner-spin-button, #panel .durRow input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  #panel .durRow input:focus { outline: none; }
+  .sw { display: flex; width: 100%; align-items: center; justify-content: space-between; border: 0; background: transparent; padding: 7px 0; font: inherit; font-size: 13px; color: #45516D; cursor: pointer; text-align: left; }
+  .sw + .sw { border-top: 1px solid rgba(80,100,140,.07); }
+  .sw i { flex: none; position: relative; width: 36px; height: 21px; border-radius: 11px; background: #DCE1EB; transition: background .2s; }
+  .sw i::after { content: ""; position: absolute; left: 2px; top: 2px; width: 17px; height: 17px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(30,45,80,.25); transition: transform .2s; }
+  .sw.on i { background: #7C9DDC; } .sw.on i::after { transform: translateX(15px); }
+  .tryRow { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tryRow button { border: 1px dashed rgba(110,130,175,.35); background: transparent; border-radius: 999px; padding: 4px 10px; font: inherit; font-size: 12px; color: #6A7590; cursor: pointer; }
+  .tryRow button:hover { background: #F2F5FB; color: #3B4660; border-style: solid; }
+  .tryRow button.on { background: #EAF0FB; color: #33405E; border: 1px solid #8EA9DD; }
+  .pFoot { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 12px; border-top: 1px solid rgba(80,100,140,.08); }
+  .pFoot .btn { padding: 7px 12px; font-size: 12.5px; }
+  .pFoot .today { flex: 1; min-width: 0; font-size: 11.5px; color: #98A1B5; line-height: 1.45; }
+  .btn.quit { background: transparent; color: #C0594A; padding: 7px 8px; }
+  .btn.quit:hover { background: #FBEFEC; }
+  #panel .note { font-size: 11.5px; color: #98A1B5; margin-top: 4px; line-height: 1.5; }
   #demoHint { left: 24px; top: calc(var(--st) + 14px); width: 290px; font-size: 12.5px; line-height: 1.6; color: var(--ink2); }
   #demoHint b { color: var(--ink); }
 
@@ -265,59 +319,77 @@
 
 <!-- ============ 点圣诞树弹出的快捷菜单 ============ -->
 <div id="quick" class="card hidden">
-  <div class="qHead"><span id="qPhase"></span><b id="qTime"></b></div>
+  <div class="qHead"><span id="qPhase" class="hand"></span><b id="qTime"></b></div>
   <div class="qBtns" id="qBtns"></div>
-  <button class="pill" data-toggle="autoNext">休息完自动开始下一个</button>
+  <button class="sw" data-toggle="autoNext"><span>休息完自动开始下一个</span><i></i></button>
   <div class="qFoot"><button class="qLink" data-q="album">收藏册</button><button class="qLink" data-q="more">更多设置…</button></div>
 </div>
 
 <!-- ============ 控制面板（浏览器和 Mac 应用共用） ============ -->
 <div id="panel" class="card hidden">
   <button class="x" data-cmd="panel" title="收起">×</button>
-  <div class="whead"><div class="status"><span id="pPhase">准备好了吗</span><span class="big" id="pTime">25:00</span></div>
-  <div class="bar2"><i id="pBar"></i></div></div>
+  <div class="whead pHero">
+    <div class="pTop"><span id="pPhase" class="hand">准备好了吗</span><span id="pRound"></span></div>
+    <div class="big" id="pTime">25:00</div>
+    <div class="bar2"><i id="pBar"></i></div>
+  </div>
   <div class="fwBody">
   <div class="ctl">
     <button class="btn primary" id="pMain" data-cmd="toggle">开始下雪</button>
-    <button class="btn" data-cmd="skip" id="pSkip">跳过</button>
-    <button class="btn" data-cmd="stop" id="pStop">结束</button>
+    <button class="btn ghost" data-cmd="skip" id="pSkip">跳过</button>
+    <button class="btn ghost" data-cmd="stop" id="pStop">结束</button>
   </div>
-  <div class="lbl">一键试玩（不计入番茄数）</div>
-  <div class="row">
-    <button class="pill try" data-try="nearfull">快进到快积满</button><button class="pill try" data-try="snowman">堆雪人</button><button class="pill try" data-try="write">雪上写字</button><button class="pill try" data-try="melt">融雪</button><button class="pill try" data-cmd="welcome">第一次打开</button><button class="pill try demo-only" data-try="gift">送我一个礼物</button><button class="pill" data-al="open">收藏册</button>
+
+  <section class="pSec">
+    <h4 class="hand">雪的下法</h4>
+    <div class="seg"><button data-set="snowType" data-val="flurry">细雪</button><button data-set="snowType" data-val="powder">粉雪</button><button data-set="snowType" data-val="graupel">霰</button><button data-set="snowType" data-val="squall">风雪</button></div>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">休息的时候</h4>
+    <div class="seg"><button data-set="rest" data-val="random">随机</button><button data-set="rest" data-val="snowman">堆雪人</button><button data-set="rest" data-val="write">雪上写字</button><button data-set="rest" data-val="melt">看雪融化</button></div>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">圣诞树<button class="hLink" data-cmd="gallery">看看积雪的样子 ›</button></h4>
+    <div class="treePick">
+      <button data-set="tree" data-val="brush"><img alt=""><span>蝴蝶结树</span></button>
+      <button data-set="tree" data-val="fir"><img alt=""><span>绘本冷杉</span></button>
+      <button data-set="tree" data-val="scallop"><img alt=""><span>花边小树</span></button>
+      <button data-set="tree" data-val="none" class="none"><i></i><span>不要树</span></button>
+    </div>
+    <div class="sizeRow"><span>大小</span><input type="range" id="treeSize" min="50" max="220" step="1"><button class="hLink" data-cmd="treeHome">放回原处</button></div>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">时长</h4>
+    <div class="seg"><button data-set="preset" data-val="std">25 / 5 分钟</button><button data-set="preset" data-val="long">50 / 10 分钟</button><button data-set="preset" data-val="custom">自己定</button></div>
+    <div class="durRow" id="durRow">
+      <label>专注<input type="number" data-dur="0" min="1" max="180" step="1">分</label>
+      <label>休息<input type="number" data-dur="1" min="1" max="60" step="1">分</label>
+      <label>长休息<input type="number" data-dur="2" min="1" max="90" step="1">分</label>
+    </div>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">小开关</h4>
+    <button class="sw" data-toggle="autoNext"><span>休息完自动开始下一个</span><i></i></button>
+    <button class="sw" data-toggle="onTop"><span>树和雪人放在最前面</span><i></i></button>
+    <button class="sw" data-toggle="mouse"><span>鼠标可以拨弄窗口上的雪</span><i></i></button>
+    <button class="hLink native-only" data-cmd="dockAX" style="margin-top:4px">让 Dock 上的雪贴得更准 ›</button>
+    <div class="note native-only" id="dockNote"></div>
+  </section>
+
+  <section class="pSec">
+    <h4 class="hand">试一试<small>不算进番茄数</small></h4>
+    <div class="tryRow"><button data-try="nearfull">快积满</button><button data-try="snowman">堆雪人</button><button data-try="write">雪上写字</button><button data-try="melt">融雪</button><button data-cmd="welcome">第一次打开</button><button data-set="preset" data-val="fast">1 分钟番茄</button><button class="demo-only" data-try="gift">送我一个礼物</button></div>
+  </section>
+
+  <div class="pFoot">
+    <button class="btn ghost" data-al="open">🎁 收藏册</button>
+    <span class="today" id="pToday"></span>
+    <button class="btn quit native-only" data-cmd="quit">退出</button>
   </div>
-  <div class="lbl">雪的下法</div>
-  <div class="row">
-    <button class="pill" data-set="snowType" data-val="flurry">细雪</button><button class="pill" data-set="snowType" data-val="powder">粉雪</button><button class="pill" data-set="snowType" data-val="graupel">霰</button><button class="pill" data-set="snowType" data-val="squall">风雪</button><button class="pill" data-set="snowType" data-val="starry">星星雪</button>
-  </div>
-  <div class="lbl">休息玩法</div>
-  <div class="row">
-    <button class="pill" data-set="rest" data-val="random">随机</button><button class="pill" data-set="rest" data-val="snowman">堆雪人</button><button class="pill" data-set="rest" data-val="write">雪上写字</button><button class="pill" data-set="rest" data-val="melt">融雪</button>
-  </div>
-  <div class="lbl">圣诞树（点树会弹出快捷菜单；树和雪人都能拖到桌面任何地方）</div>
-  <div class="row">
-    <button class="pill" data-set="tree" data-val="fir">绘本冷杉</button><button class="pill" data-set="tree" data-val="brush">蝴蝶结树</button><button class="pill" data-set="tree" data-val="scallop">花边小树</button><button class="pill" data-set="tree" data-val="none">不要树</button><button class="pill try" data-cmd="gallery">看看所有树</button>
-  </div>
-  <div class="sizeRow" style="margin-top:8px">树的大小 <input type="range" id="treeSize" min="50" max="220" step="1"> <button class="pill" data-cmd="treeHome">放回右下角</button></div>
-  <div class="row" style="margin-top:8px"><button class="pill" data-toggle="onTop">树和雪人总在最前面</button><span class="durHint">关掉后，它们待在桌面上，会被窗口挡住</span></div>
-  <div class="note">鼠标放在树或雪人上，会出现一个小圆点，拖它就能放大缩小；触控板双指捏合也可以。</div>
-  <div class="lbl">时长</div>
-  <div class="row">
-    <button class="pill" data-set="preset" data-val="std">25 / 5 分钟</button><button class="pill" data-set="preset" data-val="long">50 / 10 分钟</button><button class="pill" data-set="preset" data-val="fast">演示 1 分钟</button><button class="pill" data-set="preset" data-val="custom">自定义</button>
-  </div>
-  <div class="row durRow" id="durRow">
-    <label>专注 <input type="number" data-dur="0" min="1" max="180" step="1"> 分钟</label>
-    <label>短休息 <input type="number" data-dur="1" min="1" max="60" step="1"> 分钟</label>
-    <label>长休息 <input type="number" data-dur="2" min="1" max="90" step="1"> 分钟</label>
-    <span class="durHint">每专注 4 轮，休息一次长的</span>
-  </div>
-  <div class="lbl">其他</div>
-  <div class="row">
-    <button class="pill" data-toggle="autoNext">休息完自动开始下一个</button><button class="pill" data-toggle="mouse">鼠标可以玩雪</button><button class="pill native-only" data-cmd="dockAX">让 Dock 上的雪更贴合</button>
-  </div>
-  <div class="note native-only" id="dockNote"></div>
-  <div class="today" id="pToday"></div>
-  <div class="foot native-only"><span class="time">点圣诞树或 Dock 图标可再次打开</span><button class="btn danger" data-cmd="quit">退出</button></div>
   </div>
 </div>
 
@@ -429,7 +501,6 @@ const TYPES = {
   powder:  { name: '粉雪', rate: 48, size: [2.2, 4.6], vy: [45, 85],   sway: [4, 12], wind: 8,   sprite: 'dot' },
   graupel: { name: '霰',   rate: 40, size: [2.4, 4.2], vy: [170, 250], sway: [0, 3],  wind: 0,   sprite: 'pellet', bounce: true },
   squall:  { name: '风雪', rate: 72, size: [1.8, 4.4], vy: [90, 150],  sway: [2, 8],  wind: 115, sprite: 'dot', gust: true, streak: true },
-  starry:  { name: '星星雪', rate: 34, size: [1.3, 2.2], vy: [34, 62],  sway: [8, 20], wind: 5,   sprite: 'star', stars: 1 },
   star:    { name: '星星', rate: 0, size: [1.3, 2.2], vy: [34, 62], sway: [8, 20], wind: 5, sprite: 'star' },
 };
 const TREES = { fir: '绘本冷杉', brush: '蝴蝶结树', scallop: '花边小树' };
@@ -443,6 +514,7 @@ const G = {
 };
 if (!G.set.v3) { if (G.set.tree === 'fir') G.set.tree = 'brush'; G.set.autoNext = true; G.set.v3 = 1; store.set('settings2', G.set); }   // 默认：蝴蝶结树、休息完自动开始下一个
 if (!TREES[G.set.tree] && G.set.tree !== 'none') G.set.tree = 'brush';
+if (!TYPES[G.set.snowType] || G.set.snowType === 'star') G.set.snowType = 'powder';
 if (!TYPES[G.set.snowType]) G.set.snowType = 'powder';
 if (!RESTS[G.set.rest] && G.set.rest !== 'random') G.set.rest = 'random';
 (() => { const d = store.get('day', null), today = new Date().toDateString(); G.rounds = d && d.date === today ? d.rounds : 0; })();
@@ -1944,7 +2016,7 @@ function loop(now) {
   if (tagBox && mouse.on && G.set.mouse !== undefined && inBox(tagBox, mouse.x, mouse.y)) swayTag();   // 鼠标碰到吊牌，它就晃一晃
   // 窗口突然停下：雪还想往前冲，会从前沿滑掉一些
   for (const e of winOrder) { const s = e.s; if ((s.pdx || s.pdy) && T - s.lastMove > .07) { crumble(s, 0, 0, true); } }
-  if (G.welcomeT > 0) { G.welcomeT -= dt; spawn(dt * (G.welcomeT > 1.5 ? 1.25 : .4), 'flurry', .28); }
+  if (G.welcomeT > 0) { G.welcomeT -= dt; spawn(dt * (G.welcomeT > 1.5 ? 1.25 : .4), 'flurry', 0); }
   if (G.phase === 'focus') spawn(dt);
   else if (G.phase === 'rest' && G.restKind === 'write') spawn(dt * .35, 'flurry');   // 写字时飘一点小雪
   updateFlakes(dt); updateBits(dt);
@@ -2037,7 +2109,7 @@ function fitPc() {   // 贺卡预览按窗口大小缩放，保持 3:2
 fwSetup('postcard', { min: { w: 460, h: 380 }, anchor: 'center', def: S => ({ w: Math.min(880, S.w), h: Math.min(540, S.h) }) });
 fwSetup('album', { min: { w: 380, h: 260 }, anchor: 'center', def: S => ({ w: Math.min(820, S.w), h: null }) });
 fwSetup('gallery', { min: { w: 420, h: 280 }, anchor: 'center', def: S => ({ w: Math.min(1000, S.w), h: null }) });
-fwSetup('panel', { min: { w: 300, h: 220 }, anchor: NATIVE ? 'br' : 'tr', def: S => ({ w: 338, h: null }) });
+fwSetup('panel', { min: { w: 320, h: 220 }, anchor: NATIVE ? 'br' : 'tr', def: S => ({ w: 348, h: null }) });
 if (window.ResizeObserver) { const ro = new ResizeObserver(() => fitPc()); ro.observe($('postcard')); ro.observe(document.querySelector('.pcLeft')); }
 window.addEventListener('resize', fwReclamp);
 $('treeSize').addEventListener('input', e => { setScale({ k: 'tree' }, +e.target.value / 100); clearTimeout(scaleSave); scaleSave = setTimeout(saveSettings, 300); });
@@ -2079,6 +2151,8 @@ function quickTick() {   // 鼠标离开 8 秒后自己收起来
   else if (T - quickT > 8) toggleQuick(false);
 }
 
+// 面板里的三棵树用真的树图当缩略图
+if (IMG_TREES) for (const b of document.querySelectorAll('.treePick [data-val]')) { const im = b.querySelector('img'), L = IMG_TREES.img[b.dataset.val]; if (im && L) im.src = L[Math.min(1, L.length - 1)]; }
 // ---------- 第一次打开：桌面上下一场小雪，再告诉人点树就能开始 ----------
 function welcome() {
   G.welcomeT = 7; togglePanel(false);
@@ -2161,7 +2235,8 @@ function updatePanel(st) {
   if (document.activeElement !== $('treeSize')) $('treeSize').value = Math.round((G.set.treeS || 1) * 100);
   { const m = mins(); for (const inp of document.querySelectorAll('[data-dur]')) if (document.activeElement !== inp) inp.value = Math.round(m[+inp.dataset.dur] * 10) / 10; $('durRow').classList.toggle('off', G.set.preset !== 'custom'); }
   $('dockNote').textContent = G.dockNote;
-  $('pToday').textContent = (G.rounds ? '今天已经完成 ' + G.rounds + ' 轮' + '。' : '今天还没有下过雪。专注越久，树上的雪积得越厚；每完成一轮，树下多一个礼物（最多放 5 个，拆了才能放新的）。') + (giftCount() ? '树下有 ' + giftCount() + ' 个礼物还没拆。' : '') + (snowmen.length ? '桌面上有 ' + snowmen.length + ' 个雪人，随时可以拖着走。' : '');
+  $('pToday').textContent = [giftCount() ? '树下 ' + giftCount() + ' 个礼物没拆' : '', snowmen.length ? snowmen.length + ' 个雪人' : ''].filter(Boolean).join(' · ');
+  $('pRound').textContent = G.rounds ? '今天第 ' + (G.rounds + (G.phase === 'focus' || G.phase === 'paused' ? 1 : 0)) + ' 轮' : '';
 }
 function renderGallery() {
   const box = $('gTrees'), F = +$('gSnow').value / 100, R = +$('gRounds').value;
