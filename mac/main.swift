@@ -335,6 +335,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, WKScriptMessageHandler
             if let data = imageData(body) { shareImage(data, rectBody: body["rect"] as? [String: Any]) }
         case "chime":
             NSSound(named: NSSound.Name("Glass"))?.play()
+        case "open":   // 面板里的小红书 / X / GitHub：用默认浏览器打开（只放行 https 链接）
+            if let str = body["url"] as? String, let url = URL(string: str), url.scheme == "https" {
+                NSWorkspace.shared.open(url)
+            }
         case "quit":
             NSApp.terminate(nil)
         case "ready":
