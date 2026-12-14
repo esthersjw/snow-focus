@@ -34,7 +34,7 @@ $PB -c "Set :CFBundleVersion $BUILD_NUMBER" "$APP/Contents/Info.plist"
 cp mac/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 cp web/index.html web/trees.js web/FONT-LICENSE-ZCOOLKuaiLe.txt "$APP/Contents/Resources/web/"
 
-echo "▸ 签名（$SIGN_IDENTITY）"
+echo "▸ 签名（${SIGN_IDENTITY}）"
 if [ "$SIGN_IDENTITY" = "-" ]; then
   codesign --force --deep -s - "$APP"
 else
@@ -52,4 +52,4 @@ hdiutil create -volname "Snow Focus" -srcfolder "$STAGE" -ov -format UDZO "$DMG"
 rm -rf "$STAGE"
 if [ "$SIGN_IDENTITY" != "-" ]; then codesign --timestamp -s "$SIGN_IDENTITY" "$DMG"; fi
 
-echo "✓ 完成：$DMG（版本 $VERSION，构建 $BUILD_NUMBER）"
+echo "✓ 完成：${DMG}（版本 ${VERSION}，构建 ${BUILD_NUMBER}）"
